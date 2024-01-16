@@ -1,0 +1,178 @@
+<!-- resources/views/menu/index.blade.php -->
+
+@extends('layouts.app')
+@section('title')
+    <title>Dikasir || Menu</title>
+@endsection
+@section('search')
+    <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Data Menu</span>
+@endsection
+
+@section('content')
+    <div class="container">
+        <div class="card px-2 py-2 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Data Menu</h5>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambah-menu">
+                    Tambah Menu
+                </button>
+            </div>
+            <!-- Additional content related to "Data Menu" goes here -->
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="example" class="display" style="min-width: 845px">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Menu</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Status Stok</th>
+                                <th>Foto</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($menus as $item)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $item->name }}</td>
+                                    <td>{{ $item->category }}</td>
+                                    <td>{{ number_format($item->price) }}</td>
+                                    <td>
+                                        @if ($item->status == 'available')
+                                            <span class="badge text-bg-success">Tersedia</span>
+                                        @else
+                                            <span class="badge text-bg-warning">Tidak tersedia</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <img style="height: 50px" class="rounded"
+                                            src="{{ asset('/dikasir/images/menus/') . '/' . $item->picture }}"
+                                            alt="" srcset="">
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('menus.edit', ['menu' => $item->id]) }}"
+                                            class="btn btn-sm btn-primary"><i class="bx bx-pencil"></i></a>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                            data-bs-target="#delete-menu" data-id="{{ $item->id }}">
+                                            <i class="bx bx-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Menu</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Status Stok</th>
+                                <th>Foto</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+        <small class="text-light fw-semibold"></small>
+        <div class="mt-3">
+            <div class="modal fade" id="tambah-menu" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel1">Tambah Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form action="" method="post" enctype="multipart/form-data">
+                            @csrf
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label" for="basic-default-fullname">Nama Menu</label>
+                                    <input type="text" class="form-control" id="basic-default-fullname"
+                                        placeholder="Nasi Goreng" name="name" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="basic-default-fullname">Harga</label>
+                                    <input type="number" class="form-control" id="basic-default-fullname"
+                                        placeholder="20000" name="price" />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="defaultSelect" class="form-label">Default select</label>
+                                    <select id="defaultSelect" class="form-select" name="category">
+                                        <option value="">Kategori Menu</option>
+                                        <option value="food">Makanan</option>
+                                        <option value="drink">Minuman</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-group-text" for="inputGroupFile01">Upload</label>
+                                    <input type="file" class="form-control" id="inputGroupFile01" name="picture" />
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-lg-4 col-md-6">
+        <small class="text-light fw-semibold"></small>
+        <div class="mt-3">
+            <div class="modal fade" id="delete-menu" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel1">Hapus Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <h6 class="m-3">Apakah kamu yakin ingin menghapus menu ini ?</h6>
+                        <form id="delete-menu-form" method="post">
+                            @csrf
+                            @method('DELETE')
+                            <input type="hidden" id="menuIdToDelete" value="" name="id">
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-danger"
+                                    data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Yes, Delete</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        $(document).ready(function() {
+
+            $('#delete-menu').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var menuId = button.data('id'); // Extract data-id attribute from the clicked button
+                $('#menuIdToDelete').val(menuId); // Set the value of the hidden input
+                // Dynamically set the action URL of the form
+                var formAction = "{{ route('menus.destroy', ['menu' => ':menuId']) }}";
+                formAction = formAction.replace(':menuId', menuId);
+                $('#delete-menu-form').attr('action', formAction);
+            });
+        });
+    </script>
+@endsection
