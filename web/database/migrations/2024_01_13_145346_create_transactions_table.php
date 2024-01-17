@@ -15,9 +15,9 @@ return new class extends Migration {
             $table->bigInteger('total_price');
             $table->bigInteger('total_pay');
             $table->bigInteger('total_return');
-            $table->foreignUuid('waiter_id')->references('id')->on('users')->onDelete('set null')->cascadeOnUpdate();
+            $table->foreignUuid('waiter_id')->nullable()->references('id')->on('users')->onDelete('set null')->cascadeOnUpdate();
             $table->string('customer_name');
-            $table->foreignUuid('table_id')->references('id')->on('tables')->onDelete('set null')->cascadeOnUpdate();
+            $table->foreignUuid('table_id')->nullable()->references('id')->on('tables')->onDelete('set null')->cascadeOnUpdate();
             $table->enum('status', [
                 'wait',
                 'done'

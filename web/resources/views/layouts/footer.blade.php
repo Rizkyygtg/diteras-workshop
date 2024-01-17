@@ -89,7 +89,18 @@
 
 
     });
+
+  
+
+    document.addEventListener("DOMContentLoaded", function(event) {
+        Echo.channel('test')
+            .listen('TestEvent', (e) => {
+                alert('berhasil ngelisten');
+            });
+    });
 </script>
+
+
 
 </body>
 
