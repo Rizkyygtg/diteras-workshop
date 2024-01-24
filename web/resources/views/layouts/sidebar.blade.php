@@ -103,7 +103,7 @@
 
         </li>
         <li class="menu-item {{ Request::is('admin/transactions') ? 'active' : '' }}">
-            <a href="{{ route('transactions') }}" class="menu-link">
+            <a href="{{ route('transactions.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-dollar-circle"></i>
                 <div data-i18n="Basic">Transaksi</div>
             </a>

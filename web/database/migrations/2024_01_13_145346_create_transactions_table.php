@@ -12,12 +12,12 @@ return new class extends Migration {
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->string('id')->primary();
-            $table->bigInteger('total_price');
-            $table->bigInteger('total_pay');
-            $table->bigInteger('total_return');
-            $table->foreignUuid('waiter_id')->references('id')->on('users')->onDelete('set null')->cascadeOnUpdate();
+            $table->bigInteger('total_price')->default(0);
+            $table->bigInteger('total_pay')->default(0);
+            $table->bigInteger('total_return')->default(0);
+            $table->foreignUuid('waiter_id')->nullable()->references('id')->on('users')->onDelete('set null')->cascadeOnUpdate();
             $table->string('customer_name');
-            $table->foreignUuid('table_id')->references('id')->on('tables')->onDelete('set null')->cascadeOnUpdate();
+            $table->foreignUuid('table_id')->nullable()->references('id')->on('tables')->onDelete('set null')->cascadeOnUpdate();
             $table->enum('status', [
                 'wait',
                 'done'

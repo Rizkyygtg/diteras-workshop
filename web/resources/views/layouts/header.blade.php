@@ -6,6 +6,7 @@
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
     <title>@yield('title')</title>
+    @yield('style')
 
     <meta name="description" content="" />
 
@@ -28,6 +29,10 @@
     <link rel="stylesheet" href="{{ asset('/') }}assets/vendor/css/core.css" class="template-customizer-core-css" />
     <link rel="stylesheet" href="{{ asset('/') }}assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
     <link rel="stylesheet" href="{{ asset('/') }}assets/css/demo.css" />
+    <link rel="stylesheet" href="{{ asset('/') }}assets/css/datatable.css" />
+    <link rel="stylesheet" href="{{ asset('/') }}assets/css/datatable-2.css" />
+
+
 
     <!-- Vendors CSS -->
     <link rel="stylesheet" href="{{ asset('/') }}assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
@@ -43,6 +48,8 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.css">
     <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.js"></script>
+    
+    
 
 
 </head>

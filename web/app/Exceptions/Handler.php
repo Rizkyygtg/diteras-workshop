@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -24,12 +25,33 @@ class Handler extends ExceptionHandler
     public function register(): void
     {
 
-        
+
 
         $this->renderable(function (Throwable $e) {
-            if($e instanceof WebException){
+            if ($e instanceof WebException) {
                 return back()->withErrors($e->getMessage());
             }
+
+            if ($e instanceof BadRequestException) {
+                return response()->json(
+                    [
+                        'data' => null,
+                        'message' => $e->getMessage(),
+                        'code' => 400
+                    ]
+                );
+            }
+
+            if ($e instanceof MethodNotAllowedHttpException) {
+                return response()->json(
+                    [
+                        'data' => null,
+                        'message' => $e->getMessage(),
+                        'code' => 500
+                    ]
+                );
+            }
+
         });
     }
 }

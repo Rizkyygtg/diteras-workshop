@@ -48,4 +48,7 @@
             @include('layouts.navbar')
         </div>
     </div>
+
+    @vite('resources/js/app.js')
+
     @include('layouts.footer')

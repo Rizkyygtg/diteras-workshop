@@ -37,6 +37,7 @@
 
 <!-- Page JS -->
 <script src="{{ asset('/') }}assets/js/ui-modals.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // error toast
@@ -62,7 +63,7 @@
 
     });
 
-
+    
     $(document).ready(function() {
         var table = $('#example').DataTable({
             createdRow: function(row, data, index) {
@@ -89,7 +90,18 @@
 
 
     });
+
+
+
+    document.addEventListener("DOMContentLoaded", function(event) {
+        Echo.channel('test')
+            .listen('TestEvent', (e) => {
+                alert('berhasil ngelisten');
+            });
+    });
 </script>
+
+
 
 </body>
 

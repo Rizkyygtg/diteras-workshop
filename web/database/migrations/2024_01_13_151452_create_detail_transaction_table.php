@@ -13,6 +13,8 @@ return new class extends Migration {
         Schema::create('detail_transaction', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('menu_id')->references('id')->on('menus')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('transaction_id')->nullable(false);
+            $table->foreign('transaction_id')->references('id')->on('transactions')->cascadeOnDelete()->cascadeOnUpdate();
             $table->integer('qty');
             $table->integer('sub_total');
             $table->enum('status', [
