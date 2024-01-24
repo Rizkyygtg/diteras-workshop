@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('spendings', function (Blueprint $table) {
-            $table->uuid('primary');
+            $table->uuid('id')->primary();
+            $table->integer('total');
+            $table->text('description');
+            $table->timestamp('date');
             $table->timestamps();
         });
     }
@@ -24,5 +27,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('spendings');
     }
-    
+
 };

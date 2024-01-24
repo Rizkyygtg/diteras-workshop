@@ -8,5 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Spending extends Model
 {
-    use HasFactory , Uuids;
+    use HasFactory, Uuids;
+
+
+    protected $fillable = [
+        'total',
+        'description',
+        'date'
+    ];
+
 }

@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\API\TransactionController as APITransactionController;
 use App\Http\Controllers\TestApiController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,8 +22,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::prefix('/v1')->group(function () {
+});
 
+// admin web
+Route::prefix('/v1')->group(function () {
+    Route::post("/kasir/search", [APITransactionController::class, "searchByCustomerName"]);
 });
 
 
-Route::get('test' , [TestApiController::class , 'test']);
+Route::get('test', [TestApiController::class, 'test']);

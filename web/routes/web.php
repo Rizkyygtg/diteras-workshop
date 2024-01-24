@@ -4,7 +4,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\SpendingController;
 use App\Http\Controllers\TableController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\NoAuthMiddleware;
 use App\Http\Middleware\RoleAdminMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -20,10 +22,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return redirect('login');
+})->middleware([NoAuthMiddleware::class]);
 Route::prefix("admin")->middleware('auth')->group(function () {
-
 
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -36,19 +37,18 @@ Route::prefix("admin")->middleware('auth')->group(function () {
     Route::get("waiters", function () {
         return view('fast-menu.kasir');
     })->name('waiters');
-    Route::get("transactions", function () {
-        return view('fast-menu.kasir');
-    })->name('transactions');
     Route::get("tables", function () {
         return view('fast-menu.kasir');
     })->name('tables');
 
     Route::middleware(['auth', RoleAdminMiddleware::class])->group(function () {
+        Route::resource("transactions", TransactionController::class);
         Route::resource("menus", MenuController::class);
         Route::resource('users', UserController::class);
         Route::resource('tables', TableController::class);
         Route::resource('spendings', SpendingController::class);
     });
+
 });
 
 Route::get('login', [AuthController::class, 'index'])->name('login.get');
