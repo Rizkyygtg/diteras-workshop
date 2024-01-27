@@ -30,12 +30,24 @@ class TransactionSeeder extends Seeder
                 'status' => 'wait',
                 'customer_name' => 'ucup',
                 'waiter_id' => $user->id,
-                'table_id' => $table->id
+                'table_id' => $table->id,
+                'payment_type' => 'cash'
+            ],
+            [
+                'id' => 'TRK1234568',
+                'total_price' => 12000,
+                'total_pay' => 0,
+                'total_return' => 0,
+                'status' => 'done',
+                'customer_name' => 'ucup',
+                'waiter_id' => $user->id,
+                'table_id' => $table->id,
+                'payment_type' => 'qris'
             ]
         ];
         foreach ($data as $key => $value) {
             # code...
             Transaction::create($value);
         }
-}
+    }
 }

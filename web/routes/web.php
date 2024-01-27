@@ -8,6 +8,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\NoAuthMiddleware;
 use App\Http\Middleware\RoleAdminMiddleware;
+use App\Models\Transaction;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,9 +29,9 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get("kasir", function () {
-        return view('fast-menu.kasir');
-    })->name('kasir');
+    Route::get("kasir", [TransactionController::class , 'kasir'])->name('kasir');
+    Route::get("/struk/{transactionId}" , [TransactionController::class , "printRecipt"]);
+
     Route::get("dashboard", function () {
         return view('fast-menu.kasir');
     })->name('dashboard');

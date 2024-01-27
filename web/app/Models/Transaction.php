@@ -16,7 +16,8 @@ class Transaction extends Model
         'total_price',
         'total_pay',
         'total_return',
-        'customer_name'
+        'customer_name',
+        'payment_type'
     ];
 
     public $incrementing = false;
@@ -26,8 +27,15 @@ class Transaction extends Model
         return $this->hasMany(DetailTransaction::class);
     }
 
-    public function table(){
-        return $this->belongsTo(Table::class , 'table_id');
+    public function table()
+    {
+        return $this->belongsTo(Table::class, 'table_id');
+    }
+
+    public function waiter()
+    {
+        return $this->belongsTo(User::class, 'waiter_id');
+
     }
 
 }
