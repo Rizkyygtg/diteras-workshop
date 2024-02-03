@@ -22,8 +22,10 @@ return new class extends Migration {
                 'wait',
                 'done'
             ]);
-            // wait menunggu pembayaran
-            // done sudah dibayar
+            $table->enum('payment_type', [
+                'cash',
+                'qris'
+            ])->nullable();
             $table->timestamps();
         });
     }

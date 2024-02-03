@@ -6,6 +6,8 @@
 <script src="{{ asset('/') }}assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
 
 <script src="{{ asset('/') }}assets/vendor/js/menu.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
 <!-- endbuild -->
 
 <!-- Vendors JS -->
@@ -37,7 +39,7 @@
 
 <!-- Page JS -->
 <script src="{{ asset('/') }}assets/js/ui-modals.js"></script>
-
+@yield('script-js')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // error toast
@@ -63,7 +65,7 @@
 
     });
 
-    
+
     $(document).ready(function() {
         var table = $('#example').DataTable({
             createdRow: function(row, data, index) {

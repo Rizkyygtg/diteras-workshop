@@ -37,7 +37,8 @@ class Handler extends ExceptionHandler
                     [
                         'data' => null,
                         'message' => $e->getMessage(),
-                        'code' => 400
+                        'code' => 400,
+                        'status' => false
                     ]
                 );
             }

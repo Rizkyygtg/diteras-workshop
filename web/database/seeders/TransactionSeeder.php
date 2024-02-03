@@ -21,7 +21,23 @@ class TransactionSeeder extends Seeder
         $table = Table::first();
 
 
-        $data = [
+        // for ($i = 0; $i < 10; $i++) {
+        //     # code...
+        //     Transaction::create(
+        //         [
+        //             'id' => 'TRK123456'.$i,
+        //             'total_price' => 12000,
+        //             'total_pay' => 0,
+        //             'total_return' => 0,
+        //             'status' => $i % 2 == 0 ? 'done' : 'wait',
+        //             'customer_name' => 'ucup',
+        //             'waiter_id' => $user->id,
+        //             'table_id' => $table->id,
+        //             'payment_type' => 'cash'
+        //         ]
+        //     );
+        // }
+        Transaction::create(
             [
                 'id' => 'TRK1234567',
                 'total_price' => 12000,
@@ -30,12 +46,9 @@ class TransactionSeeder extends Seeder
                 'status' => 'wait',
                 'customer_name' => 'ucup',
                 'waiter_id' => $user->id,
-                'table_id' => $table->id
+                'table_id' => $table->id,
+                'payment_type' => 'cash'
             ]
-        ];
-        foreach ($data as $key => $value) {
-            # code...
-            Transaction::create($value);
-        }
-}
+        );
+    }
 }

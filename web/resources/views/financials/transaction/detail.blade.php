@@ -17,7 +17,7 @@
                             <p class="mb-4">
                                 Status Transaksi : <span class="badge bg-label-danger">{{ $transaction->status }}</span>
                             </p>
-                            <a href="javascript:;" class="btn btn-sm btn-outline-primary">Cetak Ulang Struk</a>
+                            <a href="{{ route('receipt', ['transactionId'=>$transaction->id]) }}" target="_blank" class="btn btn-sm btn-outline-primary">Cetak Ulang Struk</a>
                         </div>
                     </div>
                 </div>

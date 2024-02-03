@@ -64,7 +64,7 @@
                                         @if ($item->status == 'wait')
                                             <span class="badge bg-label-warning">Menunggu Pembayaran</span>
                                         @else
-                                            <span class="badge bg-label-success">Menunggu Pembayaran</span>
+                                            <span class="badge bg-label-success">Sudah Pembayaran</span>
                                         @endif
                                     </td>
                                     <td>

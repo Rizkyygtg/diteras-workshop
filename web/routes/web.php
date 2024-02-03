@@ -8,6 +8,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\NoAuthMiddleware;
 use App\Http\Middleware\RoleAdminMiddleware;
+use App\Models\Transaction;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,28 +28,19 @@ Route::get('/', function () {
 Route::prefix("admin")->middleware('auth')->group(function () {
 
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
-
-    Route::get("kasir", function () {
-        return view('fast-menu.kasir');
-    })->name('kasir');
-    Route::get("dashboard", function () {
-        return view('fast-menu.kasir');
-    })->name('dashboard');
-    Route::get("waiters", function () {
-        return view('fast-menu.kasir');
-    })->name('waiters');
-    Route::get("tables", function () {
-        return view('fast-menu.kasir');
-    })->name('tables');
-
     Route::middleware(['auth', RoleAdminMiddleware::class])->group(function () {
+        Route::get("dashboard", function () {
+            return view('fast-menu.dashboard');
+        })->name('dashboard');
         Route::resource("transactions", TransactionController::class);
         Route::resource("menus", MenuController::class);
         Route::resource('users', UserController::class);
         Route::resource('tables', TableController::class);
         Route::resource('spendings', SpendingController::class);
+        Route::get("kasir", [TransactionController::class, 'kasir'])->name('kasir');
+        Route::get("/struk/{transactionId}", [TransactionController::class, "printRecipt"])->name('receipt');
+        Route::post("/transactions/remind", [TransactionController::class, "remind"])->name('remind');
     });
-
 });
 
 Route::get('login', [AuthController::class, 'index'])->name('login.get');

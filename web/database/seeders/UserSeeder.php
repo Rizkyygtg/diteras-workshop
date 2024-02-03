@@ -38,5 +38,14 @@ class UserSeeder extends Seeder
                 'role' => 'waiter'
             ]
         );
+        User::create(
+            [
+                'name' => 'chef',
+                'email' => 'pemasak@gmail.com',
+                'password' => bcrypt('rahasia'),
+                'role' => 'chef',
+                'fcm_token' => 'test token'
+            ]
+        );
     }
 }

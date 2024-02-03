@@ -31,6 +31,7 @@ class TransactionController extends Controller
             ->whereDate('created_at', Carbon::now()->toDateString())
             ->where('status', 'wait')
             ->with('detailTransaction', 'detailTransaction.menu', 'table')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         if (sizeof($transactions) > 0) {
@@ -39,6 +40,45 @@ class TransactionController extends Controller
         throw new BadRequestException("Ops transaksi tidak ditemukan");
     }
 
+
+    public function transactionPay(Request $request)
+    {
+        $this->validate($request, [
+            'total_price' => 'required|numeric',
+            'total_pay' => 'required|numeric',
+            'id' => 'required',
+            'payment_type' => 'required'
+        ]);
+
+        $totalPrice = $request->input('total_price');
+        $totalPay = $request->input('total_pay');
+        if ($totalPay < $totalPrice) {
+            throw new BadRequestException('total pembayaran kurang');
+        }
+        try {
+            //code...
+            $transaction = Transaction::where('id', $request->input('id'))->with('detailTransaction', 'detailTransaction.menu')->first();
+            if ($transaction->status == 'done') {
+                throw new BadRequestException('Ops transaksi sudah dibayar');
+            }
+            foreach ($transaction->detailTransaction as $key => $value) {
+                # code...
+                if ($value->status != 'served') {
+                    throw new BadRequestException($value->menu->name . ' Belum disajikan ke customer mohon cek terlebih dahulu pada sisi pemasak');
+                }
+            }
+            $transaction->total_pay = $totalPay;
+            $transaction->total_return = $totalPay - $totalPrice;
+            $transaction->status = 'done';
+            $transaction->payment_type = $request->input('payment_type');
+            $transaction->save();
+            return Helper::successResponse($transaction, 'success pay', 200, true);
+        } catch (\Throwable $th) {
+            //throw $th;
+            throw new BadRequestException($th->getMessage());
+        }
+
+    }
 
 
 
