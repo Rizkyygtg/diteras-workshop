@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\WebException;
 use App\Models\Table;
 use Illuminate\Http\Request;
 
@@ -31,6 +32,22 @@ class TableController extends Controller
     public function store(Request $request)
     {
         //
+        $request->validate([
+            'number_table' => 'required|numeric'
+        ]);
+
+        $isExist = Table::where('number_table', $request->input('number_table'))->exists();
+        if ($isExist) {
+            throw new WebException('No meja sudah digunakan');
+        }
+        try {
+            //code...
+            Table::create($request->all());
+            return back()->with('success', 'berhasil menambahkan no meja');
+        } catch (\Throwable $th) {
+            //throw $th;
+            throw new WebException($th->getMessage());
+        }
     }
 
     /**
@@ -47,6 +64,8 @@ class TableController extends Controller
     public function edit(string $id)
     {
         //
+        $table = Table::findOrFail($id);
+        return view('management.table.edit', ['table' => $table]);
     }
 
     /**
@@ -55,6 +74,16 @@ class TableController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $table = Table::findOrFail($id);
+
+        try {
+            //code...
+            $table->update($request->all());
+            return redirect('/admin/tables')->with('success', 'berhasil memperbarui meja');
+        } catch (\Throwable $th) {
+            //throw $th;
+            throw new WebException($th->getMessage());
+        }
     }
 
     /**
@@ -63,5 +92,7 @@ class TableController extends Controller
     public function destroy(string $id)
     {
         //
+        $table = Table::findOrFail($id)->delete();
+        return back()->with('success', 'berhasil menghapus no meja');
     }
 }

@@ -16,6 +16,19 @@ class DetailTransactionSeeder extends Seeder
     {
         //
         $menu = Menu::first();
+        // for ($i = 0; $i < 10; $i++) {
+        //     # code...
+        //     $data = [
+        //         'transaction_id' => 'TRK123456'.$i,
+        //         'menu_id' => $menu->id,
+        //         'status' => $i % 2 == 0 ? 'waiting_for_cooking' : 'served',
+        //         'qty' => 1,
+        //         'sub_total' => $menu->price * 1
+        //     ];
+        //     DetailTransaction::create(
+        //         $data
+        //     );
+        // }
         $data = [
             'transaction_id' => 'TRK1234567',
             'menu_id' => $menu->id,

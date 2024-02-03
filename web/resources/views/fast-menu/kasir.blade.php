@@ -15,6 +15,55 @@
     <div class="container">
         <div id="transaction" class="card table-responsive">
         </div>
+        <div class="card container mt-4">
+            <div class="card-title">
+                Daftar menu belum disajikan
+            </div>
+            <div class="table-responsive">
+                <table id="example">
+                    <thead>
+                        <tr>
+                            <th>Kode TR</th>
+                            <th>Nama Menu</th>
+                            <th>Foto</th>
+                            <th>No Meja</th>
+                            <th>Status</th>
+                            <th>Harga</th>
+                            <th>Qty</th>
+                            <th>Sub total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($detailTransactions as $item)
+                            <tr>
+                                <td class="text-center">{{ $item->transaction->id }}</td>
+                                <td class="text-center">{{ $item->menu->name }}</td>
+                                <td class="text-center">
+                                    <img style="height: 50px" class="rounded"
+                                        src="{{ asset('/dikasir/images/menus/') . '/' . $item->menu->picture }}"
+                                        alt="" srcset="">
+                                </td>
+                                <td class="text-center">{{ $item->transaction->table->number_table }}</td>
+                                <td class="text-center">
+                                    <span class="badge bg-label-primary">{{ $item->status }}</span>
+                                </td>
+                                <td class="text-center">Rp.{{ number_format($item->menu->price) }}</td>
+                                <td class="text-center">{{ $item->qty }}</td>
+                                <td class="text-center">Rp.{{ number_format($item->sub_total) }}</td>
+                                <td class="text-center">
+                                    <form action="{{ route('remind') }}" method="post">
+                                        @csrf
+                                        <input type="text" name="id" hidden value="{{ $item->id }}">
+                                        <button class="btn btn-outline-primary">Ingatkan Pemasak</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
 
@@ -55,6 +104,11 @@
                                     value="0" />
                             </div>
                         </div>
+                        <label for="nameLarge" id="" class="form-label">Metode Pembayaran</label>
+                        <select name="" id="payment_type" class="form-control">
+                            <option value="cash" selected>CASH</option>
+                            <option value="qris">QRIS</option>
+                        </select>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
@@ -122,15 +176,13 @@
                 let totalPrice = document.getElementById('totalPrice').value;
                 let totalPay = document.getElementById('totalBayar').value;
                 let totalReturn = document.getElementById('totalKembalian').value;
-
+                let payment_type = document.getElementById('payment_type').value;
                 let dataRequest = {
                     total_pay: parseInt(totalPay),
                     total_price: parseInt(totalPrice),
-                    id: id
+                    id: id,
+                    payment_type: payment_type
                 };
-
-
-
                 $.ajax({
                     type: 'POST',
                     url: $(this).attr('action'),
@@ -157,11 +209,10 @@
                                 timer: 2000,
                                 allowOutsideClick: false
                             }).then(function() {
-
                                 window.open("/admin/struk/" + data.data.id);
+                                location.reload();
                             });
                         } else {
-                            console.log("error lah");
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Transaction Failed!',
@@ -176,11 +227,10 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Transaction Failed!',
-                            text: 'Please check your inputs and try again.',
+                            text: error.responseJSON.message,
                             confirmButtonColor: '#d33',
                             confirmButtonText: 'OK'
                         });
-                        console.log(error);
                     }
                 });
             });
@@ -219,12 +269,25 @@
                         // Transaksi ditemukan, tampilkan dalam elemen <div id="transaction">
                         displayTransactions(data.data);
                     } else {
-                        alert(data.message);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Transaction Failed!',
+                            text: data.message,
+                            confirmButtonColor: '#d33',
+                            confirmButtonText: 'OK'
+                        });
+                        clearTable();
                     }
                 })
                 .catch(error => {
                     console.log(error);
+                    clearTable();
                 });
+        }
+
+        function clearTable() {
+            var table = document.getElementById("transactionTable");
+            table.innerHTML = "";
         }
 
         function displayTransactions(transactions) {
@@ -234,7 +297,7 @@
             var table = document.createElement('table');
             table.classList.add('table');
             table.classList.add('table-flush');
-            table.id = 'example';
+            table.id = 'transactionTable';
             // Buat elemen header tabel
             var headerRow = table.createTHead().insertRow(0);
             var headers = ['Transaction ID', 'Amount', 'Status', 'Tanggal Pesan', 'No Meja', 'Aksi'];

@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\WebException;
+use App\Models\DetailTransaction;
 use App\Models\Transaction;
+use App\Models\User;
+use App\Utils\Helper;
 use Illuminate\Http\Request;
+use Kreait\Firebase\Messaging\Notification;
 
 class TransactionController extends Controller
 {
@@ -20,10 +24,11 @@ class TransactionController extends Controller
 
     public function kasir()
     {
-        return view('fast-menu.kasir');
+        $detailTransactions = DetailTransaction::where('status', '<>', 'served')->with('transaction', 'menu', 'transaction.table')->get();
+        return view('fast-menu.kasir', ['detailTransactions' => $detailTransactions]);
     }
 
-    
+
 
     public function printRecipt($transactionId)
     {
@@ -32,6 +37,22 @@ class TransactionController extends Controller
             throw new WebException('Transaction with' . $transactionId . " Not found");
         }
         return view('receipt', ['transaction' => $transaction]);
+    }
+
+    public function remind(Request $request)
+    {
+        $request->validate([
+            'id' => 'required'
+        ]);
+        $users = User::where('role', 'chef')->get();
+        foreach ($users as $key => $value) {
+            # code...
+            // haii tolong selesaikan pesanan ini / silahkan cepat disajikan
+            Helper::sendNotif($value->fcm_token, Notification::create('Ada Pesanan', 'Hai tolong segera selesaikan pesanan'), [
+                'data' => $request->input('id')
+            ]);
+        }
+        return back()->with('success', 'berhasil mengirim notifikasi');
     }
 
 

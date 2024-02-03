@@ -10,7 +10,7 @@
         <div class="card px-2 py-2 mb-4">
             <div class="d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Data Meja</h5>
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambah-user">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambah-meja">
                     Tambah Meja
                 </button>
             </div>
@@ -34,7 +34,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->number_table }}</td>
                                     <td class="row">
-                                        <div class="col"> <a href="{{ route('menus.edit', ['menu' => $item->id]) }}"
+                                        <div class="col"> <a href="{{ route('tables.edit', ['table' => $item->id]) }}"
                                                 class="btn btn-sm btn-primary"><i class="bx bx-pencil"></i></a></div>
                                         <div class="col">
                                             <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
@@ -61,39 +61,20 @@
     <div class="col-lg-4 col-md-6">
         <small class="text-light fw-semibold"></small>
         <div class="mt-3">
-            <div class="modal fade" id="tambah-user" tabindex="-1" aria-hidden="true">
+            <div class="modal fade" id="tambah-meja" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel1">Tambah User</h5>
+                            <h5 class="modal-title" id="exampleModalLabel1">Tambah No meja</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form action="" method="post" enctype="multipart/form-data">
+                        <form action="" method="post">
                             @csrf
                             <div class="modal-body">
                                 <div class="mb-3">
-                                    <label class="form-label" for="basic-default-fullname">Nama User</label>
-                                    <input type="text" class="form-control" id="basic-default-fullname"
-                                        placeholder="Nasi Goreng" name="name" />
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label" for="basic-default-email">email</label>
-                                    <input type="email" class="form-control" id="basic-default-email"
-                                        placeholder="example@gmail.com" name="email" />
-                                </div>
-                                <div class="mb-3">
-                                    <label for="defaultSelect" class="form-label">Role</label>
-                                    <select id="defaultSelect" class="form-select" name="category">
-                                        <option value="">Role</option>
-                                        <option value="waiters">Pelayan</option>
-                                        <option value="cashier">Kasir</option>
-                                        <option value="admin">Admin</option>
-                                        <option value="chef">Pemasak</option>
-                                    </select>
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-group-text" for="inputGroupFile01">Upload</label>
-                                    <input type="file" class="form-control" id="inputGroupFile01" name="picture" />
+                                    <label class="form-label" for="basic-default-fullname">No Meja</label>
+                                    <input type="text" class="form-control" id="basic-default-fullname" placeholder="10"
+                                        name="number_table" />
                                 </div>
                             </div>
                             <div class="modal-footer">
@@ -108,4 +89,44 @@
             </div>
         </div>
     </div>
+    <div class="col-lg-4 col-md-6">
+        <small class="text-light fw-semibold"></small>
+        <div class="mt-3">
+            <div class="modal fade" id="delete-menu" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel1">Hapus Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <h6 class="m-3">Apakah kamu yakin ingin menghapus Nomeja ini ?</h6>
+                        <form id="delete-menu-form" method="post">
+                            @csrf
+                            @method('DELETE')
+                            <input type="hidden" id="menuIdToDelete" value="" name="id">
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-danger"
+                                    data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Yes, Delete</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function() {
+
+            $('#delete-menu').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var menuId = button.data('id'); // Extract data-id attribute from the clicked button
+                $('#menuIdToDelete').val(menuId); // Set the value of the hidden input
+                // Dynamically set the action URL of the form
+                var formAction = "{{ route('tables.destroy', ['table' => ':menuId']) }}";
+                formAction = formAction.replace(':menuId', menuId);
+                $('#delete-menu-form').attr('action', formAction);
+            });
+        });
+    </script>
 @endsection

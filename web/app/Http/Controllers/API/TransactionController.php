@@ -29,6 +29,7 @@ class TransactionController extends Controller
 
         $transactions = Transaction::where('customer_name', 'like', '%' . $request->input('customer_name') . '%')
             ->whereDate('created_at', Carbon::now()->toDateString())
+            ->where('status', 'wait')
             ->with('detailTransaction', 'detailTransaction.menu', 'table')
             ->orderBy('created_at', 'desc')
             ->get();
@@ -45,7 +46,8 @@ class TransactionController extends Controller
         $this->validate($request, [
             'total_price' => 'required|numeric',
             'total_pay' => 'required|numeric',
-            'id' => 'required'
+            'id' => 'required',
+            'payment_type' => 'required'
         ]);
 
         $totalPrice = $request->input('total_price');
@@ -68,6 +70,7 @@ class TransactionController extends Controller
             $transaction->total_pay = $totalPay;
             $transaction->total_return = $totalPay - $totalPrice;
             $transaction->status = 'done';
+            $transaction->payment_type = $request->input('payment_type');
             $transaction->save();
             return Helper::successResponse($transaction, 'success pay', 200, true);
         } catch (\Throwable $th) {
