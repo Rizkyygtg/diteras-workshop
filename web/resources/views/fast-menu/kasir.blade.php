@@ -89,14 +89,14 @@
                         <div class="row">
                             <div class="col mb-3">
                                 <label for="nameLarge" class="form-label">Total Harga</label>
-                                <input type="number" name="total_price" readonly id="totalPrice" class="form-control" />
+                                <input type="text" name="total_price" readonly id="totalPrice" class="form-control" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col mb-3">
                                 <label for="nameLarge" class="form-label">Bayar</label>
-                                <input type="number" name="total_pay" id="totalBayar" class="form-control"
-                                    placeholder="Enter Pay" />
+                                <input type="text" name="total_pay" id="totalBayar" class="form-control"
+                                    placeholder="Enter Pay" oninput="formatNumber()" />
                             </div>
                             <div class="col mb-3">
                                 <label for="nameLarge" class="form-label">Kembalian</label>
@@ -143,11 +143,31 @@
             });
         });
 
+        function formatNumber() {
+            // Get the input element
+            var inputElement = document.getElementById('totalBayar');
+
+            // Get the input value
+            var inputValue = inputElement.value;
+
+            // Remove non-numeric characters
+            var numericValue = inputValue.replace(/[^0-9]/g, '');
+
+            // Format the number using number_format or any other formatting logic you prefer
+            var formattedValue = numberWithCommas(numericValue);
+
+            // Update the input value with the formatted number
+            inputElement.value = formattedValue;
+        }
+
+        function numberWithCommas(x) {
+            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
 
         function checkBayar() {
             var totalPrice = document.getElementById('totalPrice').value;
             var totalBayar = document.getElementById('totalBayar').value;
-
             let total = parseFloat(totalPrice);
             let bayar = parseFloat(totalBayar);
             if (bayar < total) {
@@ -352,7 +372,7 @@
                     transactionCode.textContent = transaction.id;
                     transactionCodeInput.value = transaction.id;
                     customerName.value = transaction.customer_name;
-                    totalPrice.value = transaction.total_price;
+                    totalPrice.value = numberWithCommas(transaction.total_price);
                 });
 
                 actionButton.textContent = transaction.status == 'wait' ? 'Bayar' : 'Sudah Bayar';

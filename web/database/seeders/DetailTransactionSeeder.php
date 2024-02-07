@@ -28,7 +28,7 @@ class DetailTransactionSeeder extends Seeder
         //     DetailTransaction::create(
         //         $data
         //     );
-        // }
+        // }l
         $data = [
             'transaction_id' => 'TRK1234567',
             'menu_id' => $menu->id,

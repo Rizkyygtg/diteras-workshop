@@ -28,6 +28,7 @@ Route::prefix('/v1')->group(function () {
 Route::prefix('/v1')->group(function () {
     Route::post("/kasir/search", [APITransactionController::class, "searchByCustomerName"]);
     Route::post("/transaction/pay", [APITransactionController::class, 'transactionPay'])->name('transactions.pay');
+    Route::get("/transaction/list" , [APITransactionController::class , "findDetailTRansactionByStatus"]);
 });
 
 
