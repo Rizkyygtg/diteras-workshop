@@ -1,7 +1,12 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
+
 import 'package:dikasir/app/modules/home/controllers/home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../data/models/pesanan_model.dart';
+import '../customerOrders/controllers/customer_orders_controller.dart';
 import '../navigation/controllers/navigation_controller.dart';
 
 class SideBarController extends GetxController {
@@ -17,6 +22,8 @@ class SideBar extends StatelessWidget {
   final NavigationController navigationController =
       Get.find<NavigationController>();
   final HomeController homeController = Get.put(HomeController());
+  final CustomerOrdersController customerOrdersController =
+      Get.put(CustomerOrdersController());
 
   @override
   Widget build(BuildContext context) {
@@ -76,9 +83,12 @@ class SideBar extends StatelessWidget {
                       onTap: () {
                         navigationController.navigationState.value = 0;
                         sideBarController.isSidebarOpened.value = false;
-                        homeController.cartList.clear();
-                        homeController.namaCustomerController.clear();
-                        homeController.id.value = "";
+                        homeController.transaksiResponse.value =
+                            TransaksiResponse();
+                        homeController.detailTransaction.clear();
+                        // homeController.cartList.clear();
+                        // homeController.namaCustomerController.clear();
+                        // homeController.id.value = "";
                       },
                     ),
                     MenuItem(
@@ -87,6 +97,10 @@ class SideBar extends StatelessWidget {
                       onTap: () {
                         navigationController.navigationState.value = 1;
                         sideBarController.isSidebarOpened.value = false;
+                        homeController.transaksiResponse.value =
+                            TransaksiResponse();
+                        homeController.detailTransaction.clear();
+                        customerOrdersController.refreshData();
                       },
                     ),
                     Divider(
@@ -131,7 +145,13 @@ class SideBar extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     ElevatedButton(
-                                      child: Text('Ya'),
+                                      child: Text('Ya',
+                                          style: GoogleFonts.poppins(
+                                              textStyle: TextStyle(
+                                            fontSize: 14,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ))),
                                       onPressed: () {
                                         homeController.logout();
                                       },
@@ -145,7 +165,13 @@ class SideBar extends StatelessWidget {
                                     ),
                                     SizedBox(width: 8),
                                     ElevatedButton(
-                                      child: Text('Tidak'),
+                                      child: Text('Tidak',
+                                          style: GoogleFonts.poppins(
+                                              textStyle: TextStyle(
+                                            fontSize: 14,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ))),
                                       onPressed: () {
                                         Get.back();
                                       },

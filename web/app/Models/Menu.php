@@ -16,4 +16,9 @@ class Menu extends Model
         'category',
         'picture'
     ];
+
+    public function DetailTransaksi()
+    {
+        return $this->hasOne(DetailTransaction::class, 'id', 'id_menu');
+    }
 }

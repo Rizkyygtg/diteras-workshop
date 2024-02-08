@@ -1,4 +1,8 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors
+
 import 'package:buttons_tabbar/buttons_tabbar.dart';
+import 'package:carbon_icons/carbon_icons.dart';
+import 'package:dikasir/app/modules/detail/views/detail_view.dart';
 import 'package:dikasir/app/modules/utils/formatDate.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +17,7 @@ import '../controllers/home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
   HomeView({Key? key}) : super(key: key);
-  final HomeController c = Get.find<HomeController>();
+  final HomeController homeController = Get.find<HomeController>();
   @override
   Widget build(BuildContext context) {
     final mediaHeight = MediaQuery.of(context).size.height;
@@ -27,6 +31,7 @@ class HomeView extends GetView<HomeController> {
     final mediaBody = mediaHeight -
         app.preferredSize.height -
         MediaQuery.of(context).padding.top;
+    final totalHarga = homeController.totalPrice;
 
     final query = MediaQuery.of(context);
     print('textscalefactor: ${query.textScaleFactor}');
@@ -37,101 +42,717 @@ class HomeView extends GetView<HomeController> {
       child: DefaultTabController(
         length: 4,
         child: Scaffold(
-          appBar: app,
-          body: Stack(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                ),
-                child: NestedScrollView(
-                  headerSliverBuilder: (context, innerBoxIsScrolled) {
-                    return <Widget>[
-                      Obx(() {
-                        if (c.searchBar.value == true) {
-                          return SliverAppBar(
-                            expandedHeight: 273.0,
-                            // collapsedHeight: 100,
-                            floating: false,
-                            pinned: false,
-                            flexibleSpace: SingleChildScrollView(
-                              physics: NeverScrollableScrollPhysics(),
-                              child: Container(
-                                height: mediaBody * 0.40,
-                                padding: EdgeInsets.fromLTRB(20, 30, 10, 0),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
+            appBar: app,
+            body: Row(
+              children: [
+                Expanded(
+                    flex: 7,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Container(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 20),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Sip",
+                                    style: GoogleFonts.greatVibes(
+                                        textStyle: TextStyle(
+                                            fontSize: 65,
+                                            fontWeight: FontWeight.bold)),
+                                  ),
+                                  SizedBox(
+                                    width: 15,
+                                  ),
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Tefa Kasir",
+                                        style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                                fontSize: 25,
+                                                fontWeight: FontWeight.w400)),
+                                      ),
+                                      Text(
+                                        "Sistem Informasi Kasir Tefa Bakery",
+                                        style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w300)),
+                                      ),
+                                      Text(
+                                        "Jl. Mastrip, Krajan Timur, Sumbersari, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
+                                        style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w300)),
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: Divider(
+                                    height: 2,
+                                    color: Colors.black38,
+                                    thickness: 1,
+                                    indent:
+                                        50, //spacing at the start of divider
+                                    endIndent: 50,
+                                  ),
                                 ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      margin: EdgeInsets.fromLTRB(10, 5, 10, 0),
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: Color(0xFF969696),
-                                              width: 1.5),
-                                          borderRadius: const BorderRadius.all(
-                                            Radius.circular(9.0),
-                                          )),
-                                      child: Row(
-                                        children: [
-                                          Expanded(
-                                              child: Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 8),
-                                            child: TextFormField(
-                                              // controller: controller.searchController,
-                                              initialValue: null,
-                                              onChanged: (text) {
-                                                // controller.search(
-                                                //     text); // Trigger the search as the user types
-                                              },
-                                              decoration:
-                                                  InputDecoration.collapsed(
-                                                filled: true,
-                                                fillColor: Colors.transparent,
-                                                hintText:
-                                                    "Cari semua menu disini...",
-                                                hintStyle: TextStyle(
-                                                    color: Colors.grey[500],
-                                                    fontFamily: 'Mulish'),
-                                                hoverColor: Colors.transparent,
-                                              ),
-                                              onFieldSubmitted: (value) {
-                                                // Get.to(() => searchBuku(keywords: search.toString()));
-                                              },
-                                            ),
-                                          )),
-                                          Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Icon(
-                                              Icons.search,
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.only(left: 70, top: 20),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Menu",
+                                        style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.w400)),
+                                      ),
+                                      Text(
+                                        "Silahkan pilih kategori yang tersedia",
+                                        style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w300)),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 10,
+                          child: Container(
+                            child: NestedScrollView(
+                              headerSliverBuilder: (context, isScrolled) {
+                                return <Widget>[
+                                  SliverPersistentHeader(
+                                    floating: true,
+                                    pinned: true,
+                                    delegate: MyTabBarDelegate(
+                                      TabBar(
+                                        indicatorPadding:
+                                            EdgeInsets.fromLTRB(0, 5, 0, 5),
+                                        controller: controller.tabController,
+                                        labelColor: Colors.white,
+                                        dividerColor: Colors.transparent,
+                                        unselectedLabelColor: Colors.black,
+                                        isScrollable: true,
+                                        labelStyle: GoogleFonts.poppins(
+                                          textStyle: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        unselectedLabelStyle:
+                                            GoogleFonts.poppins(
+                                          textStyle: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.normal,
+                                          ),
+                                        ),
+                                        indicator: BoxDecoration(
+                                          color: Colors.blue,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          boxShadow: [
+                                            BoxShadow(
                                               color:
-                                                  Color.fromARGB(255, 0, 0, 0),
+                                                  Colors.grey.withOpacity(0.5),
+                                              spreadRadius: 2,
+                                              blurRadius: 5,
+                                              offset: Offset(2, 3),
+                                            ),
+                                          ],
+                                        ),
+                                        tabs: [
+                                          Tab(
+                                            child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 20),
+                                                child: Text("Semua")),
+                                          ),
+                                          Tab(
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 12),
+                                              child: Text("Makanan"),
+                                            ),
+                                          ),
+                                          Tab(
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 12),
+                                              child: Text("Minuman"),
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
+                                  ),
+                                ];
+                              },
+                              body: TabBarView(
+                                  controller: controller.tabController,
+                                  children: [
+                                    Semua(),
                                     Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            10, 15, 10, 0),
-                                        child: Container(
-                                          width: mediaWidth,
-                                          height: mediaHeight / 4,
-                                          decoration: BoxDecoration(
-                                            color: Colors.amber,
-                                            borderRadius: BorderRadius.circular(
-                                                9.0), // Sesuaikan dengan radius yang Anda inginkan
+                                      child: Icon(Icons.directions_transit),
+                                    ),
+                                    Center(
+                                      child: Icon(Icons.abc_sharp),
+                                    ),
+                                  ]),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )),
+                Expanded(
+                    flex: 4,
+                    child: Container(
+                      child: Column(
+                        children: [
+                          Expanded(
+                              flex: 1,
+                              child: Container(
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          CarbonIcons.user_avatar,
+                                          color: Colors.black,
+                                        ),
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+                                        Obx(
+                                          () => Text(
+                                            homeController.namaWaiter
+                                                .toString(),
+                                            style: GoogleFonts.poppins(
+                                                textStyle: TextStyle(
+                                                    fontSize: 15,
+                                                    fontWeight:
+                                                        FontWeight.w400)),
                                           ),
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                                9.0), // Sesuaikan dengan radius yang Anda inginkan
-                                            child: Image.asset(
-                                              'assets/basreng.jpg',
-                                              fit: BoxFit.cover,
+                                        )
+                                      ],
+                                    ),
+                                    Divider(
+                                      height: 2,
+                                      color: Colors.black38,
+                                      thickness: 1,
+                                      indent:
+                                          23, //spacing at the start of divider
+                                      endIndent: 23,
+                                    ),
+                                  ],
+                                ),
+                              )),
+                          Expanded(
+                              flex: 7,
+                              child: Container(
+                                child: Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 20, top: 5),
+                                      child: Align(
+                                        alignment: Alignment.topLeft,
+                                        child: Text(
+                                          "Pesanan",
+                                          style: GoogleFonts.poppins(
+                                              textStyle: TextStyle(
+                                                  fontSize: 20,
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w400)),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 15, right: 15),
+                                        child: Obx(
+                                          () => Container(
+                                            decoration: BoxDecoration(
+                                              border: Border.all(width: 0),
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                            ),
+                                            height: mediaHeight / 2.2,
+                                            width: mediaWidth,
+                                            child: ListView.builder(
+                                              itemCount: homeController
+                                                      .detailTransaction
+                                                      ?.length ??
+                                                  0,
+                                              shrinkWrap: true,
+                                              physics: ScrollPhysics(),
+                                              itemBuilder:
+                                                  (BuildContext context,
+                                                      int index) {
+                                                final menuData = homeController
+                                                    .detailTransaction![index];
+
+                                                void addMenu() {
+                                                  Map<String, dynamic> data = {
+                                                    "id": menuData.menuId,
+                                                    "name": menuData.name,
+                                                    "category": "",
+                                                    "price": menuData.price,
+                                                    "picture": menuData.picture,
+                                                  };
+                                                  homeController
+                                                      .addMenuToTransaction(
+                                                          data);
+                                                }
+
+                                                void reduceMenu() {
+                                                  Map<String, dynamic> data = {
+                                                    "id": menuData.menuId,
+                                                    "name": menuData.name,
+                                                    "category": "",
+                                                    "price": menuData.price,
+                                                    "picture": menuData.picture,
+                                                  };
+                                                  homeController
+                                                      .subtractQuantity(data);
+                                                }
+
+                                                final harga =
+                                                    menuData.subTotal ?? 0;
+                                                final menuId = menuData.menuId;
+                                                print(menuId.toString() +
+                                                    "akaka");
+                                                final qty = homeController
+                                                        .detailTransaction[
+                                                            index]
+                                                        .qty ??
+                                                    0;
+                                                final subTotal = homeController
+                                                        .detailTransaction[
+                                                            index]
+                                                        .subTotal ??
+                                                    0;
+
+                                                return Padding(
+                                                  padding:
+                                                      const EdgeInsets.fromLTRB(
+                                                          13, 0, 13, 0),
+                                                  child: Card(
+                                                    color: Color.fromARGB(
+                                                        255, 255, 255, 255),
+                                                    elevation: 2,
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10.0), // Sesuaikan dengan radius yang diinginkan
+                                                    ),
+                                                    child: Container(
+                                                      height: mediaHeight / 8,
+                                                      padding: const EdgeInsets
+                                                          .fromLTRB(
+                                                          10, 10, 10, 10),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Container(
+                                                            height: 80,
+                                                            width: 80,
+                                                            alignment: Alignment
+                                                                .topLeft,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                                    image:
+                                                                        DecorationImage(
+                                                                      image: AssetImage(
+                                                                          'assets/TefaBakery.jpg'),
+                                                                      // image: NetworkImage(Api
+                                                                      //         .gambar +
+                                                                      //     menuData
+                                                                      //         .picture
+                                                                      //         .toString()),
+                                                                      fit: BoxFit
+                                                                          .cover,
+                                                                    ),
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                            10)),
+                                                          ),
+                                                          SizedBox(
+                                                            width: 10,
+                                                          ),
+                                                          Expanded(
+                                                            child: Column(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
+                                                              children: [
+                                                                Row(
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    Text(
+                                                                      maxLines:
+                                                                          1,
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis,
+                                                                      menuData.name ??
+                                                                          '',
+                                                                      style: TextStyle(
+                                                                          fontSize: textScaleFactor <= 1.15
+                                                                              ? 17
+                                                                              : 12,
+                                                                          color: Colors
+                                                                              .black,
+                                                                          fontWeight:
+                                                                              FontWeight.bold),
+                                                                    ),
+                                                                    SizedBox(
+                                                                      height:
+                                                                          25,
+                                                                      width: 25,
+                                                                      child:
+                                                                          InkWell(
+                                                                        onTap:
+                                                                            () {
+                                                                          homeController.removeDetailTransactionByMenuId(menuData
+                                                                              .menuId
+                                                                              .toString());
+                                                                        },
+                                                                        child:
+                                                                            Container(
+                                                                          padding:
+                                                                              EdgeInsets.zero,
+                                                                          child:
+                                                                              Center(
+                                                                            child:
+                                                                                Icon(
+                                                                              Icons.delete,
+                                                                              color: Colors.black,
+                                                                              size: 18,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                                SizedBox(
+                                                                  height: 2,
+                                                                ),
+                                                                Obx(
+                                                                  () => Text(
+                                                                    homeController
+                                                                        .calculateSubtotal(
+                                                                          int.parse(menuData
+                                                                              .price
+                                                                              .toString()),
+                                                                          menuData
+                                                                              .menuId
+                                                                              .toString(),
+                                                                        )
+                                                                        .toRupiah(),
+                                                                    style: GoogleFonts
+                                                                        .poppins(
+                                                                      fontSize: textScaleFactor <=
+                                                                              1.15
+                                                                          ? 12
+                                                                          : 12,
+                                                                      color: Colors
+                                                                          .black,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                                SizedBox(
+                                                                  height: 5,
+                                                                ),
+                                                                Row(
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    Row(
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .spaceBetween,
+                                                                      children: [
+                                                                        Container(
+                                                                          decoration: BoxDecoration(
+                                                                              color: Color(0xFFD0E0FE),
+                                                                              borderRadius: BorderRadius.circular(2)),
+                                                                          child:
+                                                                              InkWell(
+                                                                            onTap:
+                                                                                () async {
+                                                                              SharedPreferences prefs = await SharedPreferences.getInstance();
+                                                                              String? catatan = prefs.getString('catatan');
+                                                                              print(catatan);
+                                                                              reduceMenu();
+                                                                              // homeController.subtractQuantity(menuData.idMenu!);
+                                                                            },
+                                                                            child:
+                                                                                Icon(
+                                                                              color: Colors.blue,
+                                                                              Icons.remove,
+                                                                              size: 16.0,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                        Obx(
+                                                                          () =>
+                                                                              Padding(
+                                                                            padding:
+                                                                                const EdgeInsets.only(left: 10, right: 10),
+                                                                            child: Text(
+                                                                                // '${homeController.itemQuantities[menuData.idMenu] ?? 1}', // Tampilkan kuantitas dari map
+                                                                                '${homeController.itemQuantities[menuId] ?? 1}',
+                                                                                style: GoogleFonts.poppins(
+                                                                                  fontSize: textScaleFactor <= 1.15 ? 15 : 12,
+                                                                                )),
+                                                                          ),
+                                                                        ),
+                                                                        Container(
+                                                                          decoration: BoxDecoration(
+                                                                              color: Colors.blue,
+                                                                              borderRadius: BorderRadius.circular(2)),
+                                                                          child:
+                                                                              InkWell(
+                                                                            onTap:
+                                                                                () {
+                                                                              // homeController.addQuantity(menuData.idMenu!);
+                                                                              addMenu();
+                                                                              print(textScaleFactor);
+                                                                            },
+                                                                            child:
+                                                                                Icon(
+                                                                              color: Colors.white,
+                                                                              Icons.add,
+                                                                              size: 16.0,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
+                                                                  ],
+                                                                )
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        ))
+                                  ],
+                                ),
+                              )),
+                          Expanded(
+                              flex: 2,
+                              child: Container(
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Divider(
+                                      height: 2,
+                                      color: Colors.black38,
+                                      thickness: 1,
+                                      indent:
+                                          23, //spacing at the start of divider
+                                      endIndent: 23,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          left: 20, right: 20),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                "Jumlah :",
+                                                style: GoogleFonts.poppins(
+                                                    textStyle: TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.w400)),
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Obx(
+                                                () => Text(
+                                                  '${homeController.detailTransaction.length ?? 0}',
+                                                  style: GoogleFonts.poppins(
+                                                      textStyle: TextStyle(
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.w400)),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                "Total :",
+                                                style: GoogleFonts.poppins(
+                                                    textStyle: TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.w400)),
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Obx(
+                                                () => Text(
+                                                  homeController.totalPrice
+                                                      .toRupiah(),
+                                                  style: GoogleFonts.poppins(
+                                                      textStyle: TextStyle(
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.w400)),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )),
+                          Expanded(
+                              flex: 3,
+                              child: Container(
+                                child: Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 15, right: 20, left: 20),
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              Color.fromARGB(255, 37, 116, 253),
+                                          fixedSize: Size(
+                                              MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.70,
+                                              50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
+
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        onPressed: () {
+                                          Get.to(DetailView());
+                                        },
+                                        child: Text(
+                                          'Lanjutkan',
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 15, right: 20, left: 20),
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              Color.fromARGB(255, 253, 37, 37),
+                                          fixedSize: Size(
+                                              MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.70,
+                                              50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
+
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        onPressed: () {
+                                          homeController
+                                              .clearAllDetailTransactions();
+                                        },
+                                        child: Text(
+                                          'Hapus Semua',
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
                                             ),
                                           ),
                                         ),
@@ -139,227 +760,12 @@ class HomeView extends GetView<HomeController> {
                                     ),
                                   ],
                                 ),
-                              ),
-                            ),
-                          );
-                        } else {
-                          return SliverAppBar(
-                            expandedHeight: 250.0,
-                            // collapsedHeight: 100,
-                            floating: false,
-                            pinned: false,
-                            flexibleSpace: SingleChildScrollView(
-                              physics: NeverScrollableScrollPhysics(),
-                              child: Container(
-                                height: mediaBody * 0.40,
-                                padding: EdgeInsets.fromLTRB(20, 30, 10, 0),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                ),
-                                child: Center(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        10, 15, 10, 0),
-                                    child: Container(
-                                      width: mediaWidth,
-                                      height: mediaHeight / 4,
-                                      decoration: BoxDecoration(
-                                        color: Colors.amber,
-                                        borderRadius: BorderRadius.circular(
-                                            9.0), // Sesuaikan dengan radius yang Anda inginkan
-                                      ),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(
-                                            9.0), // Sesuaikan dengan radius yang Anda inginkan
-                                        child: Image.asset(
-                                          'assets/basreng.jpg',
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        }
-                      }),
-                      SliverPersistentHeader(
-                        floating: true,
-                        pinned: true,
-                        delegate: MyTabBarDelegate(
-                          TabBar(
-                            controller: controller.tabController,
-                            labelColor: Colors.black,
-                            unselectedLabelColor: Colors.black,
-                            isScrollable: true,
-                            indicator:
-                                DotTabIndicator(color: Color(0xFF00C2FF)),
-                            tabs: [
-                              Tab(
-                                child: Text(
-                                  "Semua",
-                                ),
-                              ),
-                              Tab(
-                                child: Text(
-                                  "Makanan",
-                                ),
-                              ),
-                            ],
-                            labelStyle: GoogleFonts.poppins(
-                              textStyle: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight
-                                    .bold, // Font Weight untuk yang terpilih
-                              ),
-                            ),
-                            unselectedLabelStyle: GoogleFonts.poppins(
-                              textStyle: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight
-                                    .normal, // Font Weight untuk yang tidak terpilih
-                              ),
-                            ),
-                            onTap: (index) {
-                              // Handle tab press
-                              if (index == 0) {
-                                c.onTrue();
-                              } else if (index == 1) {
-                                c.onFalse();
-                              }
-                            },
-                          ),
-                        ),
+                              ))
+                        ],
                       ),
-                    ];
-                  },
-                  body: TabBarView(
-                    controller: controller.tabController,
-                    children: [
-                      Semua(),
-                      Center(
-                        child: Icon(Icons.directions_transit),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Obx(
-                      () => AnimatedOpacity(
-                        duration: Duration(
-                            milliseconds:
-                                500), // Sesuaikan durasi fade in dan fade out
-                        opacity: controller.countc > 0 ? 1.0 : 0.0,
-                        child: Visibility(
-                          visible: controller.countc > 0,
-                          child: InkWell(
-                            onTap: () {
-                              Get.toNamed('/detail');
-                              print(textScaleFactor);
-                            },
-                            child: Container(
-                              //ini container info
-                              height: mediaHeight *
-                                  0.07, // Use a percentage of the screen height
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xFF2579FD),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 15),
-                                        child: Container(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                "${controller.countc.toString()} item",
-                                                style: GoogleFonts.poppins(
-                                                  textStyle: TextStyle(
-                                                    fontSize: 12,
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ),
-                                              Container(
-                                                width: mediaWidth * 0.5,
-                                                child: Text(
-                                                  "Siap mengantar pesanan ",
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines:
-                                                      1, // Set a maximum number of lines
-
-                                                  style: GoogleFonts.poppins(
-                                                    textStyle: TextStyle(
-                                                      fontSize: 12,
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.normal,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                      Container(
-                                        padding: EdgeInsets.only(right: 15),
-                                        child: Center(
-                                          child: Row(
-                                            children: [
-                                              Text(
-                                                controller.totalPrice
-                                                    .toRupiah(),
-                                                style: GoogleFonts.poppins(
-                                                  textStyle: TextStyle(
-                                                    fontSize: 13,
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                width: 10,
-                                              ),
-                                              Icon(
-                                                Icons.shopping_cart,
-                                                size: 24,
-                                                color: Colors.white,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  )),
-            ],
-          ),
-        ),
+                    )),
+              ],
+            )),
       ),
     );
   }

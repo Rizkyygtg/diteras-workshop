@@ -30,21 +30,16 @@ class Search {
 }
 
 class Datasearch {
-  String? id;
   String? idMenu;
   String? nama;
   int? harga;
   String? foto;
   String? statusStok;
   String? kategori;
-  int? penjualanHariIni;
-  String? jumlahSubtotal;
   String? createdAt;
   String? updatedAt;
-  String? namaCustomer;
 
   Datasearch({
-    this.id,
     this.idMenu,
     this.nama,
     this.harga,
@@ -53,9 +48,6 @@ class Datasearch {
     this.kategori,
     this.createdAt,
     this.updatedAt,
-    this.penjualanHariIni,
-    this.jumlahSubtotal,
-    this.namaCustomer,
   });
 
   Datasearch.fromJson(Map<String, dynamic> json) {
@@ -67,12 +59,11 @@ class Datasearch {
     kategori = json['category'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    namaCustomer = json['customer_name'];
   }
 
   Map<String, dynamic> toJson() {
     final data = <String, dynamic>{};
-    data['id'] = idMenu;
+    data['idMenu'] = idMenu;
     data['nama'] = nama;
     data['harga'] = harga;
     data['foto'] = foto;
@@ -80,7 +71,6 @@ class Datasearch {
     data['kategori'] = kategori;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    data['customer_name'] = namaCustomer;
     return data;
   }
 }

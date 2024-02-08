@@ -9,6 +9,9 @@ abstract class Routes {
   static const DETAIL = _Paths.DETAIL;
   static const NAVIGATION = _Paths.NAVIGATION;
   static const CUSTOMER_ORDERS = _Paths.CUSTOMER_ORDERS;
+  static const SPLASH = _Paths.SPLASH;
+  static const NAVIGATION_CHEF = _Paths.NAVIGATION_CHEF;
+  static const KONFIMASI_PESANAN = _Paths.KONFIMASI_PESANAN;
 }
 
 abstract class _Paths {
@@ -17,4 +20,7 @@ abstract class _Paths {
   static const DETAIL = '/detail';
   static const NAVIGATION = '/navigation';
   static const CUSTOMER_ORDERS = '/customer-orders';
+  static const SPLASH = '/splash';
+  static const NAVIGATION_CHEF = '/navigation-chef';
+  static const KONFIMASI_PESANAN = '/konfimasi-pesanan';
 }

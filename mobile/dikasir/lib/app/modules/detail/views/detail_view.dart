@@ -5,6 +5,7 @@ import 'package:dikasir/app/data/models/pesanan_model.dart';
 import 'package:dikasir/app/modules/customerOrders/controllers/customer_orders_controller.dart';
 import 'package:dikasir/app/modules/utils/formatDate.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -13,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/models/search_model.dart';
 import '../../../data/providers/services.dart';
 import '../../home/controllers/home_controller.dart';
+import '../../navigation/views/navigation_view.dart';
 import '../controllers/detail_controller.dart';
 
 class DetailView extends GetView<DetailController> {
@@ -110,13 +112,14 @@ class DetailView extends GetView<DetailController> {
                         child: Align(
                           alignment: Alignment.topCenter,
                           child: ListView.builder(
-                            itemCount: homeController.cartList.length,
+                            itemCount: homeController.detailTransaction.length,
                             shrinkWrap: true,
                             physics: ScrollPhysics(),
                             itemBuilder: (BuildContext context, int index) {
-                              final menuData = homeController.cartList[index];
-                              final harga = menuData.harga ?? 0;
-                              Datasearch item = homeController.cartList[index];
+                              final menuData =
+                                  homeController.detailTransaction[index];
+                              final hargaSub = menuData.subTotal ?? 0;
+                              final harga = menuData.price ?? 0;
 
                               return Padding(
                                 padding:
@@ -151,8 +154,10 @@ class DetailView extends GetView<DetailController> {
                                           alignment: Alignment.topLeft,
                                           decoration: BoxDecoration(
                                               image: DecorationImage(
-                                                image: NetworkImage(Api.gambar +
-                                                    menuData.foto.toString()),
+                                                image: AssetImage(
+                                                    'assets/TefaBakery.jpg'),
+                                                // image: NetworkImage(Api.gambar +
+                                                //     menuData.foto.toString()),
                                                 fit: BoxFit.cover,
                                               ),
                                               borderRadius:
@@ -183,7 +188,7 @@ class DetailView extends GetView<DetailController> {
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
-                                                      menuData.nama ?? '',
+                                                      menuData.name ?? '',
                                                       style: TextStyle(
                                                           fontSize:
                                                               textScaleFactor <=
@@ -225,7 +230,8 @@ class DetailView extends GetView<DetailController> {
                                                             color: Colors.black,
                                                           )),
                                                       Text(
-                                                          '${homeController.itemQuantities[menuData.idMenu] ?? 1}', // Tampilkan kuantitas dari map
+                                                          menuData.qty
+                                                              .toString(), // Tampilkan kuantitas dari map
                                                           style: GoogleFonts
                                                               .poppins(
                                                             fontSize:
@@ -257,27 +263,17 @@ class DetailView extends GetView<DetailController> {
                                                                 ? 15
                                                                 : 12,
                                                       )),
-                                                  Obx(
-                                                    () {
-                                                      return Text(
-                                                        homeController
-                                                            .calculateSubtotal(
-                                                                harga,
-                                                                menuData
-                                                                    .idMenu!)
-                                                            .toRupiah(),
-                                                        style: TextStyle(
-                                                            fontSize:
-                                                                textScaleFactor <=
-                                                                        1.15
-                                                                    ? 15
-                                                                    : 12,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w700),
-                                                      );
-                                                    },
-                                                  ),
+                                                  Text(
+                                                    hargaSub.toRupiah(),
+                                                    style: TextStyle(
+                                                        fontSize:
+                                                            textScaleFactor <=
+                                                                    1.15
+                                                                ? 15
+                                                                : 12,
+                                                        fontWeight:
+                                                            FontWeight.w700),
+                                                  )
                                                 ],
                                               ),
                                             ],
@@ -303,324 +299,358 @@ class DetailView extends GetView<DetailController> {
                         flex: 3,
                         child: Align(
                           alignment: Alignment.topCenter,
-                          child: Column(
-                            children: [
-                              IntrinsicHeight(
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.only(top: 20, right: 20),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        color: Color(0xFFF9F9F9),
-                                        borderRadius: BorderRadius.circular(8)),
-                                    // color: Colors.blue,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                          top: 20, bottom: 20),
-                                      child: Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.fromLTRB(
-                                                25, 0, 25, 25),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Total",
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.bold,
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                IntrinsicHeight(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: 20, right: 20),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                          color: Color(0xFFF9F9F9),
+                                          borderRadius:
+                                              BorderRadius.circular(8)),
+                                      // color: Colors.blue,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            top: 20, bottom: 20),
+                                        child: Column(
+                                          children: [
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.fromLTRB(
+                                                      25, 0, 25, 25),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    "Total",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 20,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                   ),
-                                                ),
-                                                Text(
-                                                  homeController.totalPrice
-                                                      .toRupiah(),
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.bold,
+                                                  Text(
+                                                    homeController.totalPrice
+                                                        .toRupiah(),
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 20,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.fromLTRB(
-                                                25, 0, 25, 25),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Customer",
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.bold,
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.fromLTRB(
+                                                      25, 0, 25, 25),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    "Customer",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 15,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                   ),
-                                                ),
-                                                Obx(() {
-                                                  if (homeController.id.value !=
-                                                      "") {
-                                                    return SizedBox(
-                                                      width:
-                                                          200, // Sesuaikan lebar berdasarkan desain Anda
-                                                      child: TextField(
-                                                        style: TextStyle(
-                                                          fontSize:
-                                                              textScaleFactor <=
-                                                                      1.15
-                                                                  ? 14
-                                                                  : 14,
-                                                        ),
-                                                        controller: homeController
-                                                            .namaCustomerController,
-                                                        enabled:
-                                                            false, // Membuat TextField menjadi readonly
-                                                        decoration:
-                                                            InputDecoration(
-                                                          filled: true,
-                                                          fillColor:
-                                                              Colors.white,
-                                                          border:
-                                                              OutlineInputBorder(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        10.0),
-                                                            borderSide:
-                                                                BorderSide(
+                                                  Obx(() => homeController
+                                                              .namaCustomer
+                                                              .value !=
+                                                          ""
+                                                      ? SizedBox(
+                                                          height: 50,
+                                                          width:
+                                                              200, // Sesuaikan lebar berdasarkan desain Anda
+                                                          child: TextField(
+                                                            style: TextStyle(
+                                                              fontSize:
+                                                                  textScaleFactor <=
+                                                                          1.15
+                                                                      ? 14
+                                                                      : 14,
+                                                            ),
+                                                            controller:
+                                                                homeController
+                                                                    .namaCustomerController,
+                                                            enabled:
+                                                                false, // Membuat TextField menjadi readonly
+                                                            decoration:
+                                                                InputDecoration(
+                                                              filled: true,
+                                                              fillColor:
+                                                                  Colors.white,
+                                                              border:
+                                                                  OutlineInputBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10.0),
+                                                                borderSide: BorderSide(
                                                                     color: Colors
                                                                         .black),
+                                                              ),
+                                                              hintText:
+                                                                  'Masukkan Nama',
+                                                              suffixIcon: Icon(
+                                                                CarbonIcons
+                                                                    .user_avatar,
+                                                              ),
+                                                            ),
                                                           ),
-                                                          hintText:
-                                                              'Masukkan Nama',
-                                                          suffixIcon: Icon(
-                                                            CarbonIcons
-                                                                .user_avatar,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    );
-                                                  } else {
-                                                    return SizedBox(
-                                                      width:
-                                                          200, // Adjust the width based on your design
-                                                      child: TextField(
-                                                        style: TextStyle(
-                                                          fontSize:
-                                                              textScaleFactor <=
-                                                                      1.15
-                                                                  ? 14
-                                                                  : 14,
-                                                        ),
-                                                        controller: homeController
-                                                            .namaCustomerController,
-                                                        decoration:
-                                                            InputDecoration(
-                                                          filled: true,
-                                                          fillColor:
-                                                              Colors.white,
-                                                          border:
-                                                              OutlineInputBorder(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        10.0),
-                                                            borderSide:
-                                                                BorderSide(
+                                                        )
+                                                      : SizedBox(
+                                                          height: 50,
+                                                          width:
+                                                              200, // Adjust the width based on your design
+                                                          child: TextField(
+                                                            style: TextStyle(
+                                                              fontSize:
+                                                                  textScaleFactor <=
+                                                                          1.15
+                                                                      ? 14
+                                                                      : 14,
+                                                            ),
+                                                            controller:
+                                                                homeController
+                                                                    .namaCustomerController,
+                                                            decoration:
+                                                                InputDecoration(
+                                                              filled: true,
+                                                              fillColor:
+                                                                  Colors.white,
+                                                              border:
+                                                                  OutlineInputBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10.0),
+                                                                borderSide: BorderSide(
                                                                     color: Colors
                                                                         .black),
+                                                              ),
+                                                              hintText:
+                                                                  'Masukkan Nama',
+                                                              suffixIcon: Icon(
+                                                                CarbonIcons
+                                                                    .user_avatar,
+                                                              ),
+                                                            ),
                                                           ),
-                                                          hintText:
-                                                              'Masukkan Nama',
-                                                          suffixIcon: Icon(
-                                                            CarbonIcons
-                                                                .user_avatar,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    );
-                                                  }
-                                                })
-                                              ],
+                                                        ))
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                          Divider(
-                                            height: 2,
-                                            color: Color.fromARGB(
-                                                255, 221, 221, 221),
-                                            thickness: 2,
-                                            indent:
-                                                23, //spacing at the start of divider
-                                            endIndent: 23,
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.fromLTRB(
-                                                25, 25, 25, 0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Items",
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  "${homeController.count}",
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ],
+                                            Divider(
+                                              height: 2,
+                                              color: Color.fromARGB(
+                                                  255, 221, 221, 221),
+                                              thickness: 2,
+                                              indent:
+                                                  23, //spacing at the start of divider
+                                              endIndent: 23,
                                             ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.fromLTRB(
-                                                25, 10, 25, 0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(
-                                                  "Shipping Cost",
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.fromLTRB(
+                                                      25, 25, 25, 0),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    "Items",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
                                                   ),
-                                                ),
-                                                Text(
-                                                  "Free",
-                                                  style: GoogleFonts.poppins(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
+                                                  Text(
+                                                    "${homeController.detailTransaction.length}",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.fromLTRB(
+                                                      25, 10, 25, 0),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    "Shipping Cost",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    "Free",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 20, right: 20),
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Color(0xFF2579FD),
-                                        fixedSize: Size(
-                                            MediaQuery.of(context).size.width *
-                                                0.70,
-                                            50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
+                                Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 20, right: 20),
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Color(0xFF2579FD),
+                                          fixedSize: Size(
+                                              MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.70,
+                                              50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
 
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
                                         ),
-                                      ),
-                                      onPressed: () {
-                                        if (homeController
-                                            .cartList.isNotEmpty) {
+                                        onPressed: () async {
+                                          homeController.getName();
+                                          await EasyLoading.show(
+                                            status: 'loading...',
+                                            maskType: EasyLoadingMaskType.black,
+                                          );
                                           if (homeController
-                                                  .namaCustomerController
-                                                  .text !=
-                                              "") {
-                                            homeController.submitOrder();
-                                            Future.delayed(Duration(seconds: 1),
-                                                () {
-                                              Get.offAllNamed('/navigation');
-                                            });
-                                          } else {
-                                            Get.snackbar(
-                                              'Informasi',
-                                              'Isikan Nama Customer',
-                                              backgroundColor: Colors
-                                                  .blue, // Warna latar belakang
-                                              colorText:
-                                                  Colors.white, // Warna teks
-                                              duration: Duration(
-                                                  seconds:
-                                                      5), // Durasi Snackbar
-                                              snackPosition: SnackPosition
-                                                  .TOP, // Posisi Snackbar
-                                            );
+                                              .detailTransaction.isNotEmpty) {
+                                            if (homeController
+                                                    .namaCustomer.value !=
+                                                "") {
+                                              homeController.submitOrder();
+                                              Future.delayed(
+                                                  Duration(seconds: 1), () {
+                                                Get.off(NavigationView());
+                                                homeController.transaksiResponse
+                                                        .value =
+                                                    TransaksiResponse();
+                                                homeController.detailTransaction
+                                                    .clear();
+                                                homeController
+                                                    .namaCustomerController
+                                                    .value = TextEditingValue(
+                                                  text: "",
+                                                );
+                                                homeController
+                                                    .namaCustomer.value = "";
+                                              });
+                                              EasyLoading.dismiss();
+                                            } else {
+                                              Get.snackbar(
+                                                'Informasi',
+                                                'Isikan Nama Customer', // Warna latar belakang
+                                                colorText:
+                                                    Colors.black, // Warna teks
+                                                duration: Duration(
+                                                    seconds:
+                                                        5), // Durasi Snackbar
+                                                snackPosition: SnackPosition
+                                                    .TOP, // Posisi Snackbar
+                                              );
+                                              EasyLoading.dismiss();
+                                            }
                                           }
-                                        }
-                                      },
-                                      child: Text(
-                                        'Bayar ${homeController.totalPrice.toRupiah()}',
-                                        style: GoogleFonts.poppins(
-                                          textStyle: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                        },
+                                        child: Text(
+                                          'Bayar ${homeController.totalPrice.toRupiah()}',
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 15, right: 20),
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor:
-                                            Color.fromARGB(255, 253, 37, 37),
-                                        fixedSize: Size(
-                                            MediaQuery.of(context).size.width *
-                                                0.70,
-                                            50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 15, right: 20),
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              Color.fromARGB(255, 253, 37, 37),
+                                          fixedSize: Size(
+                                              MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.70,
+                                              50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
 
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
                                         ),
-                                      ),
-                                      onPressed: () {
-                                        Get.back();
-                                      },
-                                      child: Text(
-                                        'Kembali',
-                                        style: GoogleFonts.poppins(
-                                          textStyle: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                        onPressed: () {
+                                          Get.back();
+                                        },
+                                        child: Text(
+                                          'Kembali',
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        right: 20, top: 11),
-                                    child: Text(
-                                      "Dengan mengklik tombol Bayar tersebut, semua pesanan akan masuk pada tampilan kasir untuk melanjutkan pembayaran",
-                                      style: GoogleFonts.poppins(
-                                        textStyle: TextStyle(
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color.fromARGB(
-                                              255, 168, 168, 168),
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          right: 20, top: 11),
+                                      child: Text(
+                                        "Dengan mengklik tombol Bayar tersebut, semua pesanan akan masuk pada tampilan kasir untuk melanjutkan pembayaran",
+                                        style: GoogleFonts.poppins(
+                                          textStyle: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color.fromARGB(
+                                                255, 168, 168, 168),
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ],
+                                    )
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

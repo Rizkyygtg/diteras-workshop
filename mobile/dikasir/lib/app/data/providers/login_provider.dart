@@ -28,11 +28,14 @@ class LoginProvider extends GetxController {
       final token = jsonResponse['data']['token']; // Convert to String
       final name = jsonResponse['data']['name']; // Convert to String
       final email = jsonResponse['data']['email']; // Convert to String
+      final role = jsonResponse['data']['role']; // Convert to String
 
       // Save token to SharedPreferences
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('token', token);
       await prefs.setString('id_waiter', idWaiter);
+      await prefs.setString('name_waiter', name);
+      await prefs.setString('role', role);
       saveTokenToSharedPreferencess(idWaiter, name, email);
       print(token);
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class Transaction extends Model
 {
@@ -15,17 +16,13 @@ class Transaction extends Model
         'status',
         'total_price',
         'total_pay',
+        'waiter_id',
         'total_return',
         'customer_name',
         'payment_type'
     ];
 
     public $incrementing = false;
-
-    public function detailTransaction()
-    {
-        return $this->hasMany(DetailTransaction::class);
-    }
 
     public function table()
     {
@@ -36,6 +33,20 @@ class Transaction extends Model
     {
         return $this->belongsTo(User::class, 'waiter_id');
 
+    }
+    public function detail_transaction()
+    {
+        return $this->hasMany(DetailTransaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
+    }
+
+    public function getCreatedAtAttribute($value)
+    {
+        return Carbon::parse($value)->format('Y-m-d H:i:s');
+    }
+
+    public function getUpdatedAtAttribute($value)
+    {
+        return Carbon::parse($value)->format('Y-m-d H:i:s');
     }
 
 }

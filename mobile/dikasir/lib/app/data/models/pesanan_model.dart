@@ -1,5 +1,7 @@
+import 'package:mobx/mobx.dart';
+
 class Pesanan {
-  List<DataPesanan>? data;
+  List<DataResponse>? data;
   int? code;
   bool? status;
 
@@ -7,9 +9,9 @@ class Pesanan {
 
   Pesanan.fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
-      data = <DataPesanan>[];
+      data = <DataResponse>[];
       json['data'].forEach((v) {
-        data?.add(DataPesanan.fromJson(v['transaksi']));
+        data?.add(DataResponse.fromJson(v['transaksi']));
       });
     }
     code = json['code'];
@@ -29,13 +31,13 @@ class Pesanan {
   }
 }
 
-class DataPesanan {
-  Transaksi? transaksi;
+class DataResponse {
+  TransaksiResponse? transaksi;
 
-  DataPesanan({this.transaksi});
+  DataResponse({this.transaksi});
 
-  DataPesanan.fromJson(Map<String, dynamic> json) {
-    transaksi = Transaksi?.fromJson(json);
+  DataResponse.fromJson(Map<String, dynamic> json) {
+    transaksi = TransaksiResponse?.fromJson(json);
   }
 
   Map<String, dynamic> toJson() {
@@ -43,7 +45,7 @@ class DataPesanan {
   }
 }
 
-class Transaksi {
+class TransaksiResponse {
   String? id;
   int? totalPrice;
   int? totalPay;
@@ -52,11 +54,12 @@ class Transaksi {
   String? customerName;
   String? tableId;
   String? status;
+  String? paymentType;
   String? createdAt;
   String? updatedAt;
-  List<DetailTransaksi>? detailTransaction;
+  List<DetailTransaksiResponse>? detailTransaction;
 
-  Transaksi({
+  TransaksiResponse({
     this.id,
     this.totalPrice,
     this.totalPay,
@@ -65,12 +68,13 @@ class Transaksi {
     this.customerName,
     this.tableId,
     this.status,
+    this.paymentType,
     this.createdAt,
     this.updatedAt,
     this.detailTransaction,
   });
 
-  Transaksi.fromJson(Map<String, dynamic> json) {
+  TransaksiResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     totalPrice = json['total_price'];
     totalPay = json['total_pay'];
@@ -79,12 +83,13 @@ class Transaksi {
     customerName = json['customer_name'];
     tableId = json['table_id'];
     status = json['status'];
+    paymentType = json['payment_type'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     if (json['detail_transaction'] != null) {
-      detailTransaction = <DetailTransaksi>[];
+      detailTransaction = <DetailTransaksiResponse>[];
       json['detail_transaction'].forEach((v) {
-        detailTransaction?.add(DetailTransaksi.fromJson(v));
+        detailTransaction?.add(DetailTransaksiResponse.fromJson(v));
       });
     }
   }
@@ -99,6 +104,7 @@ class Transaksi {
     data['customer_name'] = customerName;
     data['table_id'] = tableId;
     data['status'] = status;
+    data['payment_type'] = paymentType;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     if (detailTransaction != null) {
@@ -109,96 +115,64 @@ class Transaksi {
   }
 }
 
-class DetailTransaksi {
+class DetailTransaksiResponse {
   String? id;
   String? menuId;
-  int? qTY;
+  String? transactionId;
+  int? qty;
   int? subTotal;
   String? status;
   String? createdAt;
   String? updatedAt;
-  Menu? menu;
+  String? name;
+  String? category;
+  int? price;
+  String? picture;
 
-  DetailTransaksi({
+  DetailTransaksiResponse({
     this.id,
     this.menuId,
-    this.qTY,
+    this.transactionId,
+    this.qty,
     this.subTotal,
     this.status,
     this.createdAt,
     this.updatedAt,
-    this.menu,
+    this.name,
+    this.category,
+    this.price,
+    this.picture,
   });
 
-  DetailTransaksi.fromJson(Map<String, dynamic> json) {
+  DetailTransaksiResponse.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     menuId = json['menu_id'];
-    qTY = json['qty'];
+    transactionId = json['transaction_id'];
+    qty = json['qty'];
     subTotal = json['sub_total'];
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    menu = json['menu'] != null ? Menu?.fromJson(json['menu']) : null;
+    name = json['name'];
+    category = json['category'];
+    price = json['price'];
+    picture = json['picture'];
   }
 
   Map<String, dynamic> toJson() {
     final data = <String, dynamic>{};
     data['id'] = id;
     data['menu_id'] = menuId;
-    data['qty'] = qTY;
+    data['transaction_id'] = transactionId;
+    data['qty'] = qty;
     data['sub_total'] = subTotal;
     data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    if (menu != null) {
-      data['menu'] = menu?.toJson();
-    }
-    return data;
-  }
-}
-
-class Menu {
-  String? id;
-  String? name;
-  String? category;
-  String? status;
-  int? price;
-  String? picture;
-  String? createdAt;
-  String? updatedAt;
-
-  Menu({
-    this.id,
-    this.name,
-    this.category,
-    this.status,
-    this.price,
-    this.picture,
-    this.createdAt,
-    this.updatedAt,
-  });
-
-  Menu.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    category = json['category'];
-    status = json['status'];
-    price = json['price'];
-    picture = json['picture'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['id'] = id;
     data['name'] = name;
     data['category'] = category;
-    data['status'] = status;
     data['price'] = price;
     data['picture'] = picture;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
     return data;
   }
 }

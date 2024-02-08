@@ -1,5 +1,5 @@
 class Api {
-  static const koneksi = "http://192.168.0.108:8000/api";
+  static const koneksi = "http://192.168.0.108:8000/api/v1";
   static const gambar = "http://192.168.0.108:8000/";
   static const signIn = "$koneksi/validate/loginWaiter";
   static const getToken = "$koneksi/validate/getTokenCustomer";

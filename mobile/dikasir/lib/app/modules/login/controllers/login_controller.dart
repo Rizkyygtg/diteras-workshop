@@ -39,7 +39,21 @@ class LoginController extends GetxController {
           await loginProvider.value.loginWaiter(email, password, fcmToken);
 
       if (response.statusCode == 200) {
-        Get.offAllNamed('/navigation');
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        String? token = prefs.getString('token');
+        String? role = prefs.getString('role');
+
+        if (role == "waiter") {
+          print("b");
+          Future.delayed(Duration(seconds: 2), () {
+            Get.offAllNamed('/navigation');
+          });
+        } else if (role == "chef") {
+          print("a");
+          Future.delayed(Duration(seconds: 2), () {
+            Get.offAllNamed('/navigation-chef');
+          });
+        }
       } else {
         Get.snackbar(
           'Login Gagal',

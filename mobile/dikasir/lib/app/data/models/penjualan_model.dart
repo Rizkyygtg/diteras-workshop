@@ -16,18 +16,17 @@ class Penjualan {
     status = json['status'];
   }
 
-Map<String, dynamic> toJson() {
-  final Map<String, dynamic> data = {};
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
 
-  if (this.data != null) {
-    data['data'] = this.data?.map((v) => v.toJson()).toList();
+    if (this.data != null) {
+      data['data'] = this.data?.map((v) => v.toJson()).toList();
+    }
+    data['code'] = this.code;
+    data['status'] = this.status;
+
+    return data;
   }
-  data['code'] = this.code;
-  data['status'] = this.status;
-
-  return data;
-}
-
 }
 
 class Data {

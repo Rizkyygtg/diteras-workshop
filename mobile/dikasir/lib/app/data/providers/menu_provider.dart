@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/penjualan_model.dart';
+import '../models/pesanan_model.dart';
 import '../models/search_model.dart';
 
 class MenuProvider extends GetxController {
@@ -21,6 +22,7 @@ class MenuProvider extends GetxController {
     );
 
     if (response.statusCode == 200) {
+      print(response.body);
       return Search.fromJson(jsonDecode(response.body));
     } else {
       throw Exception('Gagal melakukan pencarian');
@@ -64,10 +66,8 @@ class MenuProvider extends GetxController {
   }
 
   Future<http.Response> postOrder(
-    List<Datasearch> cartList,
     Map<String, dynamic> detailOrderan,
-    Map<String, int> itemQuantities,
-    String? id_transaksi,
+    List<DetailTransaksiResponse> transaksi,
   ) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? token = prefs.getString('token');
@@ -77,16 +77,18 @@ class MenuProvider extends GetxController {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer $token',
     };
-    if (id_transaksi != null) {
-      List<Map<String, dynamic>> orderanData = cartList.map((item) {
-        final int quantity = itemQuantities[item.idMenu!] ?? 1;
-        final num totalPrice = (item.harga! * quantity) - 0;
+
+    if (detailOrderan['id'] != null) {
+      List<Map<String, dynamic>> orderanData = transaksi.map((item) {
+        // final int quantity = itemQuantities[item.idMenu!] ?? 1;
+        // final num totalPrice = (item.harga! * quantity) - 0;
         return {
-          "id": id_transaksi,
-          "menu_id": item.idMenu,
-          "qty": quantity,
-          "sub_total": totalPrice,
-          "status": "ordered"
+          "id": item.id.toString(),
+          "transaction_id": item.transactionId.toString(),
+          "menu_id": item.menuId,
+          "qty": item.qty,
+          "sub_total": item.subTotal,
+          "status": "ordered",
         };
       }).toList();
 
@@ -109,15 +111,16 @@ class MenuProvider extends GetxController {
 
       return response;
     } else {
-      List<Map<String, dynamic>> orderanData = cartList.map((item) {
-        final int quantity = itemQuantities[item.idMenu!] ?? 1;
-        final num totalPrice = (item.harga! * quantity) - 0;
+      List<Map<String, dynamic>> orderanData = transaksi.map((item) {
+        // final int quantity = itemQuantities[item.idMenu!] ?? 1;
+        // final num totalPrice = (item.harga! * quantity) - 0;
         return {
           "id": null,
-          "menu_id": item.idMenu,
-          "qty": quantity,
-          "sub_total": totalPrice,
-          "status": "ordered"
+          "transaction_id": null,
+          "menu_id": item.menuId,
+          "qty": item.qty,
+          "sub_total": item.subTotal,
+          "status": "ordered",
         };
       }).toList();
 
