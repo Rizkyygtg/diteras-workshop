@@ -6,6 +6,7 @@ environment:
   sdk: '>=3.2.4 <4.0.0'
 
 dependencies: 
+  dropdown_search: ^2.0.0
   flutter_easyloading: ^3.0.5
   carbon_icons: ^0.0.1+2
   intl: ^0.18.1

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_import, non_constant_identifier_names
 
 import 'dart:convert';
+import 'package:dikasir/app/data/models/noMeja_model.dart';
 import 'package:dikasir/app/data/providers/services.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -65,6 +66,24 @@ class MenuProvider extends GetxController {
     }
   }
 
+  Future<NoMeja> getDataNoMeja() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String? token = prefs.getString('token');
+    final response = await http.get(
+      Uri.parse(Api.noMeja),
+      headers: {
+        'Authorization':
+            'Bearer $token', // Gantilah [TOKEN] dengan token yang sesuai
+      },
+    );
+    print(response.body);
+    if (response.statusCode == 200) {
+      return NoMeja.fromJson(jsonDecode(response.body));
+    } else {
+      throw Exception('Gagal memuat data');
+    }
+  }
+
   Future<http.Response> postOrder(
     Map<String, dynamic> detailOrderan,
     List<DetailTransaksiResponse> transaksi,
@@ -88,7 +107,6 @@ class MenuProvider extends GetxController {
           "menu_id": item.menuId,
           "qty": item.qty,
           "sub_total": item.subTotal,
-          "status": "ordered",
         };
       }).toList();
 
@@ -120,7 +138,7 @@ class MenuProvider extends GetxController {
           "menu_id": item.menuId,
           "qty": item.qty,
           "sub_total": item.subTotal,
-          "status": "ordered",
+          "status": "Waiting_for_cooking",
         };
       }).toList();
 

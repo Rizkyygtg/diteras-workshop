@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:carbon_icons/carbon_icons.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -163,6 +164,10 @@ class LoginView extends GetView<LoginController> {
                             onPressed: () async {
                               SharedPreferences sharedPreferences =
                                   await SharedPreferences.getInstance();
+                              await EasyLoading.show(
+                                status: 'loading...',
+                                maskType: EasyLoadingMaskType.black,
+                              );
                               String? token =
                                   sharedPreferences.getString('tokenFcm');
                               print("login clicked");

@@ -1,3 +1,4 @@
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 
 class NavigationChefController extends GetxController {
@@ -8,6 +9,7 @@ class NavigationChefController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    EasyLoading.dismiss();
   }
 
   @override

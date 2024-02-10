@@ -45,6 +45,7 @@ class _SemuaState extends State<Semua> {
     print('devicePixelRatio: ${query.devicePixelRatio}');
 
     return Scaffold(
+      backgroundColor: Color(0xFFFDFF2EC),
       body: MediaQuery(
         data: query.copyWith(
             textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15)),
@@ -57,7 +58,7 @@ class _SemuaState extends State<Semua> {
             child: Container(
               height: mediaHeight,
               decoration: BoxDecoration(
-                border: Border.all(width: 0),
+                color: Color.fromARGB(255, 192, 225, 215),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: SingleChildScrollView(
@@ -219,17 +220,20 @@ class _SemuaState extends State<Semua> {
                                                     alignment:
                                                         Alignment.topLeft,
                                                     child: Text(
-                                                      maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      menuData.nama ?? '',
-                                                      style: TextStyle(
-                                                        fontSize: 20,
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        menuData.nama ?? '',
+                                                        style: GoogleFonts.poppins(
+                                                            fontSize:
+                                                                textScaleFactor <=
+                                                                        1.15
+                                                                    ? 17
+                                                                    : 12,
+                                                            color: Colors.black,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .w700)),
                                                   ),
                                                 ),
                                                 Padding(
@@ -240,14 +244,17 @@ class _SemuaState extends State<Semua> {
                                                     alignment:
                                                         Alignment.bottomLeft,
                                                     child: Text(
-                                                      harga.toRupiah(),
-                                                      style: TextStyle(
-                                                        fontSize: 16,
-                                                        color: Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
+                                                        harga.toRupiah(),
+                                                        style: GoogleFonts.poppins(
+                                                            fontSize:
+                                                                textScaleFactor <=
+                                                                        1.15
+                                                                    ? 15
+                                                                    : 12,
+                                                            color: Colors.black,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .w400)),
                                                   ),
                                                 ),
                                               ],

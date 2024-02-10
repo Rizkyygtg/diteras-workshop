@@ -1,4 +1,7 @@
+// ignore_for_file: prefer_const_constructors, sort_child_properties_last
+
 import 'package:dikasir/app/modules/konfimasiPesanan/controllers/konfimasi_pesanan_controller.dart';
+import 'package:dikasir/app/modules/utils/formatDate.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -13,7 +16,7 @@ class WaitingCook extends StatefulWidget {
 }
 
 class _WaitingCookStateState extends State<WaitingCook> {
-  KonfimasiPesananController controller =
+  KonfimasiPesananController konfimasiPesananController =
       Get.find<KonfimasiPesananController>();
   // ProfileController profileController = Get.find<ProfileController>();
 
@@ -26,7 +29,7 @@ class _WaitingCookStateState extends State<WaitingCook> {
       data: query.copyWith(
           textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15)),
       child: RefreshIndicator(
-        onRefresh: () async => await controller.loadProses(),
+        onRefresh: () async => await konfimasiPesananController.loadDikirim(),
         child: CustomScrollView(
           slivers: [
             SliverList(
@@ -45,17 +48,60 @@ class _WaitingCookStateState extends State<WaitingCook> {
     final mediaHeight =
         MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top;
 
+    final baseColorHex = 0xFFE0E0E0;
+    final highlightColorHex = 0xFFC0C0C0;
     final mediaWidth = MediaQuery.of(context).size.width;
     return Container(
       child: Obx(() {
-        if (controller.isLoading.value) {
+        if (konfimasiPesananController.isLoading.value) {
+          return Shimmer.fromColors(
+            baseColor: Color(baseColorHex),
+            highlightColor: Color(highlightColorHex),
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Container(
+                height: mediaHeight,
+                child: ListView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemCount: 5,
+                    itemBuilder: (BuildContext context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          height: mediaHeight * 0.25,
+                          decoration: const BoxDecoration(
+                            color: Colors.orange,
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(
+                                20,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+              ),
+            ),
+          );
+        } else if (konfimasiPesananController.pesananDikirim.data?.isEmpty ??
+            true) {
+          return Container(
+            height: mediaHeight * 0.25,
+            child: Center(
+              child: Lottie.asset('assets/notList.json', repeat: true),
+            ),
+          );
+        } else {
+          // return Container();
           return ListView.builder(
-            itemCount: 3,
+            itemCount: konfimasiPesananController.pesananDikirim.data!.length,
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemBuilder: (BuildContext context, int index) {
-              // final orderData = controller.pesananProses.data![index];
-              // final totalHarga = (orderData.transaksi?.totalHarga ?? 0);
+              final orderData =
+                  konfimasiPesananController.pesananDikirim.data![index];
+              final totalHarga = (orderData.transaksi!.price ?? 0);
               return GestureDetector(
                 onTap: () {
                   // Get.to(DetailTransaksiView(),
@@ -85,7 +131,7 @@ class _WaitingCookStateState extends State<WaitingCook> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "Sate Ayam 4T Mumer",
+                                  orderData.transaksi!.name.toString(),
                                   style: GoogleFonts.poppins(
                                     textStyle: TextStyle(
                                       fontSize: 17,
@@ -112,7 +158,7 @@ class _WaitingCookStateState extends State<WaitingCook> {
                                     width: mediaWidth / 15,
                                     child: Image(
                                       image: AssetImage(
-                                          "assets/logo_dikantin.png"),
+                                          "assets/dikasir_polije_new.png"),
                                     )),
                               ],
                             ),
@@ -129,187 +175,267 @@ class _WaitingCookStateState extends State<WaitingCook> {
                           ),
                           Container(
                             padding: EdgeInsets.fromLTRB(20, 10, 20, 10),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            child: Column(
                               children: [
-                                Container(
-                                  child: Row(
-                                    children: [
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      child: Row(
                                         children: [
-                                          Text(
-                                            "Kode Transaksi",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal,
+                                          Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "Kode Transaksi",
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
                                               ),
-                                            ),
+                                              Text(
+                                                orderData
+                                                    .transaksi!.transactionId
+                                                    .toString(),
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                          Text(
-                                            "TRK10243262736",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.w600,
+                                          SizedBox(
+                                            width: 20,
+                                          ),
+                                          Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "tanggal",
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
                                               ),
-                                            ),
+                                              Text(
+                                                orderData.transaksi!.tanggal
+                                                    .toString(),
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            width: 20,
+                                          ),
+                                          Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "Jam",
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                orderData.transaksi!.jam
+                                                    .toString(),
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            width: 20,
+                                          ),
+                                          Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "Status",
+                                                style: GoogleFonts.poppins(
+                                                  fontSize: 14,
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                              ),
+                                              Text(
+                                                orderData.status.toString(),
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.red,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
-                                      SizedBox(
-                                        width: 20,
-                                      ),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                    ),
+                                    Container(
+                                      child: Row(
                                         children: [
-                                          Text(
-                                            "tanggal",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal,
+                                          Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "Total QTY",
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
                                               ),
-                                            ),
+                                              Text(
+                                                orderData.transaksi!.qty
+                                                    .toString(),
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                          Text(
-                                            "10 - 10 - 2023",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.w600,
+                                          SizedBox(
+                                            width: 20,
+                                          ),
+                                          Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                "Sub Total",
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                ),
                                               ),
-                                            ),
+                                              Text(
+                                                orderData.transaksi!.subTotal!
+                                                    .toRupiah(),
+                                                style: GoogleFonts.poppins(
+                                                  textStyle: TextStyle(
+                                                    fontSize: 14,
+                                                    color: Colors.black,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
-                                      SizedBox(
-                                        width: 20,
-                                      ),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "Jam",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal,
-                                              ),
-                                            ),
-                                          ),
-                                          Text(
-                                            "10:24",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        width: 20,
-                                      ),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "Status",
-                                            style: GoogleFonts.poppins(
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 12,
+                                ),
+                                Row(
+                                  children: [
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          "Nama Customer",
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
                                               fontSize: 14,
                                               color: Colors.black,
                                               fontWeight: FontWeight.normal,
                                             ),
                                           ),
-                                          Text(
-                                            "sedang di masak",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.red,
-                                                fontWeight: FontWeight.w600,
-                                              ),
+                                        ),
+                                        Text(
+                                          orderData.transaksi!.customer_name
+                                              .toString(),
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  child: Row(
-                                    children: [
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "Total QTY",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal,
-                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      width: 20,
+                                    ),
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          "No Meja",
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.normal,
                                             ),
                                           ),
-                                          Text(
-                                            "3",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.w600,
-                                              ),
+                                        ),
+                                        Text(
+                                          orderData.transaksi!.number_table
+                                              .toString(),
+                                          style: GoogleFonts.poppins(
+                                            textStyle: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.black,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        width: 20,
-                                      ),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "Sub Total",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.normal,
-                                              ),
-                                            ),
-                                          ),
-                                          Text(
-                                            "RP. 10000",
-                                            style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                )
                               ],
                             ),
                           ),
@@ -323,40 +449,174 @@ class _WaitingCookStateState extends State<WaitingCook> {
                               endIndent: 23,
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 10, 20, 5),
-                            child: Align(
-                              alignment: Alignment.bottomRight,
-                              child: ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                  primary: Colors
-                                      .blue, // Warna latar belakang tombol
-                                  onPrimary: Colors
-                                      .white, // Warna teks tombol saat di atas latar belakang
-                                  elevation:
-                                      0, // Jarak bayangan tombol (0 untuk menghapus bayangan)
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                        8.0), // Sesuaikan dengan radius yang diinginkan
-                                    side: BorderSide(
-                                        color:
-                                            Colors.blue), // Warna tepi tombol
-                                  ), // Menampilkan kursor yang sesuai saat tombol dalam keadaan aktif
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(20, 10, 10, 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Note",
+                                      style: GoogleFonts.poppins(
+                                        textStyle: TextStyle(
+                                          fontSize: 15,
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 2,
+                                    ),
+                                    Text(
+                                        "Tekan tombol 'Memasak' untuk melakukan proses memasak")
+                                  ],
                                 ),
-                                onPressed: () async {},
-                                child: Text(
-                                  "Selesai",
-                                  style: GoogleFonts.poppins(
-                                    textStyle: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.blue,
-                                      fontWeight: FontWeight.bold,
+                              ),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(20, 10, 20, 10),
+                                child: Align(
+                                  alignment: Alignment.bottomRight,
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      primary: Color(
+                                          0xFFF488D7A), // Warna latar belakang tombol
+                                      onPrimary: Colors
+                                          .white, // Warna teks tombol saat di atas latar belakang
+                                      elevation:
+                                          0, // Jarak bayangan tombol (0 untuk menghapus bayangan)
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                            8.0), // Sesuaikan dengan radius yang diinginkan
+                                        side: BorderSide(
+                                          color: Color(0xFFF488D7A),
+                                        ), // Warna tepi tombol
+                                      ), // Menampilkan kursor yang sesuai saat tombol dalam keadaan aktif
+                                    ),
+                                    onPressed: () async {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AlertDialog(
+                                            content: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                SizedBox(height: 20),
+                                                Center(
+                                                  child: Text(
+                                                    "Apakah anda yakin ?",
+                                                    style: TextStyle(
+                                                      color: Color(0xff3CA2D9),
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 17
+                                                              : 14,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            actions: <Widget>[
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  ElevatedButton(
+                                                    child: Text(
+                                                      'Ya',
+                                                      style:
+                                                          GoogleFonts.poppins(
+                                                        textStyle: TextStyle(
+                                                          fontSize: 12,
+                                                          color: Colors.white,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    onPressed: () async {
+                                                      await konfimasiPesananController
+                                                          .confirmPesanan(
+                                                        "1",
+                                                        orderData
+                                                            .transaksi!.menuId
+                                                            .toString(),
+                                                        orderData.transaksi!
+                                                            .transactionId
+                                                            .toString(),
+                                                      );
+                                                      Get.back();
+                                                    },
+                                                    style: ElevatedButton
+                                                        .styleFrom(
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10.0),
+                                                      ),
+                                                      backgroundColor:
+                                                          Colors.green,
+                                                    ),
+                                                  ),
+                                                  SizedBox(width: 8),
+                                                  ElevatedButton(
+                                                    child: Text(
+                                                      'Tidak',
+                                                      style:
+                                                          GoogleFonts.poppins(
+                                                        textStyle: TextStyle(
+                                                          fontSize: 12,
+                                                          color: Colors.white,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    onPressed: () {
+                                                      Get.back();
+                                                    },
+                                                    style: ElevatedButton
+                                                        .styleFrom(
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10.0),
+                                                      ),
+                                                      backgroundColor:
+                                                          Colors.red,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Text(
+                                      "Memasak",
+                                      style: GoogleFonts.poppins(
+                                        textStyle: TextStyle(
+                                          fontSize: 14,
+                                          color: Color(0xFFF488D7A),
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
+                            ],
                           ),
                         ],
                       ),
@@ -364,184 +624,6 @@ class _WaitingCookStateState extends State<WaitingCook> {
               );
             },
           );
-          // return Shimmer.fromColors(
-          //   baseColor: Color(baseColorHex),
-          //   highlightColor: Color(highlightColorHex),
-          //   child: Padding(
-          //     padding: const EdgeInsets.all(10),
-          //     child: Container(
-          //       height: mediaHeight,
-          //       child: ListView.builder(
-          //           physics: NeverScrollableScrollPhysics(),
-          //           shrinkWrap: true,
-          //           itemCount: 5,
-          //           itemBuilder: (BuildContext context, index) {
-          //             return Padding(
-          //               padding: const EdgeInsets.all(8.0),
-          //               child: Container(
-          //                 height: mediaHeight * 0.25,
-          //                 decoration: const BoxDecoration(
-          //                   color: Colors.orange,
-          //                   borderRadius: BorderRadius.all(
-          //                     Radius.circular(
-          //                       20,
-          //                     ),
-          //                   ),
-          //                 ),
-          //               ),
-          //             );
-          //           }),
-          //     ),
-          //   ),
-          // );
-        } else if (controller.pesananProses.data?.isEmpty ?? true) {
-          return Container(
-            height: mediaHeight * 0.25,
-            child: Center(
-              child: Lottie.asset('assets/notList.json', repeat: true),
-            ),
-          );
-        } else {
-          return Container();
-          // return ListView.builder(
-          //   itemCount: controller.pesananProses.data!.length,
-          //   physics: NeverScrollableScrollPhysics(),
-          //   shrinkWrap: true,
-          //   itemBuilder: (BuildContext context, int index) {
-          //     final orderData = controller.pesananProses.data![index];
-          //     final totalHarga = (orderData.transaksi?.totalHarga ?? 0);
-          //     return GestureDetector(
-          //       onTap: () {
-          //         Get.to(DetailTransaksiView(),
-          //             arguments: orderData.transaksi?.kodeTr);
-          //       },
-          //       child: Padding(
-          //         padding: const EdgeInsets.only(
-          //             top: 10, left: 10, right: 10, bottom: 5),
-          //         child: Card(
-          //             color: Colors.white,
-          //             key: ValueKey(
-          //                 orderData.transaksi?.kodeTr), // Gunakan key unik
-          //             shape: RoundedRectangleBorder(
-          //               borderRadius: BorderRadius.circular(
-          //                   10.0), // Sesuaikan dengan radius yang diinginkan
-          //             ),
-          //             elevation: 5,
-          //             // color: Colors.red,
-          //             child: Column(
-          //               children: [
-          //                 ListTile(
-          //                   leading: CircleAvatar(
-          //                     backgroundImage:
-          //                         profileController.profile.value.data?.foto !=
-          //                                 null
-          //                             // ignore: dead_code
-          //                             ? NetworkImage(
-          //                                 Api.gambar +
-          //                                     profileController
-          //                                         .profile.value.data!.foto!
-          //                                         .toString(),
-          //                               ) as ImageProvider<Object>
-          //                             : AssetImage("assets/logo_dikantin.png"),
-          //                   ),
-          //                   title: Text(
-          //                     "#${orderData.transaksi!.kodeTr.toString()}",
-          //                     style: GoogleFonts.poppins(
-          //                         textStyle: TextStyle(
-          //                             fontSize: 14,
-          //                             color: Colors.black,
-          //                             fontWeight: FontWeight.bold)),
-          //                   ),
-          //                   subtitle: Text(
-          //                     orderData.transaksi!.tanggal.toString(),
-          //                     style: GoogleFonts.poppins(
-          //                         textStyle: TextStyle(
-          //                             fontSize: 12,
-          //                             fontWeight: FontWeight.normal)),
-          //                   ),
-          //                 ),
-          //                 Container(
-          //                   padding: EdgeInsets.all(10),
-          //                   // color: Colors.blue,
-          //                   child: Column(
-          //                       mainAxisAlignment:
-          //                           MainAxisAlignment.spaceAround,
-          //                       children: [
-          //                         Row(
-          //                           mainAxisAlignment:
-          //                               MainAxisAlignment.spaceBetween,
-          //                           children: [
-          //                             Text(
-          //                               "Total Menu",
-          //                               style: GoogleFonts.poppins(
-          //                                   textStyle: TextStyle(
-          //                                       fontSize: 14,
-          //                                       color: Colors.black,
-          //                                       fontWeight: FontWeight.normal)),
-          //                             ),
-          //                             Text(
-          //                               "${orderData.transaksi!.detailTransaksi!.length.toString()} menu",
-          //                               style: GoogleFonts.poppins(
-          //                                   textStyle: TextStyle(
-          //                                       fontSize: 14,
-          //                                       color: Colors.black,
-          //                                       fontWeight: FontWeight.bold)),
-          //                             ),
-          //                           ],
-          //                         ),
-          //                         Row(
-          //                           mainAxisAlignment:
-          //                               MainAxisAlignment.spaceBetween,
-          //                           children: [
-          //                             Text(
-          //                               "Total",
-          //                               style: GoogleFonts.poppins(
-          //                                   textStyle: TextStyle(
-          //                                       fontSize: 14,
-          //                                       color: Colors.black,
-          //                                       fontWeight: FontWeight.normal)),
-          //                             ),
-          //                             Text(
-          //                               totalHarga.toRupiah(),
-          //                               style: GoogleFonts.poppins(
-          //                                   textStyle: TextStyle(
-          //                                       fontSize: 14,
-          //                                       color: Colors.black,
-          //                                       fontWeight: FontWeight.bold)),
-          //                             )
-          //                           ],
-          //                         ),
-          //                         Row(
-          //                           mainAxisAlignment:
-          //                               MainAxisAlignment.spaceBetween,
-          //                           children: [
-          //                             Text("Status",
-          //                                 style: GoogleFonts.poppins(
-          //                                     fontSize: 14,
-          //                                     color: Colors.black,
-          //                                     fontWeight: FontWeight.normal)),
-          //                             Text(
-          //                               orderData.status
-          //                                       .toString()
-          //                                       .contains('null')
-          //                                   ? ''
-          //                                   : orderData.status.toString(),
-          //                               style: GoogleFonts.poppins(
-          //                                   textStyle: TextStyle(
-          //                                       fontSize: 14,
-          //                                       color: Colors.red,
-          //                                       fontWeight: FontWeight.bold)),
-          //                             ),
-          //                           ],
-          //                         ),
-          //                       ]),
-          //                 )
-          //               ],
-          //             )),
-          //       ),
-          //     );
-          //   },
-          // );
         }
       }),
     );

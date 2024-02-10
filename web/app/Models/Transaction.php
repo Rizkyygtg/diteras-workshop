@@ -17,6 +17,7 @@ class Transaction extends Model
         'total_price',
         'total_pay',
         'waiter_id',
+        'table_id',
         'total_return',
         'customer_name',
         'payment_type'
@@ -35,6 +36,11 @@ class Transaction extends Model
 
     }
     public function detail_transaction()
+    {
+        return $this->hasMany(DetailTransaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
+    }
+
+    public function detailTransaction()
     {
         return $this->hasMany(DetailTransaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
     }

@@ -4,6 +4,8 @@ import 'package:buttons_tabbar/buttons_tabbar.dart';
 import 'package:carbon_icons/carbon_icons.dart';
 import 'package:dikasir/app/modules/detail/views/detail_view.dart';
 import 'package:dikasir/app/modules/utils/formatDate.dart';
+import 'package:dikasir/app/modules/utils/makanan.dart';
+import 'package:dikasir/app/modules/utils/minuman.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -52,19 +54,19 @@ class HomeView extends GetView<HomeController> {
                         Expanded(
                           flex: 3,
                           child: Container(
+                            color: Color(0xFFFDFF2EC),
                             child: Padding(
-                              padding: const EdgeInsets.only(left: 20),
+                              padding: const EdgeInsets.only(left: 30),
                               child: Row(
                                 children: [
-                                  Text(
-                                    "Sip",
-                                    style: GoogleFonts.greatVibes(
-                                        textStyle: TextStyle(
-                                            fontSize: 65,
-                                            fontWeight: FontWeight.bold)),
+                                  Image.asset(
+                                    "assets/dikasir_3.png",
+                                    width: 90,
+                                    height: 90,
+                                    fit: BoxFit.fill,
                                   ),
                                   SizedBox(
-                                    width: 15,
+                                    width: 10,
                                   ),
                                   Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -75,6 +77,7 @@ class HomeView extends GetView<HomeController> {
                                         "Tefa Kasir",
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
+                                                color: Color(0xFFF488D7A),
                                                 fontSize: 25,
                                                 fontWeight: FontWeight.w400)),
                                       ),
@@ -82,15 +85,20 @@ class HomeView extends GetView<HomeController> {
                                         "Sistem Informasi Kasir Tefa Bakery",
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
+                                                color: Color(0xFFF488D7A),
                                                 fontSize: 15,
-                                                fontWeight: FontWeight.w300)),
+                                                fontWeight: FontWeight.w500)),
                                       ),
-                                      Text(
-                                        "Jl. Mastrip, Krajan Timur, Sumbersari, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
-                                        style: GoogleFonts.poppins(
-                                            textStyle: TextStyle(
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.w300)),
+                                      Container(
+                                        width: 400,
+                                        child: Text(
+                                          "Jl. Mastrip, Krajan Timur, Sumbersari, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121",
+                                          style: GoogleFonts.poppins(
+                                              color: Color(0xFFF488D7A),
+                                              textStyle: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w500)),
+                                        ),
                                       ),
                                     ],
                                   )
@@ -102,6 +110,7 @@ class HomeView extends GetView<HomeController> {
                         Expanded(
                           flex: 2,
                           child: Container(
+                            color: Color(0xFFFDFF2EC),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -109,7 +118,7 @@ class HomeView extends GetView<HomeController> {
                                   padding: const EdgeInsets.only(top: 10),
                                   child: Divider(
                                     height: 2,
-                                    color: Colors.black38,
+                                    color: Color(0xFFF488D7A),
                                     thickness: 1,
                                     indent:
                                         50, //spacing at the start of divider
@@ -127,15 +136,17 @@ class HomeView extends GetView<HomeController> {
                                         "Menu",
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
+                                                color: Color(0xFFF488D7A),
                                                 fontSize: 20,
-                                                fontWeight: FontWeight.w400)),
+                                                fontWeight: FontWeight.w500)),
                                       ),
                                       Text(
                                         "Silahkan pilih kategori yang tersedia",
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
+                                                color: Color(0xFFF488D7A),
                                                 fontSize: 15,
-                                                fontWeight: FontWeight.w300)),
+                                                fontWeight: FontWeight.w400)),
                                       ),
                                     ],
                                   ),
@@ -147,6 +158,7 @@ class HomeView extends GetView<HomeController> {
                         Expanded(
                           flex: 10,
                           child: Container(
+                            color: Color(0xFFFDFF2EC),
                             child: NestedScrollView(
                               headerSliverBuilder: (context, isScrolled) {
                                 return <Widget>[
@@ -160,7 +172,8 @@ class HomeView extends GetView<HomeController> {
                                         controller: controller.tabController,
                                         labelColor: Colors.white,
                                         dividerColor: Colors.transparent,
-                                        unselectedLabelColor: Colors.black,
+                                        unselectedLabelColor:
+                                            Color(0xFFF488D7A),
                                         isScrollable: true,
                                         labelStyle: GoogleFonts.poppins(
                                           textStyle: TextStyle(
@@ -176,7 +189,7 @@ class HomeView extends GetView<HomeController> {
                                           ),
                                         ),
                                         indicator: BoxDecoration(
-                                          color: Colors.blue,
+                                          color: Color(0xFFF488D7A),
                                           borderRadius:
                                               BorderRadius.circular(10),
                                           boxShadow: [
@@ -220,12 +233,8 @@ class HomeView extends GetView<HomeController> {
                                   controller: controller.tabController,
                                   children: [
                                     Semua(),
-                                    Center(
-                                      child: Icon(Icons.directions_transit),
-                                    ),
-                                    Center(
-                                      child: Icon(Icons.abc_sharp),
-                                    ),
+                                    Makanan(),
+                                    Minuman(),
                                   ]),
                             ),
                           ),
@@ -310,7 +319,7 @@ class HomeView extends GetView<HomeController> {
                                         child: Obx(
                                           () => Container(
                                             decoration: BoxDecoration(
-                                              border: Border.all(width: 0),
+                                              color: Color(0xFFFDFF2EC),
                                               borderRadius:
                                                   BorderRadius.circular(10.0),
                                             ),
@@ -375,8 +384,7 @@ class HomeView extends GetView<HomeController> {
                                                       const EdgeInsets.fromLTRB(
                                                           13, 0, 13, 0),
                                                   child: Card(
-                                                    color: Color.fromARGB(
-                                                        255, 255, 255, 255),
+                                                    color: Colors.white,
                                                     elevation: 2,
                                                     shape:
                                                         RoundedRectangleBorder(
@@ -385,6 +393,7 @@ class HomeView extends GetView<HomeController> {
                                                               10.0), // Sesuaikan dengan radius yang diinginkan
                                                     ),
                                                     child: Container(
+                                                      color: Colors.transparent,
                                                       height: mediaHeight / 8,
                                                       padding: const EdgeInsets
                                                           .fromLTRB(
@@ -525,7 +534,7 @@ class HomeView extends GetView<HomeController> {
                                                                       children: [
                                                                         Container(
                                                                           decoration: BoxDecoration(
-                                                                              color: Color(0xFFD0E0FE),
+                                                                              color: Color(0xFFFDFF2EC),
                                                                               borderRadius: BorderRadius.circular(2)),
                                                                           child:
                                                                               InkWell(
@@ -539,7 +548,7 @@ class HomeView extends GetView<HomeController> {
                                                                             },
                                                                             child:
                                                                                 Icon(
-                                                                              color: Colors.blue,
+                                                                              color: Color(0xFFF488D7A),
                                                                               Icons.remove,
                                                                               size: 16.0,
                                                                             ),
@@ -560,7 +569,7 @@ class HomeView extends GetView<HomeController> {
                                                                         ),
                                                                         Container(
                                                                           decoration: BoxDecoration(
-                                                                              color: Colors.blue,
+                                                                              color: Color(0xFFF488D7A),
                                                                               borderRadius: BorderRadius.circular(2)),
                                                                           child:
                                                                               InkWell(
@@ -572,7 +581,7 @@ class HomeView extends GetView<HomeController> {
                                                                             },
                                                                             child:
                                                                                 Icon(
-                                                                              color: Colors.white,
+                                                                              color: Color(0xFFFDFF2EC),
                                                                               Icons.add,
                                                                               size: 16.0,
                                                                             ),
@@ -694,8 +703,7 @@ class HomeView extends GetView<HomeController> {
                                           top: 15, right: 20, left: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              Color.fromARGB(255, 37, 116, 253),
+                                          backgroundColor: Color(0xFFFDFF2EC),
                                           fixedSize: Size(
                                               MediaQuery.of(context)
                                                       .size
@@ -709,7 +717,20 @@ class HomeView extends GetView<HomeController> {
                                           ),
                                         ),
                                         onPressed: () {
-                                          Get.to(DetailView());
+                                          if (homeController
+                                                  .detailTransaction.length ==
+                                              0) {
+                                            Get.snackbar(
+                                              'Peringatan',
+                                              'Pilih menu terlebih dahulu',
+                                              colorText: Colors.black,
+                                              duration: Duration(seconds: 2),
+                                              snackPosition: SnackPosition.TOP,
+                                            );
+                                          } else {
+                                            Get.to(DetailView());
+                                            homeController.getNoMeja();
+                                          }
                                         },
                                         child: Text(
                                           'Lanjutkan',
@@ -717,7 +738,7 @@ class HomeView extends GetView<HomeController> {
                                             textStyle: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
-                                              color: Colors.white,
+                                              color: Color(0xFFF488D7A),
                                             ),
                                           ),
                                         ),
@@ -728,8 +749,7 @@ class HomeView extends GetView<HomeController> {
                                           top: 15, right: 20, left: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              Color.fromARGB(255, 253, 37, 37),
+                                          backgroundColor: Color(0xFFF488D7A),
                                           fixedSize: Size(
                                               MediaQuery.of(context)
                                                       .size
@@ -790,9 +810,10 @@ class MyTabBarDelegate extends SliverPersistentHeaderDelegate {
           // gradient: LinearGradient(
           //   begin: Alignment.topCenter,
           //   end: Alignment.bottomCenter,
-          //   colors: [Color(0xFFEDFBFF), Color(0xFFE7F8FD)]\,
+          //   colors: [Color(0xFFEDFBFF), Color(0xFFE7F8FD)],
           // ),
-          color: Colors.white,
+
+          color: Color(0xFFFDFF2EC),
         ),
         child: _tabBar);
   }

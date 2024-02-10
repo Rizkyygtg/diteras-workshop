@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../data/models/pesanan_chef_model.dart';
 import '../../../data/models/pesanan_model.dart';
+import '../../../data/providers/pesanan_customer_provider.dart';
 
 class KonfimasiPesananController extends GetxController
     with GetTickerProviderStateMixin {
@@ -10,14 +12,12 @@ class KonfimasiPesananController extends GetxController
   late TabController tabController; // Tambahkan variabel TabController
   final count = 0.obs;
   final isLoading = true.obs; // Define RxBool for loading state
-  // final pesananProvider = PesananProvider().obs; // Instantiate your provider
-  late Pesanan pesananProses = Pesanan();
-  // late Pesanan pesananDikirim = Pesanan();
-  // late Pesanan pesananDiterima = Pesanan();
+  final pesananProvider = PesananCustomerProviderProvider().obs;
+  late PesananChef pesananDikirim = PesananChef();
+  late PesananChef pesananDiterima = PesananChef();
   // late Pesanan belumbayar = Pesanan();
-  var orderProses = <Pesanan>[].obs;
-  var orderDikirim = <Pesanan>[].obs;
-  var orderDiterima = <Pesanan>[].obs;
+  var orderDikirim = <Pesanana>[].obs;
+  var orderDiterima = <Pesanana>[].obs;
   // var belumBayar = <DataPesanan>[].obs;
   @override
   void onInit() {
@@ -26,10 +26,9 @@ class KonfimasiPesananController extends GetxController
       vsync: this,
       duration: Duration(seconds: 1),
     );
-    tabController = TabController(length: 3, vsync: this);
+    tabController = TabController(length: 2, vsync: this);
     tabController.addListener(_handleTabSelection);
 
-    loadProses();
     loadDikirim();
     loadDiterima();
   }
@@ -51,12 +50,9 @@ class KonfimasiPesananController extends GetxController
     // Handle perubahan tab di sini
     switch (tabController.index) {
       case 0:
-        loadProses();
-        break;
-      case 1:
         loadDikirim();
         break;
-      case 2:
+      case 1:
         loadDiterima();
         break;
     }
@@ -66,47 +62,49 @@ class KonfimasiPesananController extends GetxController
     _controller.forward();
   }
 
-  Future<void> loadProses() async {
-    // try {
-    //   isLoading(true);
-    //   final result = await pesananProvider.value.proses();
-    //   pesananProses = result;
-    //   orderProses.assignAll(result.data!);
-    //   update(); // Memanggil update() untuk memperbarui widget
-
-    //   isLoading(false);
-    // } catch (error) {
-    //   isLoading(false);
-    //   print('Error fetching data: $error');
-    // }
-  }
-
   Future<void> loadDikirim() async {
-    // try {
-    //   isLoading(true);
-    //   final result = await pesananProvider.value.dikirim();
-    //   pesananDikirim = result;
-    //   orderDikirim.assignAll(result.data!);
-    //   update(); // Memanggil update() untuk memperbarui widget
-    //   isLoading(false);
-    // } catch (error) {
-    //   isLoading(false);
-    //   print('Error fetching data: $error');
-    // }
+    try {
+      isLoading(true);
+      final result = await pesananProvider.value.dimasak();
+      pesananDikirim = result;
+      orderDikirim.assignAll(result.data!);
+      update(); // Memanggil update() untuk memperbarui widget
+      isLoading(false);
+    } catch (error) {
+      isLoading(false);
+      print('Error fetching data: $error');
+    }
   }
 
   Future<void> loadDiterima() async {
-    // try {
-    //   isLoading(true);
-    //   final result = await pesananProvider.value.diterima();
-    //   pesananDiterima = result;
-    //   orderDiterima.assignAll(result.data!);
-    //   update(); // Memanggil update() untuk memperbarui widget
+    try {
+      isLoading(true);
+      final result = await pesananProvider.value.selesai();
+      pesananDiterima = result;
+      orderDiterima.assignAll(result.data!);
+      update(); // Memanggil update() untuk memperbarui widget
 
-    //   isLoading(false);
-    // } catch (error) {
-    //   isLoading(false);
-    //   print('Error fetching data: $error');
-    // }
+      isLoading(false);
+    } catch (error) {
+      isLoading(false);
+      print('Error fetching data: $error');
+    }
+  }
+
+  Future<void> confirmPesanan(
+      String kode, String kode_menu, String kode_tr) async {
+    try {
+      isLoading(true);
+      await pesananProvider.value.konfirmChef(kode, kode_menu, kode_tr);
+      // Refresh data setelah pembatalan pesanan berhasil
+      await loadDikirim();
+      await loadDiterima();
+      update();
+
+      isLoading(false);
+    } catch (error) {
+      isLoading(false);
+      print('Error saat membatalkan pesanan: $error');
+    }
   }
 }

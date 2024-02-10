@@ -29,7 +29,7 @@ class DetailTransaction extends Model
         return $this->belongsTo(Transaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
     }
 
-    public function menu()
+    public function Menu()
     {
         return $this->belongsTo(Menu::class);
     }

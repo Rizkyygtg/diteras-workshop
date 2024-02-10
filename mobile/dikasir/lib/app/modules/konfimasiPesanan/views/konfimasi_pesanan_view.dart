@@ -1,3 +1,4 @@
+import 'package:dikasir/app/modules/utils/cook.dart';
 import 'package:dikasir/app/modules/utils/waitingCook.dart';
 import 'package:flutter/material.dart';
 
@@ -44,38 +45,12 @@ class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
         ),
       ),
       bottom: TabBar(
-          indicatorColor: Colors.blue,
+          indicatorColor: Color(0xFFF488D7A),
           dividerColor: Colors.white,
-          labelColor: Colors.blue,
+          labelColor: Color(0xFFF488D7A),
           unselectedLabelColor: Colors.black,
           controller: konfimasiPesananController.tabController,
           tabs: [
-            Tab(child: Obx(() {
-              return badges.Badge(
-                showBadge:
-                    (konfimasiPesananController.orderProses.isNotEmpty ?? true),
-                badgeAnimation: badges.BadgeAnimation.slide(),
-                badgeContent: Text(
-                  (konfimasiPesananController.orderProses.length ?? 0)
-                      .toString(),
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
-                  ),
-                ),
-                position: badges.BadgePosition.topEnd(top: -10, end: -15),
-                badgeStyle: badges.BadgeStyle(
-                  shape: badges.BadgeShape.circle,
-                  badgeColor: Colors.orange,
-                ),
-                child: Text(
-                  "Diproses",
-                  style: TextStyle(
-                    fontSize: 14,
-                  ),
-                ),
-              );
-            })),
             Tab(child: Obx(() {
               return badges.Badge(
                 showBadge:
@@ -96,7 +71,7 @@ class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
                   badgeColor: Colors.orange,
                 ),
                 child: Text(
-                  "Dikirim",
+                  "Sedang Dimasak",
                   style: TextStyle(
                     fontSize: 14,
                   ),
@@ -123,7 +98,7 @@ class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
                   badgeColor: Colors.orange,
                 ),
                 child: Text(
-                  "Belum bayar",
+                  "Memasak",
                   style: TextStyle(
                     fontSize: 14,
                   ),
@@ -134,7 +109,7 @@ class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
           labelStyle: GoogleFonts.poppins(
             textStyle: TextStyle(
               fontSize: 14,
-              color: Colors.blue,
+              color: Color(0xFFF488D7A),
               fontWeight: FontWeight.bold, // Font Weight untuk yang terpilih
             ),
           ),
@@ -161,7 +136,7 @@ class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
               ),
               child: TabBarView(
                   controller: konfimasiPesananController.tabController,
-                  children: [WaitingCook(), WaitingCook(), WaitingCook()]),
+                  children: [WaitingCook(), Cook()]),
             )),
       ),
     );

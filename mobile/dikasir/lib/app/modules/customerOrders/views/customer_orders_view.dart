@@ -46,7 +46,7 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
       data: query.copyWith(
           textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15)),
       child: Scaffold(
-        backgroundColor: Color.fromARGB(255, 244, 244, 244),
+        backgroundColor: Colors.white,
         appBar: app,
         body: Column(
           children: [
@@ -91,7 +91,7 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                   height: mediaBody,
                   width: mediaWidth,
                   decoration: BoxDecoration(
-                    color: Color(0xFFF9F9F9),
+                    color: Color(0xFFFDFF2EC),
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: [
                       BoxShadow(
@@ -320,7 +320,7 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                                             size: textScaleFactor <= 1.15
                                                 ? 18
                                                 : 18,
-                                            color: Colors.black,
+                                            color: Colors.white,
                                           ),
                                           label: Text(
                                             "Detail",
@@ -330,10 +330,10 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                                                         ? 10
                                                         : 9,
                                                 fontWeight: FontWeight.w500,
-                                                color: Colors.black),
+                                                color: Colors.white),
                                           ),
                                           style: ElevatedButton.styleFrom(
-                                            backgroundColor: Color(0xFFF9F9F9),
+                                            backgroundColor: Color(0xFFF488D7A),
                                             shape: ContinuousRectangleBorder(
                                               borderRadius:
                                                   BorderRadius.circular(20.0),

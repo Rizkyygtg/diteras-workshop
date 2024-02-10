@@ -41,7 +41,7 @@ class SideBar extends StatelessWidget {
             Expanded(
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                color: const Color(0xFF262AAA),
+                color: Color(0xFFF488D7A),
                 child: Column(
                   children: <Widget>[
                     SizedBox(
@@ -58,14 +58,15 @@ class SideBar extends StatelessWidget {
                       subtitle: Text(
                         "www.techieblossom.com",
                         style: TextStyle(
-                          color: Color(0xFF1BB5FD),
+                          color: Color(0xFFFDFF2EC),
                           fontSize: 18,
                         ),
                       ),
                       leading: CircleAvatar(
+                        backgroundColor: Color(0xFFFDFF2EC),
                         child: Icon(
                           Icons.perm_identity,
-                          color: Colors.white,
+                          color: Color(0xFFF488D7A),
                         ),
                         radius: 40,
                       ),
@@ -86,9 +87,6 @@ class SideBar extends StatelessWidget {
                         homeController.transaksiResponse.value =
                             TransaksiResponse();
                         homeController.detailTransaction.clear();
-                        // homeController.cartList.clear();
-                        // homeController.namaCustomerController.clear();
-                        // homeController.id.value = "";
                       },
                     ),
                     MenuItem(
@@ -206,7 +204,7 @@ class SideBar extends StatelessWidget {
                   child: Container(
                     width: MediaQuery.of(context).size.width / 1.7,
                     height: 110,
-                    color: Color(0xFF262AAA),
+                    color: Color(0xFFF488D7A),
                     alignment: Alignment.centerLeft,
                     child: Obx(() {
                       return AnimatedCrossFade(
@@ -216,12 +214,12 @@ class SideBar extends StatelessWidget {
                             : CrossFadeState.showFirst,
                         firstChild: Icon(
                           Icons.menu,
-                          color: Color(0xFF1BB5FD),
+                          color: Color(0xFFFDFF2EC),
                           size: 25,
                         ),
                         secondChild: Icon(
                           Icons.close,
-                          color: Color(0xFF1BB5FD),
+                          color: Color(0xFFFDFF2EC),
                           size: 25,
                         ),
                       );
@@ -282,7 +280,7 @@ class MenuItem extends StatelessWidget {
           children: <Widget>[
             Icon(
               icon,
-              color: Colors.cyan,
+              color: Color(0xFFFDFF2EC),
               size: 30,
             ),
             SizedBox(

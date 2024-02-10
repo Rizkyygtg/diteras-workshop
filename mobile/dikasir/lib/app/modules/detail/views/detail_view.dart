@@ -308,13 +308,13 @@ class DetailView extends GetView<DetailController> {
                                         top: 20, right: 20),
                                     child: Container(
                                       decoration: BoxDecoration(
-                                          color: Color(0xFFF9F9F9),
+                                          color: Color(0xFFFDFF2EC),
                                           borderRadius:
                                               BorderRadius.circular(8)),
                                       // color: Colors.blue,
                                       child: Padding(
                                         padding: const EdgeInsets.only(
-                                            top: 20, bottom: 20),
+                                            top: 20, bottom: 10),
                                         child: Column(
                                           children: [
                                             Padding(
@@ -349,7 +349,7 @@ class DetailView extends GetView<DetailController> {
                                             Padding(
                                               padding:
                                                   const EdgeInsets.fromLTRB(
-                                                      25, 0, 25, 25),
+                                                      25, 0, 25, 10),
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -450,6 +450,141 @@ class DetailView extends GetView<DetailController> {
                                                 ],
                                               ),
                                             ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.fromLTRB(
+                                                      25, 0, 25, 25),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    "Nomor Meja",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize: 15,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Obx(() => homeController
+                                                              .namaCustomer
+                                                              .value
+                                                              .toString() !=
+                                                          ""
+                                                      ? SizedBox(
+                                                          height: 60,
+                                                          width: 100,
+                                                          child:
+                                                              DropdownButtonFormField<
+                                                                  String>(
+                                                            isExpanded: true,
+                                                            value: homeController
+                                                                    .selectedTable
+                                                                    .value
+                                                                    .isEmpty
+                                                                ? null
+                                                                : homeController
+                                                                    .selectedTable
+                                                                    .value,
+                                                            decoration:
+                                                                InputDecoration(
+                                                              filled: true,
+                                                              fillColor:
+                                                                  Colors.white,
+                                                              border:
+                                                                  OutlineInputBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10.0),
+                                                                borderSide: BorderSide(
+                                                                    color: Colors
+                                                                        .black),
+                                                              ),
+                                                              suffixIcon: Icon(
+                                                                  CarbonIcons
+                                                                      .data_check),
+                                                            ),
+                                                            items:
+                                                                homeController
+                                                                    .tables
+                                                                    .map((String
+                                                                        value) {
+                                                              return DropdownMenuItem<
+                                                                  String>(
+                                                                value: value,
+                                                                child:
+                                                                    Text(value),
+                                                              );
+                                                            }).toList(),
+                                                            onChanged:
+                                                                (newValue) {
+                                                              homeController
+                                                                      .selectedTable
+                                                                      .value =
+                                                                  newValue!;
+                                                            },
+                                                          ),
+                                                        )
+                                                      : SizedBox(
+                                                          height: 60,
+                                                          width: 100,
+                                                          child:
+                                                              DropdownButtonFormField<
+                                                                  String>(
+                                                            isExpanded: true,
+                                                            value: homeController
+                                                                    .selectedTable
+                                                                    .value
+                                                                    .isEmpty
+                                                                ? null
+                                                                : homeController
+                                                                    .selectedTable
+                                                                    .value,
+                                                            decoration:
+                                                                InputDecoration(
+                                                              filled: true,
+                                                              fillColor:
+                                                                  Colors.white,
+                                                              border:
+                                                                  OutlineInputBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            10.0),
+                                                                borderSide: BorderSide(
+                                                                    color: Colors
+                                                                        .black),
+                                                              ),
+                                                              suffixIcon: Icon(
+                                                                  CarbonIcons
+                                                                      .page_number),
+                                                            ),
+                                                            items:
+                                                                homeController
+                                                                    .tables
+                                                                    .map((String
+                                                                        value) {
+                                                              return DropdownMenuItem<
+                                                                  String>(
+                                                                value: value,
+                                                                child:
+                                                                    Text(value),
+                                                              );
+                                                            }).toList(),
+                                                            onChanged:
+                                                                (newValue) {
+                                                              homeController
+                                                                      .selectedTable
+                                                                      .value =
+                                                                  newValue!;
+                                                            },
+                                                          ),
+                                                        ))
+                                                ],
+                                              ),
+                                            ),
                                             Divider(
                                               height: 2,
                                               color: Color.fromARGB(
@@ -528,7 +663,7 @@ class DetailView extends GetView<DetailController> {
                                           top: 20, right: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor: Color(0xFF2579FD),
+                                          backgroundColor: Color(0xFFFDFF2EC),
                                           fixedSize: Size(
                                               MediaQuery.of(context)
                                                       .size
@@ -556,18 +691,8 @@ class DetailView extends GetView<DetailController> {
                                               Future.delayed(
                                                   Duration(seconds: 1), () {
                                                 Get.off(NavigationView());
-                                                homeController.transaksiResponse
-                                                        .value =
-                                                    TransaksiResponse();
-                                                homeController.detailTransaction
-                                                    .clear();
                                                 homeController
-                                                    .namaCustomerController
-                                                    .value = TextEditingValue(
-                                                  text: "",
-                                                );
-                                                homeController
-                                                    .namaCustomer.value = "";
+                                                    .clearAllDetailTransactions();
                                               });
                                               EasyLoading.dismiss();
                                             } else {
@@ -592,7 +717,7 @@ class DetailView extends GetView<DetailController> {
                                             textStyle: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
-                                              color: Colors.white,
+                                              color: Color(0xFFF488D7A),
                                             ),
                                           ),
                                         ),
@@ -603,8 +728,7 @@ class DetailView extends GetView<DetailController> {
                                           top: 15, right: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              Color.fromARGB(255, 253, 37, 37),
+                                          backgroundColor: Color(0xFFF488D7A),
                                           fixedSize: Size(
                                               MediaQuery.of(context)
                                                       .size

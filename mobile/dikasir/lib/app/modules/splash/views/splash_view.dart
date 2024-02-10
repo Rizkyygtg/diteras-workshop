@@ -24,11 +24,11 @@ class SplashView extends GetView<SplashController> {
             children: [
               Align(
                 alignment: Alignment.center,
-                child: Text(
-                  "Sip",
-                  style: GoogleFonts.greatVibes(
-                      textStyle: TextStyle(
-                          fontSize: 100, fontWeight: FontWeight.bold)),
+                child: Image.asset(
+                  "assets/dikasir_2.png",
+                  width: 250,
+                  height: 250,
+                  fit: BoxFit.fill,
                 ),
               ),
               Align(
@@ -51,7 +51,7 @@ class SplashView extends GetView<SplashController> {
                       Image.asset(
                         "assets/jti_nova.png",
                         width: 120,
-                        height: 40,
+                        height: 50,
                         fit: BoxFit.fill,
                       ),
                     ],

@@ -3,6 +3,7 @@
 use App\Http\Controllers\API\ApiAuthController;
 use App\Http\Controllers\API\ApiMenuController;
 use App\Http\Controllers\API\ApiTransaksiController;
+use App\Http\Controllers\API\ConfirmTransactionController;
 use App\Http\Controllers\API\TransactionController as APITransactionController;
 use App\Http\Controllers\TestApiController;
 use Illuminate\Http\Request;
@@ -33,9 +34,8 @@ Route::prefix('/v1')->group(function () {
 
 });
 
-// Route Login
 Route::prefix('/v1/validate')->group(function () {
-    // waiter
+    // Login waiter Chef
     Route::post('/loginWaiter', [ApiAuthController::class, 'loginUser']);
 });
 
@@ -45,6 +45,13 @@ Route::prefix('/v1/transaction')->group(function () {
 
     // Retrieve transactions in waiting status
     Route::get('/getTransaction', [ApiTransaksiController::class, 'pesananDiproses']);
+
+    // Retrieve transactions 
+    Route::get('/getWaitingCooking', [ConfirmTransactionController::class, 'pesananMemasak']);
+    Route::get('/getCook', [ConfirmTransactionController::class, 'pesananSelesai']);
+
+    // Button Confirm 
+    Route::post('/confirmToCookAndServed', [ConfirmTransactionController::class, 'prosesPesanan']);
 });
 
 Route::prefix('/v1/menu')->group(function () {
@@ -53,6 +60,8 @@ Route::prefix('/v1/menu')->group(function () {
     Route::get('/food', [ApiMenuController::class, 'product_food']);
     Route::get('/drink', [ApiMenuController::class, 'product_drink']);
 });
+
+Route::get('/v1/noMeja', [ConfirmTransactionController::class, 'getAllNoMeja']);
 
 
 Route::get('test', [TestApiController::class, 'test']);

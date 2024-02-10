@@ -8,7 +8,6 @@ import '../../../data/providers/pesanan_customer_provider.dart';
 
 class SemuaController extends GetxController {
   final menuProvider = MenuProvider().obs;
-  // var orderPesanan = <DataPesanan>[].obs;
   final searchResults = <Datasearch>[].obs;
   final isLoading = false.obs;
   final pesananProvider = PesananCustomerProviderProvider().obs;
