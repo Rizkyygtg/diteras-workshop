@@ -27,7 +27,7 @@
 <body style="width: 250px">
     <div class="container">
         <div class="identitas">
-            <img src="{{ url(asset('/img/logo_struk-01.png')) }}" alt="Logo Dikasir" class="mx-auto d-block"
+            <img src="{{ url(asset('/assets/img/logo.png')) }}" alt="Logo Dikasir" class="mx-auto d-block"
                 width="80">
             <!-- <p class="text-center">Politeknik Negeri Jember</p> -->
         </div>
