@@ -63,6 +63,6 @@ class DashboardController extends Controller
         $chartDataJSON = json_encode($chartData);
 
 
-        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON]);
+        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON , 'totalSpend' => $totalSpend]);
     }
 }
