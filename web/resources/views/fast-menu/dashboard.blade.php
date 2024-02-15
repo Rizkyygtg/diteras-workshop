@@ -161,7 +161,7 @@
                                                 <h5 class="text-nowrap mb-2">Pengeluaran Hari ini</h5>
                                             </div>
                                             <div class="mt-sm-auto">
-                                                <h3 class="mb-0">$84,686k</h3>
+                                                <h3 class="mb-0">Rp.{{number_format($totalSpend)}}</h3>
                                             </div>
                                         </div>
                                         <div id="profileReportChart"></div>
