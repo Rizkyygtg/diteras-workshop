@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Exceptions\BadRequestException;
 use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
+use App\Models\DetailTransaction;
 use App\Models\Transaction;
 use App\Utils\Helper;
 use Carbon\Carbon;
@@ -80,6 +81,34 @@ class TransactionController extends Controller
 
     }
 
+
+    public function updateTransaction(Request $request)
+    {
+        Validator::make($request->all(), [
+            'key' => 'required',
+            'id_detail'
+        ]);
+
+        $data = $request->all();
+        $detailTransaction = DetailTransaction::find($data['id_detail']);
+        if (isset($detailTransaction)) {
+            $detailTransaction->status = $data['key'];
+            $detailTransaction->save();
+            return Helper::successResponse($detailTransaction, "success update status pesanan", 200, true);
+        }
+        throw new BadRequestException('id item tidak ditemukan');
+    }
+
+
+    public function findDetailTRansactionByStatus(Request $request)
+    {
+        $status = $request->get('status');
+        if (isset($status)) {
+            $detailTransaction = DetailTransaction::where('status', $status)->with('menu')->get();
+            return Helper::successResponse($detailTransaction, "success fetch data", 200, true);
+        }
+        throw new BadRequestException("Ops , please insert status");
+    }
 
 
 }

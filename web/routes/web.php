@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\SpendingController;
 use App\Http\Controllers\TableController;
@@ -29,10 +30,10 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
     Route::middleware(['auth', RoleAdminMiddleware::class])->group(function () {
-        Route::get("dashboard", function () {
-            return view('fast-menu.dashboard');
-        })->name('dashboard');
+        Route::get("dashboard", [DashboardController::class, "index"])->name('dashboard');
         Route::resource("transactions", TransactionController::class);
+        Route::post("transactions/export/pdf", [TransactionController::class, "exportPDF"])->name('transactions.export-pdf');
+        Route::post("transactions/export/excel", [TransactionController::class, "exportEXCEL"])->name('transactions.export-excel');
         Route::resource("menus", MenuController::class);
         Route::resource('users', UserController::class);
         Route::resource('tables', TableController::class);
