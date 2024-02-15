@@ -354,7 +354,7 @@
                 var searchValue = document.getElementById('searchInput').value;
 
                 // Ambil base URL dari environment
-                var baseUrl = '{{ env('APP_URL') }}';
+                var baseUrl = '{{ route('search-transactions') }}';
 
                 // Kirim permintaan API
                 searchCustomerAPI(baseUrl, searchValue);
@@ -363,8 +363,8 @@
 
         function searchCustomerAPI(baseUrl, searchValue) {
             // Kirim permintaan fetch atau Ajax ke endpoint API
-            var url = baseUrl + "/api/v1/kasir/search";
-            fetch(url, {
+
+            fetch(baseUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -642,6 +642,7 @@
                 }
             }
         }
+
         function formatInputRupiah() {
             var input = document.getElementById("total-bayar");
             let totalHarga = document.getElementById('total-harga').value;

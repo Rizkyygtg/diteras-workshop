@@ -89,7 +89,7 @@
 
             </div>
             <div class="value-bayar mb-1" style="font-size: 11px;">
-                <p class="mb-2" style="line-height: 1; text-align: right;">Cash</p>
+                <p class="mb-2" style="line-height: 1; text-align: right;">{{$transaction->payment_type}}</p>
                 </p>
                 {{-- @if ($penjualan->diskon == null)
                     <p class="mb-2" style="line-height: 1; text-align: right;"> 0 %</p>
