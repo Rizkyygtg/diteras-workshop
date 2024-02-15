@@ -3,12 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\WebException;
+use App\Exports\TransactionExport;
 use App\Models\DetailTransaction;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Utils\Helper;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Kreait\Firebase\Messaging\Notification;
+use Maatwebsite\Excel\Facades\Excel;
 
 class TransactionController extends Controller
 {
@@ -53,6 +57,56 @@ class TransactionController extends Controller
             ]);
         }
         return back()->with('success', 'berhasil mengirim notifikasi');
+    }
+
+
+    public function exportPDF(Request $request)
+    {
+        $request->validate([
+            'from' => 'required',
+            'to' => 'required'
+        ], [
+            'from.required' => 'Tolong masukan tanggal dari kapan',
+            'to.required' => 'Tolong masukan tanggal sampai kapan'
+        ]);
+        $from = Carbon::parse($request->input('from'));
+        $to = Carbon::parse($request->input('to'))->addSeconds(10);
+        $transactions = Transaction::whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->where('status', 'done')
+            ->get();
+
+        if (sizeof($transactions) == 0) {
+            throw new WebException('ops tidak ada transaksi pada tanggal tersebut');
+        }
+
+        $total = 0;
+        foreach ($transactions as $key => $value) {
+            # code...
+            $total += $value->total_price;
+        }
+        $pdf = Pdf::loadView('exports.transactions', [
+            'transactions' => $transactions,
+            'from' => $from,
+            'to' => $to,
+            'total' => $total
+        ]);
+        return $pdf->download('transactions.pdf');
+    }
+
+
+    public function exportEXCEL(Request $request)
+    {
+        $request->validate([
+            'from' => 'required',
+            'to' => 'required'
+        ], [
+            'from.required' => 'Tolong masukan tanggal dari kapan',
+            'to.required' => 'Tolong masukan tanggal sampai kapan'
+        ]);
+        $from = Carbon::parse($request->input('from'));
+        $to = Carbon::parse($request->input('to'))->addSeconds(10);
+        return Excel::download(new TransactionExport($from , $to) , 'transactions.xlsx');
     }
 
 

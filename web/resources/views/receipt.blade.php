@@ -19,7 +19,6 @@
             /* Sesuaikan dengan panjang maksimal yang diinginkan */
         }
     </style>
-
 </head>
 
 
@@ -29,7 +28,6 @@
         <div class="identitas">
             <img src="{{ url(asset('/assets/img/logo.png')) }}" alt="Logo Dikasir" class="mx-auto d-block"
                 width="80">
-            <!-- <p class="text-center">Politeknik Negeri Jember</p> -->
         </div>
         <hr style="border-top: 2px dotted rgb(0, 0, 0)" class="mb-0">
         <div class="d-flex justify-content-between" style="font-size: 11px;">
