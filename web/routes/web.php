@@ -38,6 +38,9 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::resource('users', UserController::class);
         Route::resource('tables', TableController::class);
         Route::resource('spendings', SpendingController::class);
+        Route::post("spendings/export/excel", [SpendingController::class, "exportExcel"])->name('spendings.export-excel');
+        Route::post("spendings/export/pdf", [SpendingController::class, "exportPdf"])->name('spendings.export-pdf');
+
         Route::get("kasir", [TransactionController::class, 'kasir'])->name('kasir');
         Route::get("/struk/{transactionId}", [TransactionController::class, "printRecipt"])->name('receipt');
         Route::post("/transactions/remind", [TransactionController::class, "remind"])->name('remind');

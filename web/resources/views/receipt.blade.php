@@ -86,7 +86,6 @@
                 <p class="fw-bold mb-2" style="line-height: 1;">Total</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Bayar</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Kembali</p>
-
             </div>
             <div class="value-bayar mb-1" style="font-size: 11px;">
                 <p class="mb-2" style="line-height: 1; text-align: right;">{{$transaction->payment_type}}</p>
