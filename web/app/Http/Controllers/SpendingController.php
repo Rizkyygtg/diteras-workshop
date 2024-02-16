@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\WebException;
+use App\Exports\SpendingExport;
 use App\Models\Spending;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SpendingController extends Controller
 {
@@ -117,4 +120,28 @@ class SpendingController extends Controller
             throw new WebException($th->getMessage());
         }
     }
+
+
+    public function exportPdf()
+    {
+
+    }
+
+    public function exportExcel(Request $request)
+    {
+        $request->validate([
+            'from' => 'required',
+            'to' => 'required'
+        ], [
+            'from.required' => 'Tolong masukan tanggal dari kapan',
+            'to.required' => 'Tolong masukan tanggal sampai kapan'
+        ]);
+        $from = Carbon::parse($request->input('from'));
+        $to = Carbon::parse($request->input('to'))->addSeconds(10);
+        return Excel::download(new SpendingExport($from, $to), 'riwayatpengeluaran.xlsx');
+    }
+
+
 }
+
+

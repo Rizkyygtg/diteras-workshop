@@ -16,7 +16,8 @@
                                             class="fw-bold">Rp.{{ $total_price_today }}</span>
                                         untuk melihat detail pendapatan silahkan klik tombol dibawah
                                     </p>
-                                    <a href="javascript:;" class="btn btn-sm btn-outline-primary">Lihat Pendapatan</a>
+                                    <a href="{{ route('transactions.index') }}" class="btn btn-sm btn-outline-primary">Lihat
+                                        Pendapatan</a>
                                 </div>
                             </div>
                             <div class="col-sm-5 text-center text-sm-left">
@@ -150,7 +151,7 @@
                             </div>
                         </div>
                         <!-- </div>
-                            <div class="row"> -->
+                                <div class="row"> -->
                         <div class="col-12 mb-4">
                             <div class="card">
                                 <div class="card-body">
@@ -161,7 +162,7 @@
                                                 <h5 class="text-nowrap mb-2">Pengeluaran Hari ini</h5>
                                             </div>
                                             <div class="mt-sm-auto">
-                                                <h3 class="mb-0">Rp.{{number_format($totalSpend)}}</h3>
+                                                <h3 class="mb-0">Rp.{{ number_format($totalSpend) }}</h3>
                                             </div>
                                         </div>
                                         <div id="profileReportChart"></div>
@@ -174,11 +175,11 @@
             </div>
             <div class="row">
                 <!-- Order Statistics -->
-               
+
                 <!--/ Order Statistics -->
 
                 <!-- Expense Overview -->
-                
+
                 <!--/ Expense Overview -->
 
                 <!-- Transactions -->
@@ -191,13 +192,14 @@
         @php
             $data = json_decode($chartDataJson);
             $result = json_encode($data->datasets[0]->data);
-            
+
             // dd($result); ,
+
         @endphp
         <script>
             // Data contoh untuk grafik
 
-            var inputString = "{{$result}}";
+            var inputString = "{{ $result }}";
             var cleanString = inputString.replace(/\[|\]/g, '');
 
             // Memecah string menjadi array berdasarkan koma ","

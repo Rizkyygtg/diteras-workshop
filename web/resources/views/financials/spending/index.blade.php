@@ -17,7 +17,7 @@
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambah-menu">
                         Tambah Pengeluaran
                     </button>
-                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#tambah-menu">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#export-excel">
                         Export Excel
                     </button>
                 </div>
@@ -111,6 +111,43 @@
         </div>
     </div>
 
+    <div class="col-lg-4 col-md-6">
+        <small class="text-light fw-semibold"></small>
+        <div class="mt-3">
+            <div class="modal fade" id="export-excel" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel1">Export Excel</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form action="{{ route('spendings.export-excel') }}" method="post">
+                            @csrf
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <label for="">Dari</label>
+                                        <input type="date" class="form-control" name="from">
+                                    </div>
+                                    <div class="col">
+                                        <label for="">Sampai</label>
+                                        <input type="date" class="form-control" name="to">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <div class="col-lg-4 col-md-6">
         <small class="text-light fw-semibold"></small>
@@ -120,7 +157,8 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel1">Hapus Pengeluaran</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
                         </div>
                         <h6 class="m-3">Apakah kamu yakin ingin menghapus data pengeluaran ini ?</h6>
                         <form id="delete-spending-form" method="post">
