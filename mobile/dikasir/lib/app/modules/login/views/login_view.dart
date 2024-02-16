@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 import 'package:carbon_icons/carbon_icons.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -21,18 +23,12 @@ class LoginView extends GetView<LoginController> {
         children: [
           Container(
             height: MediaQuery.of(context).size.height,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(
-                    'assets/TefaBakery.jpg'), // Ganti dengan path gambar latar belakang Anda
-                fit: BoxFit.cover, // Sesuaikan sesuai kebutuhan Anda
-              ),
-            ),
+            color: Colors.white,
           ),
           Container(
             height: MediaQuery.of(context).size.height,
             width: MediaQuery.of(context).size.width,
-            color: Colors.black26,
+            color: Colors.black12,
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
@@ -41,7 +37,7 @@ class LoginView extends GetView<LoginController> {
                   'Copy Right By JTI Nova',
                   style: TextStyle(
                     color: Colors
-                        .white, // Sesuaikan warna teks dengan kebutuhan Anda
+                        .black, // Sesuaikan warna teks dengan kebutuhan Anda
                     fontSize:
                         15.0, // Sesuaikan ukuran teks dengan kebutuhan Anda
                   ),
@@ -60,14 +56,7 @@ class LoginView extends GetView<LoginController> {
                     border: Border.all(
                       color: Colors.white70,
                     ),
-                    color: Colors.white60,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.white60,
-                        offset: Offset(4, 4),
-                        blurRadius: 100,
-                      ),
-                    ],
+                    color: Colors.white,
                   ),
                   child: Column(
                     children: <Widget>[
@@ -99,19 +88,21 @@ class LoginView extends GetView<LoginController> {
                         padding: const EdgeInsets.fromLTRB(70, 0, 70, 0),
                         child: TextField(
                           controller: controller.emailController,
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(
+                            color: Colors.black,
+                          ),
                           decoration: InputDecoration(
                             filled: true,
-                            fillColor: Colors.black38,
+                            fillColor: Color.fromARGB(95, 255, 255, 255),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(20.0),
                               borderSide: BorderSide(color: Colors.black),
                             ),
                             hintText: 'Email@gmail.com',
-                            hintStyle: TextStyle(color: Colors.white70),
+                            hintStyle: TextStyle(color: Colors.black45),
                             suffixIcon: Icon(
                               CarbonIcons.user_avatar,
-                              color: Colors.white,
+                              color: Colors.black,
                             ),
                           ),
                         ),
@@ -122,22 +113,24 @@ class LoginView extends GetView<LoginController> {
                           padding: const EdgeInsets.fromLTRB(70, 0, 70, 0),
                           child: TextField(
                             controller: controller.passwordController,
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(
+                              color: Colors.black,
+                            ),
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Colors.black38,
+                              fillColor: Color.fromARGB(95, 255, 255, 255),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(20.0),
                                 borderSide: BorderSide(color: Colors.black),
                               ),
                               hintText: 'Password',
-                              hintStyle: TextStyle(color: Colors.white70),
+                              hintStyle: TextStyle(color: Colors.black45),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   controller.obscureText.value
                                       ? CarbonIcons.view_off
                                       : CarbonIcons.view,
-                                  color: Colors.white,
+                                  color: Colors.black,
                                 ),
                                 onPressed: () {
                                   controller.toggleObscureText();
@@ -157,23 +150,25 @@ class LoginView extends GetView<LoginController> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30.0),
+                                borderRadius: BorderRadius.circular(10.0),
                               ),
-                              backgroundColor: Colors.black54,
+                              backgroundColor: Color(0xFFF488D7A),
                             ),
                             onPressed: () async {
-                              SharedPreferences sharedPreferences =
-                                  await SharedPreferences.getInstance();
                               await EasyLoading.show(
                                 status: 'loading...',
                                 maskType: EasyLoadingMaskType.black,
                               );
+                              SharedPreferences sharedPreferences =
+                                  await SharedPreferences.getInstance();
                               String? token =
                                   sharedPreferences.getString('tokenFcm');
                               print("login clicked");
                               print("inifcm$token");
-                              controller.login(controller.emailController.text,
-                                  controller.passwordController.text, token!);
+                              await controller.login(
+                                  controller.emailController.text,
+                                  controller.passwordController.text,
+                                  token!);
                             },
                             child: const Text(
                               "Login",

@@ -27,7 +27,7 @@ class ApiTransaksiController extends Controller
             return $this->sendMassage('Token tidak valid', 401, false);
         }
 
-        $transaksi = Transaction::with('detail_transaction.menu')
+        $transaksi = Transaction::with('table', 'detail_transaction.menu')
             ->where('waiter_id', $user->id)
             ->where('status', 'wait')
             ->orderBy('created_at', 'desc')
@@ -35,6 +35,10 @@ class ApiTransaksiController extends Controller
             ->map(function ($item) {
                 $item['created_at'] = Carbon::parse($item['created_at'])->format('Y-m-d H:i:s');
                 $item['updated_at'] = Carbon::parse($item['updated_at'])->format('Y-m-d H:i:s');
+
+                // Mengubah id table menjadi number_table
+                $item['table_id'] = $item['table']['number_table'];
+                unset($item['table']);
 
                 foreach ($item['detail_transaction'] as &$detail) {
                     $detail['created_at'] = Carbon::parse($detail['created_at'] ?? now())->format('Y-m-d H:i:s');
@@ -89,12 +93,23 @@ class ApiTransaksiController extends Controller
                 'total_price' => $detailOrderan['total_price'],
                 'total_pay' => $detailOrderan['total_pay'],
                 'total_return' => $detailOrderan['total_return'],
+                'status_pesanan' => $detailOrderan['status_pesanan'],
                 // Update atribut lainnya sesuai kebutuhan.
             ]);
 
             foreach ($orderan as $order) {
                 $detailTransaksi = DetailTransaction::where('id', $order['id'])->first();
                 if ($detailTransaksi) {
+                    $subTotal = DetailTransaction::select('sub_total')->where('id', $order['id'])->first();
+                    if ($subTotal->sub_total != $order['sub_total']) {
+                        $detailTransaksi->update([
+                            'qty' => $order['qty'],
+                            'sub_total' => $order['sub_total'],
+                            'status' => "Waiting_for_cooking",
+                            'additional_qty' => $order['additional_qty'],
+                            // Update atribut lainnya sesuai kebutuhan.
+                        ]);
+                    }
                     $detailTransaksi->update([
                         'qty' => $order['qty'],
                         'sub_total' => $order['sub_total'],
@@ -124,6 +139,7 @@ class ApiTransaksiController extends Controller
                 'customer_name' => $detailOrderan['customer_name'],
                 'table_id' => $noMeja->id,
                 'status' => $detailOrderan['status'],
+                'status_pesanan' => $detailOrderan['status_pesanan'],
                 'waiter_id' => $detailOrderan['waiter_id'],
                 'total_price' => $detailOrderan['total_price'],
                 'total_pay' => $detailOrderan['total_pay'],

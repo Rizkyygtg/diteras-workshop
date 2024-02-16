@@ -56,13 +56,13 @@ class HomeView extends GetView<HomeController> {
                           child: Container(
                             color: Color(0xFFFDFF2EC),
                             child: Padding(
-                              padding: const EdgeInsets.only(left: 30),
+                              padding: const EdgeInsets.only(left: 40),
                               child: Row(
                                 children: [
                                   Image.asset(
-                                    "assets/dikasir_3.png",
-                                    width: 90,
-                                    height: 90,
+                                    "assets/Logo_dikasir_2.png",
+                                    width: 85,
+                                    height: 85,
                                     fit: BoxFit.fill,
                                   ),
                                   SizedBox(
@@ -74,11 +74,14 @@ class HomeView extends GetView<HomeController> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Tefa Kasir",
+                                        "Dikasiri",
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
                                                 color: Color(0xFFF488D7A),
-                                                fontSize: 25,
+                                                fontSize:
+                                                    textScaleFactor <= 1.15
+                                                        ? 20
+                                                        : 12,
                                                 fontWeight: FontWeight.w400)),
                                       ),
                                       Text(
@@ -86,7 +89,10 @@ class HomeView extends GetView<HomeController> {
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
                                                 color: Color(0xFFF488D7A),
-                                                fontSize: 15,
+                                                fontSize:
+                                                    textScaleFactor <= 1.15
+                                                        ? 10
+                                                        : 12,
                                                 fontWeight: FontWeight.w500)),
                                       ),
                                       Container(
@@ -96,7 +102,10 @@ class HomeView extends GetView<HomeController> {
                                           style: GoogleFonts.poppins(
                                               color: Color(0xFFF488D7A),
                                               textStyle: TextStyle(
-                                                  fontSize: 10,
+                                                  fontSize:
+                                                      textScaleFactor <= 1.15
+                                                          ? 9
+                                                          : 12,
                                                   fontWeight: FontWeight.w500)),
                                         ),
                                       ),
@@ -115,7 +124,7 @@ class HomeView extends GetView<HomeController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 10),
+                                  padding: const EdgeInsets.only(top: 7),
                                   child: Divider(
                                     height: 2,
                                     color: Color(0xFFF488D7A),
@@ -127,7 +136,7 @@ class HomeView extends GetView<HomeController> {
                                 ),
                                 Padding(
                                   padding:
-                                      const EdgeInsets.only(left: 70, top: 20),
+                                      const EdgeInsets.only(left: 70, top: 10),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -137,7 +146,10 @@ class HomeView extends GetView<HomeController> {
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
                                                 color: Color(0xFFF488D7A),
-                                                fontSize: 20,
+                                                fontSize:
+                                                    textScaleFactor <= 1.15
+                                                        ? 16
+                                                        : 12,
                                                 fontWeight: FontWeight.w500)),
                                       ),
                                       Text(
@@ -145,7 +157,10 @@ class HomeView extends GetView<HomeController> {
                                         style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
                                                 color: Color(0xFFF488D7A),
-                                                fontSize: 15,
+                                                fontSize:
+                                                    textScaleFactor <= 1.15
+                                                        ? 10
+                                                        : 12,
                                                 fontWeight: FontWeight.w400)),
                                       ),
                                     ],
@@ -177,14 +192,18 @@ class HomeView extends GetView<HomeController> {
                                         isScrollable: true,
                                         labelStyle: GoogleFonts.poppins(
                                           textStyle: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: textScaleFactor <= 1.15
+                                                ? 12
+                                                : 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                         unselectedLabelStyle:
                                             GoogleFonts.poppins(
                                           textStyle: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: textScaleFactor <= 1.15
+                                                ? 12
+                                                : 12,
                                             fontWeight: FontWeight.normal,
                                           ),
                                         ),
@@ -205,22 +224,50 @@ class HomeView extends GetView<HomeController> {
                                         tabs: [
                                           Tab(
                                             child: Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 20),
-                                                child: Text("Semua")),
-                                          ),
-                                          Tab(
-                                            child: Container(
                                               padding: EdgeInsets.symmetric(
-                                                  horizontal: 12),
-                                              child: Text("Makanan"),
+                                                  horizontal: 20),
+                                              child: Text("Semua",
+                                                  style: GoogleFonts.poppins(
+                                                      textStyle: TextStyle(
+                                                          fontSize:
+                                                              textScaleFactor <=
+                                                                      1.15
+                                                                  ? 12
+                                                                  : 12,
+                                                          fontWeight: FontWeight
+                                                              .w500))),
                                             ),
                                           ),
                                           Tab(
                                             child: Container(
                                               padding: EdgeInsets.symmetric(
                                                   horizontal: 12),
-                                              child: Text("Minuman"),
+                                              child: Text("Makanan",
+                                                  style: GoogleFonts.poppins(
+                                                      textStyle: TextStyle(
+                                                          fontSize:
+                                                              textScaleFactor <=
+                                                                      1.15
+                                                                  ? 12
+                                                                  : 12,
+                                                          fontWeight: FontWeight
+                                                              .w500))),
+                                            ),
+                                          ),
+                                          Tab(
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 12),
+                                              child: Text("Minuman",
+                                                  style: GoogleFonts.poppins(
+                                                      textStyle: TextStyle(
+                                                          fontSize:
+                                                              textScaleFactor <=
+                                                                      1.15
+                                                                  ? 12
+                                                                  : 12,
+                                                          fontWeight: FontWeight
+                                                              .w500))),
                                             ),
                                           ),
                                         ],
@@ -304,7 +351,10 @@ class HomeView extends GetView<HomeController> {
                                           "Pesanan",
                                           style: GoogleFonts.poppins(
                                               textStyle: TextStyle(
-                                                  fontSize: 20,
+                                                  fontSize:
+                                                      textScaleFactor <= 1.15
+                                                          ? 17
+                                                          : 12,
                                                   color: Colors.black,
                                                   fontWeight: FontWeight.w400)),
                                         ),
@@ -394,7 +444,8 @@ class HomeView extends GetView<HomeController> {
                                                     ),
                                                     child: Container(
                                                       color: Colors.transparent,
-                                                      height: mediaHeight / 8,
+                                                      height:
+                                                          mediaHeight * 0.15,
                                                       padding: const EdgeInsets
                                                           .fromLTRB(
                                                           10, 10, 10, 10),
@@ -407,21 +458,21 @@ class HomeView extends GetView<HomeController> {
                                                                 .start,
                                                         children: [
                                                           Container(
-                                                            height: 80,
-                                                            width: 80,
+                                                            height: 60,
+                                                            width: 60,
                                                             alignment: Alignment
                                                                 .topLeft,
                                                             decoration:
                                                                 BoxDecoration(
                                                                     image:
                                                                         DecorationImage(
-                                                                      image: AssetImage(
-                                                                          'assets/TefaBakery.jpg'),
-                                                                      // image: NetworkImage(Api
-                                                                      //         .gambar +
-                                                                      //     menuData
-                                                                      //         .picture
-                                                                      //         .toString()),
+                                                                      // image: AssetImage(
+                                                                      //     'assets/TefaBakery.jpg'),
+                                                                      image: NetworkImage(Api
+                                                                              .gambar +
+                                                                          menuData
+                                                                              .picture
+                                                                              .toString()),
                                                                       fit: BoxFit
                                                                           .cover,
                                                                     ),
@@ -456,7 +507,7 @@ class HomeView extends GetView<HomeController> {
                                                                           '',
                                                                       style: TextStyle(
                                                                           fontSize: textScaleFactor <= 1.15
-                                                                              ? 17
+                                                                              ? 15
                                                                               : 12,
                                                                           color: Colors
                                                                               .black,
@@ -493,9 +544,6 @@ class HomeView extends GetView<HomeController> {
                                                                     ),
                                                                   ],
                                                                 ),
-                                                                SizedBox(
-                                                                  height: 2,
-                                                                ),
                                                                 Obx(
                                                                   () => Text(
                                                                     homeController
@@ -512,7 +560,7 @@ class HomeView extends GetView<HomeController> {
                                                                         .poppins(
                                                                       fontSize: textScaleFactor <=
                                                                               1.15
-                                                                          ? 12
+                                                                          ? 10
                                                                           : 12,
                                                                       color: Colors
                                                                           .black,
@@ -520,7 +568,7 @@ class HomeView extends GetView<HomeController> {
                                                                   ),
                                                                 ),
                                                                 SizedBox(
-                                                                  height: 5,
+                                                                  height: 7,
                                                                 ),
                                                                 Row(
                                                                   mainAxisAlignment:
@@ -563,7 +611,7 @@ class HomeView extends GetView<HomeController> {
                                                                                 // '${homeController.itemQuantities[menuData.idMenu] ?? 1}', // Tampilkan kuantitas dari map
                                                                                 '${homeController.itemQuantities[menuId] ?? 1}',
                                                                                 style: GoogleFonts.poppins(
-                                                                                  fontSize: textScaleFactor <= 1.15 ? 15 : 12,
+                                                                                  fontSize: textScaleFactor <= 1.15 ? 10 : 12,
                                                                                 )),
                                                                           ),
                                                                         ),
@@ -607,7 +655,7 @@ class HomeView extends GetView<HomeController> {
                                 ),
                               )),
                           Expanded(
-                              flex: 2,
+                              flex: 1,
                               child: Container(
                                 child: Column(
                                   mainAxisAlignment:
@@ -638,7 +686,11 @@ class HomeView extends GetView<HomeController> {
                                                 "Jumlah :",
                                                 style: GoogleFonts.poppins(
                                                     textStyle: TextStyle(
-                                                        fontSize: 15,
+                                                        fontSize:
+                                                            textScaleFactor <=
+                                                                    1.15
+                                                                ? 13
+                                                                : 12,
                                                         fontWeight:
                                                             FontWeight.w400)),
                                               ),
@@ -650,7 +702,11 @@ class HomeView extends GetView<HomeController> {
                                                   '${homeController.detailTransaction.length ?? 0}',
                                                   style: GoogleFonts.poppins(
                                                       textStyle: TextStyle(
-                                                          fontSize: 15,
+                                                          fontSize:
+                                                              textScaleFactor <=
+                                                                      1.15
+                                                                  ? 13
+                                                                  : 12,
                                                           fontWeight:
                                                               FontWeight.w400)),
                                                 ),
@@ -667,7 +723,11 @@ class HomeView extends GetView<HomeController> {
                                                 "Total :",
                                                 style: GoogleFonts.poppins(
                                                     textStyle: TextStyle(
-                                                        fontSize: 15,
+                                                        fontSize:
+                                                            textScaleFactor <=
+                                                                    1.15
+                                                                ? 13
+                                                                : 12,
                                                         fontWeight:
                                                             FontWeight.w400)),
                                               ),
@@ -680,7 +740,11 @@ class HomeView extends GetView<HomeController> {
                                                       .toRupiah(),
                                                   style: GoogleFonts.poppins(
                                                       textStyle: TextStyle(
-                                                          fontSize: 15,
+                                                          fontSize:
+                                                              textScaleFactor <=
+                                                                      1.15
+                                                                  ? 13
+                                                                  : 12,
                                                           fontWeight:
                                                               FontWeight.w400)),
                                                 ),
@@ -700,7 +764,7 @@ class HomeView extends GetView<HomeController> {
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 15, right: 20, left: 20),
+                                          top: 10, right: 20, left: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Color(0xFFFDFF2EC),
@@ -736,7 +800,9 @@ class HomeView extends GetView<HomeController> {
                                           'Lanjutkan',
                                           style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: textScaleFactor <= 1.15
+                                                  ? 13
+                                                  : 12,
                                               fontWeight: FontWeight.bold,
                                               color: Color(0xFFF488D7A),
                                             ),
@@ -746,7 +812,7 @@ class HomeView extends GetView<HomeController> {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 15, right: 20, left: 20),
+                                          top: 10, right: 20, left: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Color(0xFFF488D7A),
@@ -770,7 +836,9 @@ class HomeView extends GetView<HomeController> {
                                           'Hapus Semua',
                                           style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: textScaleFactor <= 1.15
+                                                  ? 13
+                                                  : 12,
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
                                             ),

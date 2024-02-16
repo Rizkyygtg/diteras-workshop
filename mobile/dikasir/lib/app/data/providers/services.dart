@@ -1,13 +1,9 @@
 class Api {
-  static const koneksi = "http://192.168.0.108:8000/api/v1";
-  static const gambar = "http://192.168.0.108:8000/";
+  static const koneksi = "http://192.168.0.11:8000/api/v1";
+  static const gambar = "http://192.168.0.11:8000/dikasir/images/menus/";
   static const signIn = "$koneksi/validate/loginWaiter";
   static const getToken = "$koneksi/validate/getTokenCustomer";
   static const getTokenKurir = "$koneksi/validate/getTokenKurir";
-  // static const updateProfile = "$koneksi/validate/customerAccount";
-  // static const getProfile = '$koneksi/validate/profileShow';
-  // static const getProfilekurir = '$koneksi/validate/kurirShow';
-  // static const updateFoto = '$koneksi/validate/imageProfile';
   static const updateFotoKurir = '$koneksi/validate/kurirProfile';
   static const semua = "$koneksi/menu/productAll/";
   static const makanan = "$koneksi/menu/food/";

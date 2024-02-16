@@ -21,7 +21,6 @@ class PesananCustomerProviderProvider extends GetConnect {
     );
 
     if (response.statusCode == 200) {
-      print(response.body);
       return Pesanan.fromJson(jsonDecode(response.body));
     } else {
       throw Exception('Gagal memuat data');
@@ -58,6 +57,7 @@ class PesananCustomerProviderProvider extends GetConnect {
     );
 
     if (response.statusCode == 200) {
+      print(jsonDecode(response.body));
       return PesananChef.fromJson(jsonDecode(response.body));
     } else {
       throw Exception('Gagal memuat data');

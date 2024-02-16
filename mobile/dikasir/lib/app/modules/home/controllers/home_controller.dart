@@ -1,4 +1,4 @@
-// ignore_for_file: unused_local_variable, unnecessary_cast, prefer_const_constructors
+// ignore_for_file: unused_local_variable, unnecessary_cast, prefer_const_constructors, unnecessary_null_comparison
 
 import 'dart:convert';
 
@@ -33,11 +33,13 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
   var cartList = <Datasearch>[].obs;
   var penjualanD = <Data>[].obs;
   var itemQuantities = <String, int>{}.obs;
+  var itemQuantitiesOri = <String, int>{}.obs;
   final isLoading = false.obs; // Tambahkan isLoading
   final isCashSelected = true.obs;
   Rx<NoMeja> meja = NoMeja().obs;
   List<String> tables = [];
   final isPolijePaySelected = false.obs;
+  final totalHarga = RxString('');
   final namaCustomer = RxString('');
   final namaWaiter = RxString('');
   var idWaiter = RxString('');
@@ -126,18 +128,30 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
   }
 
   void addMenuToTransaction(Map<String, dynamic> menuData) {
+    // Periksa apakah detailTransaction telah diinisialisasi
+    if (detailTransaction == null) {
+      print("Detail transaction is null.");
+      return;
+    }
+
     if (detailTransaction!.any((element) => element.menuId == menuData['id'])) {
       var index = detailTransaction!
           .indexWhere((element) => element.menuId == menuData['id']);
       if (index != -1) {
         var existingDetail = detailTransaction![index];
-        var updatedQty = existingDetail.qty! + 1;
-        var updatedSubTotal = updatedQty * existingDetail.price!;
+        if (existingDetail != null) {
+          // Pengecekan null
+          var updatedQty = existingDetail.qty! + 1;
+          var updateAdditionalQty = updatedQty -
+              (itemQuantitiesOri[menuData['id']] ?? 0); // Pengecekan null
+          var updatedSubTotal = updatedQty * existingDetail.price!;
 
-        detailTransaction![index].qty = updatedQty;
-        detailTransaction![index].subTotal = updatedSubTotal;
+          detailTransaction![index].qty = updatedQty;
+          detailTransaction![index].additional_qty = updateAdditionalQty;
+          detailTransaction![index].subTotal = updatedSubTotal;
 
-        itemQuantities[menuData['id']] = updatedQty;
+          itemQuantities[menuData['id']] = updatedQty;
+        }
       }
     } else {
       var newDetail = DetailTransaksiResponse(
@@ -156,14 +170,28 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
         picture: menuData["picture"],
       );
 
-      // Menambahkan detail baru ke dalam list detailTransaction
-      detailTransaction.add(newDetail);
+      detailTransaction!.add(newDetail);
     }
 
     update();
   }
 
   void subtractQuantity(Map<String, dynamic> menuData) {
+    // Cek apakah nilai itemQuantities untuk menuData["id"] adalah 1
+
+    print(itemQuantities[menuData["id"]]);
+    print(itemQuantitiesOri[menuData["id"]]);
+
+    if (itemQuantities[menuData["id"]] == 1) {
+      print("Quantity is already 1. Cannot subtract further.");
+      return;
+    }
+
+    if (itemQuantities[menuData["id"]] == itemQuantitiesOri[menuData["id"]]) {
+      print("Quantity is already at original value. Cannot subtract further.");
+      return;
+    }
+
     if (detailTransaction!.any((element) => element.menuId == menuData["id"])) {
       // Mengurangkan jumlah
 
@@ -172,10 +200,12 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
       if (index != -1) {
         var existingDetail = detailTransaction![index];
         var updatedQty = existingDetail.qty! - 1;
+        var updateAdditionalQty = updatedQty - itemQuantitiesOri[index]!;
         var updatedSubTotal = updatedQty * existingDetail.price!;
 
         // Update nilai pada menuId yang sudah ada
         detailTransaction![index].qty = updatedQty;
+        detailTransaction![index].additional_qty = updateAdditionalQty;
         detailTransaction![index].subTotal = updatedSubTotal;
 
         itemQuantities[menuData['id']] = updatedQty;
@@ -192,6 +222,8 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
       text: "",
     );
     namaCustomer.value = "";
+    selectedTable.value = "";
+    totalHarga.value = "";
     transaksiResponse.value = TransaksiResponse();
     detailTransaction.clear();
     itemQuantities.clear();
@@ -206,6 +238,8 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
       );
 
       transaksiResponse.value = newDetail;
+      totalHarga.value = transaksiResponse.value.totalPrice.toString();
+      selectedTable.value = transaksiResponse.value.tableId.toString();
       namaCustomer.value = transaksiResponse.value.customerName.toString();
       namaCustomerController.value = TextEditingValue(
         text: transaksiResponse.value.customerName.toString(),
@@ -231,6 +265,9 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
         // Menambahkan detail baru ke dalam list detailTransaction
         detailTransaction.add(newDetail);
 
+        itemQuantitiesOri[newDetail.menuId.toString()] =
+            int.parse(newDetail.qty.toString());
+
         itemQuantities[newDetail.menuId.toString()] =
             int.parse(newDetail.qty.toString());
       });
@@ -253,7 +290,8 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
         "waiter_id": idWaiter.toString(),
         "customer_name": namaCustomer.toString(),
         "table_id": transaksiResponse.value.tableId.toString(),
-        "status": "wait"
+        "status": "wait",
+        "status_pesanan": "1",
       };
 
       try {
@@ -309,7 +347,8 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
         "waiter_id": idWaiter.toString(),
         "customer_name": namaCustomer.toString(),
         "table_id": selectedTable.value,
-        "status": "wait"
+        "status": "wait",
+        "status_pesanan": "1",
       };
 
       try {
@@ -360,11 +399,13 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
   }
 
   void clearAllDetailTransactions() {
+    print("anunausnas");
     transaksiResponse.value = TransaksiResponse();
     namaCustomerController.value = TextEditingValue(
       text: "",
     );
     itemQuantities.clear();
+    itemQuantitiesOri.clear();
     detailTransaction.clear();
     namaCustomer.value = "";
     selectedTable.value = "";

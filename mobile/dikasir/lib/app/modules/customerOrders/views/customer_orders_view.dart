@@ -44,7 +44,8 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
 
     return MediaQuery(
       data: query.copyWith(
-          textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15)),
+        textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15),
+      ),
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: app,
@@ -66,7 +67,7 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                           "Cutomer Orders",
                           style: GoogleFonts.poppins(
                             textStyle: TextStyle(
-                              fontSize: 20,
+                              fontSize: textScaleFactor <= 1.15 ? 19 : 12,
                               color: Colors.black,
                               fontWeight: FontWeight.bold,
                             ),
@@ -76,41 +77,52 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                            "Selesaikan pesanan dibawah untuk melanjutkan pembayaran"),
-                      )
+                          "Pesanan di bawah bisa di ubah jika di perlukan",
+                          style: GoogleFonts.poppins(
+                            textStyle: TextStyle(
+                              fontSize: textScaleFactor <= 1.15 ? 13 : 12,
+                              color: Colors.black,
+                              fontWeight: FontWeight.w300,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
               ),
             ),
             Expanded(
-              flex: 6,
+              flex: 1,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(30, 10, 30, 30),
+                padding: const EdgeInsets.fromLTRB(30, 10, 30, 0),
                 child: Container(
-                  height: mediaBody,
-                  width: mediaWidth,
                   decoration: BoxDecoration(
                     color: Color(0xFFFDFF2EC),
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.5),
-                        spreadRadius: 2,
-                        blurRadius: 5,
-                        offset: Offset(2, 3), // changes the position of shadow
-                      ),
-                    ],
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(15),
+                      topRight: Radius.circular(15),
+                    ),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.all(20.0),
+                    padding: const EdgeInsets.fromLTRB(30, 10, 30, 0),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
+                            Text(
+                              "Tanggal",
+                              style: GoogleFonts.poppins(
+                                textStyle: TextStyle(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
                             Text(
                               "No transaksi",
                               style: GoogleFonts.poppins(
@@ -132,17 +144,7 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                               ),
                             ),
                             Text(
-                              "Tanggal",
-                              style: GoogleFonts.poppins(
-                                textStyle: TextStyle(
-                                  fontSize: 17,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              "Pembayaran",
+                              "No Meja",
                               style: GoogleFonts.poppins(
                                 textStyle: TextStyle(
                                   fontSize: 17,
@@ -176,9 +178,6 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                             ),
                           ],
                         ),
-                        SizedBox(
-                          height: 15,
-                        ),
                         Divider(
                           height: 2,
                           color: Color.fromARGB(255, 221, 221, 221),
@@ -186,175 +185,246 @@ class CustomerOrdersView extends GetView<CustomerOrdersController> {
                           indent: 23, //spacing at the start of divider
                           endIndent: 23,
                         ),
-                        SizedBox(
-                          height: 10,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 5,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(30, 0, 30, 30),
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    await controller.refreshData();
+                  },
+                  child: SingleChildScrollView(
+                    child: Container(
+                      height: mediaBody,
+                      width: mediaWidth,
+                      decoration: BoxDecoration(
+                        color: Color(0xFFFDFF2EC),
+                        borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(15),
+                          bottomRight: Radius.circular(15),
                         ),
-                        Obx(() {
-                          if (controller.isLoading.value) {
-                            return Shimmer.fromColors(
-                              baseColor:
-                                  Colors.grey[300]!, // Warna base untuk Shimmer
-                              highlightColor: Colors.grey[100]!,
-                              child: Padding(
-                                padding: const EdgeInsets.all(10),
-                                child: Container(
-                                  height: mediaHeight / 2,
-                                  child: ListView.builder(
-                                      itemCount: 5,
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      shrinkWrap: true,
-                                      itemBuilder:
-                                          (BuildContext context, index) {
-                                        return Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: Container(
-                                            height: mediaHeight * 0.067,
-                                            decoration: const BoxDecoration(
-                                              color: Colors.orange,
-                                              borderRadius: BorderRadius.all(
-                                                Radius.circular(
-                                                  10,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Container(
+                              child: Obx(() {
+                                if (controller.isLoading.value) {
+                                  return Shimmer.fromColors(
+                                    baseColor: Colors
+                                        .grey[300]!, // Warna base untuk Shimmer
+                                    highlightColor: Colors.grey[100]!,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(10),
+                                      child: Container(
+                                        height: mediaHeight / 2,
+                                        child: ListView.builder(
+                                          itemCount: 5,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          shrinkWrap: true,
+                                          itemBuilder:
+                                              (BuildContext context, index) {
+                                            return Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: Container(
+                                                height: mediaHeight * 0.067,
+                                                decoration: const BoxDecoration(
+                                                  color: Colors.orange,
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(10),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                        );
-                                      }),
-                                ),
-                              ),
-                            );
-                          } else if (controller.pesananCustomer.data?.isEmpty ??
-                              true) {
-                            return Container(
-                              height: mediaHeight * 0.25,
-                              child: Center(
-                                child: Lottie.asset('assets/notList.json',
-                                    repeat: true),
-                              ),
-                            );
-                          } else {
-                            return ListView.builder(
-                              itemCount:
-                                  controller.pesananCustomer.data!.length,
-                              physics: NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemBuilder: (BuildContext context, int index) {
-                                final orderData =
-                                    controller.pesananCustomer.data![index];
-                                final totalHarga =
-                                    orderData.transaksi!.totalPrice ?? 0;
-                                final totalBayar =
-                                    orderData.transaksi!.totalPay ?? 0;
-                                final totalKembalian =
-                                    orderData.transaksi!.totalReturn ?? 0;
-                                return Card(
-                                  color: Colors.transparent,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                        10.0), // Sesuaikan dengan radius yang diinginkan
-                                  ),
-                                  child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceAround,
-                                      children: [
-                                        Container(
-                                          width: mediaWidth / 8,
-                                          child: Text(
-                                            "#${orderData.transaksi!.id.toString()}",
-                                            overflow: TextOverflow.ellipsis,
-                                            maxLines: 1,
-                                            style: GoogleFonts.poppins(
-                                                textStyle: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Colors.black,
-                                                    fontWeight:
-                                                        FontWeight.w300)),
-                                          ),
-                                        ),
-                                        Text(
-                                          orderData.transaksi!.customerName
-                                              .toString(),
-                                          style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w300)),
-                                        ),
-                                        Text(
-                                          orderData.transaksi!.createdAt
-                                              .toString(),
-                                          style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w300)),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 40),
-                                          child: Text(
-                                            orderData.transaksi!.status
-                                                .toString(),
-                                            style: GoogleFonts.poppins(
-                                                textStyle: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.w300)),
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 50),
-                                          child: Text(
-                                            totalHarga.toRupiah(),
-                                            style: GoogleFonts.poppins(
-                                                textStyle: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.w300)),
-                                          ),
-                                        ),
-                                        ElevatedButton.icon(
-                                          icon: Icon(
-                                            Icons.list_alt_outlined,
-                                            size: textScaleFactor <= 1.15
-                                                ? 18
-                                                : 18,
-                                            color: Colors.white,
-                                          ),
-                                          label: Text(
-                                            "Detail",
-                                            style: TextStyle(
-                                                fontSize:
-                                                    textScaleFactor <= 1.15
-                                                        ? 10
-                                                        : 9,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.white),
-                                          ),
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: Color(0xFFF488D7A),
-                                            shape: ContinuousRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(20.0),
-                                            ),
-                                          ),
-                                          onPressed: () {
-                                            Get.to(() => NavigationView());
-                                            navigationController
-                                                .navigationState.value = 0;
-                                            homeController
-                                                .extractDetailTransaksi(
-                                                    orderData);
+                                            );
                                           },
                                         ),
-                                      ]),
-                                );
-                              },
-                            );
-                          }
-                        }),
-                      ],
+                                      ),
+                                    ),
+                                  );
+                                } else if (controller
+                                        .pesananCustomer.data?.isEmpty ??
+                                    true) {
+                                  return Container(
+                                    height: mediaHeight * 0.25,
+                                    child: Center(
+                                      child: Lottie.asset('assets/notList.json',
+                                          repeat: true),
+                                    ),
+                                  );
+                                } else {
+                                  return ListView.builder(
+                                    itemCount:
+                                        controller.pesananCustomer.data!.length,
+                                    physics: NeverScrollableScrollPhysics(),
+                                    shrinkWrap: true,
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
+                                      final orderData = controller
+                                          .pesananCustomer.data![index];
+                                      final totalHarga =
+                                          orderData.transaksi!.totalPrice ?? 0;
+                                      final totalBayar =
+                                          orderData.transaksi!.totalPay ?? 0;
+                                      final totalKembalian =
+                                          orderData.transaksi!.totalReturn ?? 0;
+                                      return Card(
+                                        color: Colors.transparent,
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              10.0), // Sesuaikan dengan radius yang diinginkan
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              left: 20, right: 30),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceAround,
+                                            children: [
+                                              Expanded(
+                                                flex: 4,
+                                                child: Text(
+                                                  orderData.transaksi!.createdAt
+                                                      .toString(),
+                                                  style: GoogleFonts.poppins(
+                                                    textStyle: TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                flex: 5,
+                                                child: Text(
+                                                  "#${orderData.transaksi!.id.toString()}",
+                                                  style: GoogleFonts.poppins(
+                                                    textStyle: TextStyle(
+                                                      fontSize: 14,
+                                                      color: Colors.black,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                flex: 4,
+                                                child: Text(
+                                                  orderData
+                                                      .transaksi!.customerName
+                                                      .toString(),
+                                                  style: GoogleFonts.poppins(
+                                                    textStyle: TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                flex: 3,
+                                                child: Align(
+                                                  alignment:
+                                                      Alignment.centerLeft,
+                                                  child: Text(
+                                                    orderData.transaksi!.tableId
+                                                        .toString(),
+                                                    style: GoogleFonts.poppins(
+                                                      textStyle: TextStyle(
+                                                        fontSize: 12,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                flex: 2,
+                                                child: Text(
+                                                  totalHarga.toRupiah(),
+                                                  style: GoogleFonts.poppins(
+                                                    textStyle: TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                flex: 3,
+                                                child: ElevatedButton.icon(
+                                                  icon: Icon(
+                                                    Icons.list_alt_outlined,
+                                                    size:
+                                                        textScaleFactor <= 1.15
+                                                            ? 18
+                                                            : 18,
+                                                    color: Colors.white,
+                                                  ),
+                                                  label: Text(
+                                                    "Detail",
+                                                    style: TextStyle(
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 10
+                                                              : 9,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                  style:
+                                                      ElevatedButton.styleFrom(
+                                                    backgroundColor:
+                                                        Color(0xFFF488D7A),
+                                                    shape:
+                                                        ContinuousRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              20.0),
+                                                    ),
+                                                  ),
+                                                  onPressed: () {
+                                                    Get.to(
+                                                        () => NavigationView());
+                                                    navigationController
+                                                        .navigationState
+                                                        .value = 0;
+                                                    homeController
+                                                        .extractDetailTransaksi(
+                                                            orderData);
+                                                  },
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+                                }
+                              }),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),

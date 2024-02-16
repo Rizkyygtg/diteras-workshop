@@ -15,6 +15,7 @@ return new class extends Migration {
             $table->foreignUuid('menu_id')->references('id')->on('menus')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('transaction_id')->nullable(false);
             $table->foreign('transaction_id')->references('id')->on('transactions')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->integer('additional_qty')->nullable(true);
             $table->integer('qty');
             $table->integer('sub_total');
             $table->enum('status', [

@@ -81,7 +81,7 @@ class _SemuaState extends State<Semua> {
                                 padding: EdgeInsets.zero,
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
-                                  childAspectRatio: 0.93,
+                                  childAspectRatio: 0.80,
                                   crossAxisCount: 3,
                                   mainAxisSpacing: 10,
                                   crossAxisSpacing: 10,
@@ -193,10 +193,9 @@ class _SemuaState extends State<Semua> {
                                               padding: const EdgeInsets.all(10),
                                               decoration: BoxDecoration(
                                                 image: DecorationImage(
-                                                  // image: NetworkImage(Api.gambar +
-                                                  //     menuData.foto.toString()),
-                                                  image: AssetImage(
-                                                      'assets/TefaBakery.jpg'),
+                                                  image: NetworkImage(Api
+                                                          .gambar +
+                                                      menuData.foto.toString()),
                                                   fit: BoxFit.cover,
                                                 ),
                                                 borderRadius: BorderRadius.all(

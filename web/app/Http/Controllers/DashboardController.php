@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Spending;
+use App\Models\Transaction;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class DashboardController extends Controller
+{
+    //
+    public function index()
+    {
+
+        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->where('status', 'done')->sum('total_price');
+        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'done')->where('payment_type', 'cash')->sum('total_price');
+        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'done')->where('payment_type', 'qris')->sum('total_price');
+        $totalPrice = Transaction::where('status', 'done')->sum('total_price');
+        $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
+        $totalProfitToday = $totalPriceToday - $totalSpend;
+        $allMonths = range(1, 12);
+
+        // Ambil pendapatan per bulan
+        $totalIncomePerMonth = Transaction::where('status', 'done')
+            ->selectRaw('COALESCE(SUM(total_price), 0) as total_income, MONTH(created_at) as month')
+            ->groupByRaw('MONTH(created_at)')
+            ->get();
+
+
+        // Ubah hasil query menjadi asosiatif dengan kunci sebagai bulan
+        $incomeByMonth = $totalIncomePerMonth->pluck('total_income', 'month')->all();
+
+        // Inisialisasi array untuk menyimpan pendapatan per bulan
+        $totalIncomePermonthResult = [];
+
+        // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
+        $totalIncomePermonthResult = [];
+
+        // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
+        foreach ($allMonths as $month) {
+            $tempResult = $incomeByMonth[$month] ?? 0;
+            array_push($totalIncomePermonthResult, (int) $tempResult);
+        }
+
+
+        $result = array_values($totalIncomePermonthResult);
+
+        // Konversi data ke dalam format yang dapat digunakan oleh Chart.js
+        $chartData = [
+            'labels' => range(1, 12),
+            'datasets' => [
+                [
+                    'label' => 'Total Income',
+                    'data' => $result,
+                    'backgroundColor' => 'rgba(75, 192, 192, 0.2)',
+                    'borderColor' => 'rgba(75, 192, 192, 1)',
+                    'borderWidth' => 1,
+                ],
+            ],
+        ];
+
+
+        // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
+        $chartDataJSON = json_encode($chartData);
+
+        $data = [
+            'total_price_today' => $totalPriceToday,
+            'totalPrice' => $totalPrice,
+            'totalProfitToday' => $totalProfitToday,
+            'totalCash' => $totalCash,
+            'totalQris' => $totalQris,
+            'chartDataJson' => $chartDataJSON
+        ];
+
+
+        return view("fast-menu.dashboard", $data);
+    }
+}

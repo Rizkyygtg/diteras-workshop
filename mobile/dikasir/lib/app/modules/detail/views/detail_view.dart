@@ -21,27 +21,7 @@ class DetailView extends GetView<DetailController> {
   DetailView({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    // final orderId = Get.arguments as String?;
-    // final orderData =
-    //     Get.put(CustomerOrdersController()).findOrderById(orderId ?? '');
-
-    // final CustomerOrdersController customerOrdersController =
-    //     Get.find<CustomerOrdersController>();
     final HomeController homeController = Get.find<HomeController>();
-
-    // print(orderData?.transaksi.toString());
-
-    // if (orderData == null) {
-    //   return const Scaffold(
-    //     body: Center(
-    //       child: Text('Pesanan tidak ditemukan'),
-    //     ),
-    //   );
-    // }
-
-    // final transaksi = orderData.transaksi;
-    // final totalBayar = transaksi!.totalHarga ?? 0;
-    // final detailTransaksiList = transaksi.detailTransaksi ?? [];
 
     double textScaleFactor = MediaQuery.of(context).textScaleFactor;
     final app = AppBar(
@@ -80,7 +60,7 @@ class DetailView extends GetView<DetailController> {
                           "Order Details",
                           style: GoogleFonts.poppins(
                             textStyle: TextStyle(
-                              fontSize: 20,
+                              fontSize: textScaleFactor <= 1.15 ? 17 : 12,
                               color: Colors.black,
                               fontWeight: FontWeight.bold,
                             ),
@@ -88,19 +68,25 @@ class DetailView extends GetView<DetailController> {
                         ),
                       ),
                       Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                            "Selesaikan pesanan dibawah untuk melanjutkan pembayaran"),
-                      )
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            "Selesaikan pesanan dibawah untuk melanjutkan pembayaran",
+                            style: GoogleFonts.poppins(
+                              textStyle: TextStyle(
+                                fontSize: textScaleFactor <= 1.15 ? 10 : 12,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ))
                     ],
                   ),
                 ),
               ),
             ),
             Expanded(
-              flex: 5,
+              flex: 6,
               child: Container(
-                height: mediaBody / 1,
+                height: mediaBody * 0.3,
                 width: mediaWidth,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -154,10 +140,11 @@ class DetailView extends GetView<DetailController> {
                                           alignment: Alignment.topLeft,
                                           decoration: BoxDecoration(
                                               image: DecorationImage(
-                                                image: AssetImage(
-                                                    'assets/TefaBakery.jpg'),
-                                                // image: NetworkImage(Api.gambar +
-                                                //     menuData.foto.toString()),
+                                                // image: AssetImage(
+                                                //     'assets/TefaBakery.jpg'),
+                                                image: NetworkImage(Api.gambar +
+                                                    menuData.picture
+                                                        .toString()),
                                                 fit: BoxFit.cover,
                                               ),
                                               borderRadius:
@@ -289,11 +276,6 @@ class DetailView extends GetView<DetailController> {
                         ),
                       ),
                     ),
-
-                    // height: 100.0,
-                    // decoration: const BoxDecoration(
-                    //   color: Colors.orange,
-                    // ),
                     Obx(
                       () => Expanded(
                         flex: 3,
@@ -329,7 +311,11 @@ class DetailView extends GetView<DetailController> {
                                                   Text(
                                                     "Total",
                                                     style: GoogleFonts.poppins(
-                                                      fontSize: 20,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 15
+                                                              : 14,
                                                       fontWeight:
                                                           FontWeight.bold,
                                                     ),
@@ -338,7 +324,11 @@ class DetailView extends GetView<DetailController> {
                                                     homeController.totalPrice
                                                         .toRupiah(),
                                                     style: GoogleFonts.poppins(
-                                                      fontSize: 20,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 15
+                                                              : 14,
                                                       fontWeight:
                                                           FontWeight.bold,
                                                     ),
@@ -358,7 +348,11 @@ class DetailView extends GetView<DetailController> {
                                                   Text(
                                                     "Customer",
                                                     style: GoogleFonts.poppins(
-                                                      fontSize: 15,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 12
+                                                              : 14,
                                                       fontWeight:
                                                           FontWeight.bold,
                                                     ),
@@ -368,15 +362,17 @@ class DetailView extends GetView<DetailController> {
                                                               .value !=
                                                           ""
                                                       ? SizedBox(
-                                                          height: 50,
+                                                          height: 45,
                                                           width:
                                                               200, // Sesuaikan lebar berdasarkan desain Anda
                                                           child: TextField(
+                                                            textAlign:
+                                                                TextAlign.start,
                                                             style: TextStyle(
                                                               fontSize:
                                                                   textScaleFactor <=
                                                                           1.15
-                                                                      ? 14
+                                                                      ? 10
                                                                       : 14,
                                                             ),
                                                             controller:
@@ -409,15 +405,17 @@ class DetailView extends GetView<DetailController> {
                                                           ),
                                                         )
                                                       : SizedBox(
-                                                          height: 50,
+                                                          height: 45,
                                                           width:
                                                               200, // Adjust the width based on your design
                                                           child: TextField(
+                                                            textAlign: TextAlign
+                                                                .start, // Gunakan TextAlign.center untuk mengatur posisi teks
                                                             style: TextStyle(
                                                               fontSize:
                                                                   textScaleFactor <=
                                                                           1.15
-                                                                      ? 14
+                                                                      ? 10
                                                                       : 14,
                                                             ),
                                                             controller:
@@ -453,7 +451,7 @@ class DetailView extends GetView<DetailController> {
                                             Padding(
                                               padding:
                                                   const EdgeInsets.fromLTRB(
-                                                      25, 0, 25, 25),
+                                                      25, 0, 25, 10),
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -462,71 +460,23 @@ class DetailView extends GetView<DetailController> {
                                                   Text(
                                                     "Nomor Meja",
                                                     style: GoogleFonts.poppins(
-                                                      fontSize: 15,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 12
+                                                              : 14,
                                                       fontWeight:
                                                           FontWeight.bold,
                                                     ),
                                                   ),
                                                   Obx(() => homeController
-                                                              .namaCustomer
+                                                              .transaksiResponse
                                                               .value
-                                                              .toString() !=
-                                                          ""
-                                                      ? SizedBox(
-                                                          height: 60,
-                                                          width: 100,
-                                                          child:
-                                                              DropdownButtonFormField<
-                                                                  String>(
-                                                            isExpanded: true,
-                                                            value: homeController
-                                                                    .selectedTable
-                                                                    .value
-                                                                    .isEmpty
-                                                                ? null
-                                                                : homeController
-                                                                    .selectedTable
-                                                                    .value,
-                                                            decoration:
-                                                                InputDecoration(
-                                                              filled: true,
-                                                              fillColor:
-                                                                  Colors.white,
-                                                              border:
-                                                                  OutlineInputBorder(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            10.0),
-                                                                borderSide: BorderSide(
-                                                                    color: Colors
-                                                                        .black),
-                                                              ),
-                                                              suffixIcon: Icon(
-                                                                  CarbonIcons
-                                                                      .data_check),
-                                                            ),
-                                                            items:
-                                                                homeController
-                                                                    .tables
-                                                                    .map((String
-                                                                        value) {
-                                                              return DropdownMenuItem<
-                                                                  String>(
-                                                                value: value,
-                                                                child:
-                                                                    Text(value),
-                                                              );
-                                                            }).toList(),
-                                                            onChanged:
-                                                                (newValue) {
-                                                              homeController
-                                                                      .selectedTable
-                                                                      .value =
-                                                                  newValue!;
-                                                            },
-                                                          ),
-                                                        )
+                                                              .id !=
+                                                          null
+                                                      ? Text(homeController
+                                                          .selectedTable.value
+                                                          .toString())
                                                       : SizedBox(
                                                           height: 60,
                                                           width: 100,
@@ -589,38 +539,10 @@ class DetailView extends GetView<DetailController> {
                                               height: 2,
                                               color: Color.fromARGB(
                                                   255, 221, 221, 221),
-                                              thickness: 2,
+                                              thickness: 1,
                                               indent:
                                                   23, //spacing at the start of divider
                                               endIndent: 23,
-                                            ),
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.fromLTRB(
-                                                      25, 25, 25, 0),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    "Items",
-                                                    style: GoogleFonts.poppins(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                  Text(
-                                                    "${homeController.detailTransaction.length}",
-                                                    style: GoogleFonts.poppins(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
                                             ),
                                             Padding(
                                               padding:
@@ -632,9 +554,49 @@ class DetailView extends GetView<DetailController> {
                                                         .spaceBetween,
                                                 children: [
                                                   Text(
+                                                    "Items",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 12
+                                                              : 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    "${homeController.detailTransaction.length}",
+                                                    style: GoogleFonts.poppins(
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 12
+                                                              : 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.fromLTRB(
+                                                      25, 10, 25, 5),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Text(
                                                     "Shipping Cost",
                                                     style: GoogleFonts.poppins(
-                                                      fontSize: 14,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 12
+                                                              : 14,
                                                       fontWeight:
                                                           FontWeight.w500,
                                                     ),
@@ -642,7 +604,11 @@ class DetailView extends GetView<DetailController> {
                                                   Text(
                                                     "Free",
                                                     style: GoogleFonts.poppins(
-                                                      fontSize: 14,
+                                                      fontSize:
+                                                          textScaleFactor <=
+                                                                  1.15
+                                                              ? 12
+                                                              : 14,
                                                       fontWeight:
                                                           FontWeight.w500,
                                                     ),
@@ -660,7 +626,7 @@ class DetailView extends GetView<DetailController> {
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 20, right: 20),
+                                          top: 10, right: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Color(0xFFFDFF2EC),
@@ -669,7 +635,7 @@ class DetailView extends GetView<DetailController> {
                                                       .size
                                                       .width *
                                                   0.70,
-                                              50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
+                                              30), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
 
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
@@ -682,40 +648,59 @@ class DetailView extends GetView<DetailController> {
                                             status: 'loading...',
                                             maskType: EasyLoadingMaskType.black,
                                           );
-                                          if (homeController
-                                              .detailTransaction.isNotEmpty) {
+                                          if (homeController.totalHarga.value ==
+                                              homeController.totalPrice
+                                                  .toString()) {
+                                            Get.snackbar(
+                                              'Informasi',
+                                              'Tidak ada perubahan yang di lakukan', // Warna latar belakang
+                                              colorText:
+                                                  Colors.black, // Warna teks
+                                              duration: Duration(
+                                                  seconds:
+                                                      5), // Durasi Snackbar
+                                              snackPosition: SnackPosition
+                                                  .TOP, // Posisi Snackbar
+                                            );
+                                            EasyLoading.dismiss();
+                                          } else {
                                             if (homeController
-                                                    .namaCustomer.value !=
-                                                "") {
-                                              homeController.submitOrder();
-                                              Future.delayed(
-                                                  Duration(seconds: 1), () {
-                                                Get.off(NavigationView());
-                                                homeController
-                                                    .clearAllDetailTransactions();
-                                              });
-                                              EasyLoading.dismiss();
-                                            } else {
-                                              Get.snackbar(
-                                                'Informasi',
-                                                'Isikan Nama Customer', // Warna latar belakang
-                                                colorText:
-                                                    Colors.black, // Warna teks
-                                                duration: Duration(
-                                                    seconds:
-                                                        5), // Durasi Snackbar
-                                                snackPosition: SnackPosition
-                                                    .TOP, // Posisi Snackbar
-                                              );
-                                              EasyLoading.dismiss();
+                                                .detailTransaction.isNotEmpty) {
+                                              if (homeController
+                                                      .namaCustomer.value !=
+                                                  "") {
+                                                homeController.submitOrder();
+                                                Future.delayed(
+                                                    Duration(seconds: 1), () {
+                                                  Get.off(NavigationView());
+                                                  homeController
+                                                      .clearAllDetailTransactions();
+                                                });
+                                                EasyLoading.dismiss();
+                                              } else {
+                                                Get.snackbar(
+                                                  'Informasi',
+                                                  'Isikan Nama Customer', // Warna latar belakang
+                                                  colorText: Colors
+                                                      .black, // Warna teks
+                                                  duration: Duration(
+                                                      seconds:
+                                                          5), // Durasi Snackbar
+                                                  snackPosition: SnackPosition
+                                                      .TOP, // Posisi Snackbar
+                                                );
+                                                EasyLoading.dismiss();
+                                              }
                                             }
                                           }
                                         },
                                         child: Text(
-                                          'Bayar ${homeController.totalPrice.toRupiah()}',
+                                          'Proses ${homeController.totalPrice.toRupiah()}',
                                           style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: textScaleFactor <= 1.15
+                                                  ? 11
+                                                  : 14,
                                               fontWeight: FontWeight.bold,
                                               color: Color(0xFFF488D7A),
                                             ),
@@ -725,7 +710,7 @@ class DetailView extends GetView<DetailController> {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.only(
-                                          top: 15, right: 20),
+                                          top: 7, right: 20),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: Color(0xFFF488D7A),
@@ -734,7 +719,7 @@ class DetailView extends GetView<DetailController> {
                                                       .size
                                                       .width *
                                                   0.70,
-                                              50), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
+                                              30), // Anda dapat menyesuaikan nilai ini untuk mendapatkan lebar yang diinginkan
 
                                           shape: RoundedRectangleBorder(
                                             borderRadius:
@@ -748,7 +733,9 @@ class DetailView extends GetView<DetailController> {
                                           'Kembali',
                                           style: GoogleFonts.poppins(
                                             textStyle: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: textScaleFactor <= 1.15
+                                                  ? 10
+                                                  : 14,
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
                                             ),
@@ -763,7 +750,9 @@ class DetailView extends GetView<DetailController> {
                                         "Dengan mengklik tombol Bayar tersebut, semua pesanan akan masuk pada tampilan kasir untuk melanjutkan pembayaran",
                                         style: GoogleFonts.poppins(
                                           textStyle: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: textScaleFactor <= 1.15
+                                                ? 10
+                                                : 14,
                                             fontWeight: FontWeight.w500,
                                             color: Color.fromARGB(
                                                 255, 168, 168, 168),

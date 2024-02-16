@@ -1,10 +1,10 @@
-import 'package:dikasir/app/modules/utils/cook.dart';
 import 'package:dikasir/app/modules/utils/waitingCook.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:google_fonts/google_fonts.dart';
+import '../../utils/Cook .dart';
 import '../controllers/konfimasi_pesanan_controller.dart';
 
 class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
@@ -71,7 +71,7 @@ class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
                   badgeColor: Colors.orange,
                 ),
                 child: Text(
-                  "Sedang Dimasak",
+                  "Proses",
                   style: TextStyle(
                     fontSize: 14,
                   ),

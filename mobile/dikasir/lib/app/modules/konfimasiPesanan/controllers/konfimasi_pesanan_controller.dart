@@ -83,7 +83,6 @@ class KonfimasiPesananController extends GetxController
       pesananDiterima = result;
       orderDiterima.assignAll(result.data!);
       update(); // Memanggil update() untuk memperbarui widget
-
       isLoading(false);
     } catch (error) {
       isLoading(false);

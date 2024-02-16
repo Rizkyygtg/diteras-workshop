@@ -7,6 +7,7 @@ use App\Models\DetailTransaction;
 use App\Models\NoMeja;
 use App\Models\Table;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Middleware\ApiKeyMiddleware;
@@ -53,43 +54,43 @@ class ConfirmTransactionController extends Controller
                         //     // user belum memiliki token
                         // }
                         // kirim notif ke customer menjadi memasak
-                        return $this->sendMassage("Pesanan Sedang Dimasak", 200, true);
+                        // return $this->sendMassage("Pesanan Sedang Dimasak", 200, true);
                     } else {
                         return $this->sendMassage('Anda sudah memproses pesanan', 400, false);
                     }
                 }
-                return $this->sendMassage('Kode transaksi tidak sesuai', 404, false);
+                // return $this->sendMassage('Kode transaksi tidak sesuai', 404, false);
             }
 
-            // $validatePesanan = DetailTransaction::select('detail_transaction.status', 'detail_transaction.menu_id')->where('detail_transaction.transaction_id', $kodeTransaksi)->get()->toArray();
+            $validatePesanan = DetailTransaction::select('detail_transaction.status', 'detail_transaction.menu_id')->where('detail_transaction.transaction_id', $kodeTransaksi)->get()->toArray();
 
-            // foreach ($validatePesanan as $key => $value) {
-            //     if ($value['status'] != null) {
-            //         if ($value['status'] == 'cook') {
-            //             $valid = true;
-            //         } else {
-            //             $valid = false;
-            //             break;
-            //         }
-            //     } else {
-            //         $valid = false;
-            //         break;
-            //     }
-            // }
+            foreach ($validatePesanan as $key => $value) {
+                if ($value['status'] != null) {
+                    if ($value['status'] == 'cook' || $value['status'] == 'served') {
+                        $valid = true;
+                    } else {
+                        $valid = false;
+                        break;
+                    }
+                } else {
+                    $valid = false;
+                    break;
+                }
+            }
 
-            // $temp = [
-            //     'valid' => $valid
-            // ];
+            $temp = [
+                'valid' => $valid
+            ];
 
-            // array_push($validatePesanan, $temp);
+            array_push($validatePesanan, $temp);
 
-            // if ($valid == true) {
-            //     DetailTransaction::where('transaction_id', $kodeTransaksi)->update([
-            //         'status_pesanan' => '2',
-            //     ]);
-            // }
+            if ($valid == true) {
+                Transaction::where('id', $kodeTransaksi)->update([
+                    'status_pesanan' => '2',
+                ]);
+            }
 
-            // return $validatePesanan;
+            return $validatePesanan;
         } elseif ($kode == '2') {
             if (isset($kodeMenu, $kodeTransaksi)) {
                 $statusKonfirm = DetailTransaction::join('menus', 'detail_transaction.menu_id', '=', 'menus.id')
@@ -118,43 +119,47 @@ class ConfirmTransactionController extends Controller
                         //     // user belum memiliki token
                         // }
                         // kirim notif ke customer menjadi memasak
-                        return $this->sendMassage("Pesanan sudah di sajikan", 200, true);
+                        // return $this->sendMassage("Pesanan sudah di sajikan", 200, true);
                     } else {
                         return $this->sendMassage('Anda sudah memproses pesanan', 400, false);
                     }
                 }
-                return $this->sendMassage('Kode transaksi tidak sesuai', 404, false);
+                // return $this->sendMassage('Kode transaksi tidak sesuai', 404, false);
             }
 
-            // $validatePesanan = DetailTransaction::select('detail_transaction.status', 'detail_transaction.menu_id')->where('detail_transaction.transaction_id', $kodeTransaksi)->get()->toArray();
+            $validatePesanan = DetailTransaction::select('detail_transaction.status', 'detail_transaction.menu_id')->where('detail_transaction.transaction_id', $kodeTransaksi)->get()->toArray();
 
-            // foreach ($validatePesanan as $key => $value) {
-            //     if ($value['status'] != null) {
-            //         if ($value['status'] == 'memasak') {
-            //             $valid = true;
-            //         } else {
-            //             $valid = false;
-            //             break;
-            //         }
-            //     } else {
-            //         $valid = false;
-            //         break;
-            //     }
-            // }
+            foreach ($validatePesanan as $key => $value) {
+                if ($value['status'] != null) {
+                    if ($value['status'] == 'served') {
+                        $valid = true;
+                    } else {
+                        $valid = false;
+                        break;
+                    }
+                } else {
+                    $valid = false;
+                    break;
+                }
+            }
 
-            // $temp = [
-            //     'valid' => $valid
-            // ];
+            $temp = [
+                'valid' => $valid
+            ];
 
-            // array_push($validatePesanan, $temp);
+            array_push($validatePesanan, $temp);
 
-            // if ($valid == true) {
-            //     Transaction::where('kode_tr', $kodeTransaksi)->update([
-            //         'status_pesanan' => '2',
-            //     ]);
-            // }
+            if ($valid == true) {
+                Transaction::where('id', $kodeTransaksi)->update([
+                    'status_pesanan' => '3',
+                ]);
 
-            // return $validatePesanan;
+                DetailTransaction::where('transaction_id', $kodeTransaksi)->update([
+                    'additional_qty' => null,
+                ]);
+            }
+
+            return $validatePesanan;
         }
     }
 
@@ -168,45 +173,50 @@ class ConfirmTransactionController extends Controller
             return $this->sendMassage('Token tidak valid', 401, false);
         }
 
-        $transaksi = DetailTransaction::join('menus', 'detail_transaction.menu_id', '=', 'menus.id')
-            ->join('transactions', 'detail_transaction.transaction_id', '=', 'transactions.id')
-            ->join('tables', 'transactions.table_id', '=', 'tables.id')
-            ->select('detail_transaction.id', 'detail_transaction.transaction_id', 'detail_transaction.menu_id', 'detail_transaction.sub_total', 'detail_transaction.status', 'detail_transaction.qty', 'menus.name', 'menus.price', 'menus.category', 'menus.picture', 'tables.number_table', 'transactions.customer_name')
-            ->selectRaw('DATE_FORMAT(detail_transaction.created_at, "%Y-%m-%d") as tanggal')
-            ->selectRaw('TIME_FORMAT(detail_transaction.created_at, "%H:%i:%s") as jam')
-            ->where('detail_transaction.status', 'waiting_for_cooking')
-            ->orderBy('detail_transaction.created_at', 'desc')
-            ->get();
+        $transaksi = Transaction::with('table', 'detail_transaction.menu')
+            ->selectRaw('transactions.*, DATE_FORMAT(transactions.created_at, "%Y-%m-%d") as tanggal')
+            ->selectRaw('transactions.*, TIME_FORMAT(transactions.created_at, "%H:%i:%s") as jam')
+            ->where('transactions.status_pesanan', '1')
+            ->orderBy('transactions.created_at', 'desc')
+            ->get()
+            ->map(function ($item) {
+                $item['created_at'] = Carbon::parse($item['created_at'])->format('Y-m-d H:i:s');
+                $item['updated_at'] = Carbon::parse($item['updated_at'])->format('Y-m-d H:i:s');
+
+                // Mengubah id table menjadi number_table
+                $item['table_id'] = $item['table']['number_table'];
+                unset($item['table']);
+
+                foreach ($item['detail_transaction'] as &$detail) {
+                    $detail['created_at'] = Carbon::parse($detail['created_at'] ?? now())->format('Y-m-d H:i:s');
+                    $detail['updated_at'] = Carbon::parse($detail['updated_at'] ?? now())->format('Y-m-d H:i:s');
+
+                    $detail['name'] = $detail['menu']['name'] ?? null;
+                    $detail['category'] = $detail['menu']['category'] ?? null;
+                    $detail['price'] = $detail['menu']['price'] ?? null;
+                    $detail['picture'] = $detail['menu']['picture'] ?? null;
+
+                    unset($detail['menu']);
+                }
+
+                return $item;
+            });
+
 
 
 
         // dd($transaksi);
 
-        if (sizeof($transaksi) != 0) {
+        $result = [];
 
-            $result = [];
-
-            foreach ($transaksi as $key => $value) {
-                $statusTransaksi = $value['status'];
-                $status = null;
-
-                if ($statusTransaksi == 'waiting_for_cooking') {
-                    $status = 'Pesanan Baru';
-                }
-
-                $temp = [
-                    'status' => $status,
-                    'transaksi' => $value,
-                ];
-
-                $result[] = $temp;
-
-            }
-
-            return $this->sendMassage($result, 200, true);
-        } else {
-            return $this->sendMassage([], 200, true);
+        foreach ($transaksi as $key => $value) {
+            $temp = [
+                'transaksi' => $value,
+            ];
+            $result[] = $temp;
         }
+
+        return $this->sendMassage($result, 200, true);
     }
 
     public function pesananSelesai(Request $request)
@@ -219,41 +229,48 @@ class ConfirmTransactionController extends Controller
             return $this->sendMassage('Token tidak valid', 401, false);
         }
 
-        $transaksi = DetailTransaction::join('menus', 'detail_transaction.menu_id', '=', 'menus.id')
-            ->join('transactions', 'detail_transaction.transaction_id', '=', 'transactions.id')
-            ->join('tables', 'transactions.table_id', '=', 'tables.id')
-            ->select('detail_transaction.id', 'detail_transaction.transaction_id', 'detail_transaction.menu_id', 'detail_transaction.sub_total', 'detail_transaction.status', 'detail_transaction.qty', 'menus.name', 'menus.price', 'menus.category', 'menus.picture', 'tables.number_table', 'transactions.customer_name')
-            ->selectRaw('DATE_FORMAT(detail_transaction.created_at, "%Y-%m-%d") as tanggal')
-            ->selectRaw('TIME_FORMAT(detail_transaction.created_at, "%H:%i:%s") as jam')
-            ->where('detail_transaction.status', 'cook')
-            ->orderBy('detail_transaction.created_at', 'desc')
-            ->get();
+        $transaksi = Transaction::with('table', 'detail_transaction.menu')
+            ->selectRaw('transactions.*, DATE_FORMAT(transactions.created_at, "%Y-%m-%d") as tanggal')
+            ->selectRaw('transactions.*, TIME_FORMAT(transactions.created_at, "%H:%i:%s") as jam')
+            ->where('transactions.status_pesanan', '2')
+            ->orderBy('transactions.created_at', 'desc')
+            ->get()
+            ->map(function ($item) {
+                $item['created_at'] = Carbon::parse($item['created_at'])->format('Y-m-d H:i:s');
+                $item['updated_at'] = Carbon::parse($item['updated_at'])->format('Y-m-d H:i:s');
 
-        if (sizeof($transaksi) != 0) {
+                // Mengubah id table menjadi number_table
+                $item['table_id'] = $item['table']['number_table'];
+                unset($item['table']);
 
-            $result = [];
+                foreach ($item['detail_transaction'] as &$detail) {
+                    $detail['created_at'] = Carbon::parse($detail['created_at'] ?? now())->format('Y-m-d H:i:s');
+                    $detail['updated_at'] = Carbon::parse($detail['updated_at'] ?? now())->format('Y-m-d H:i:s');
 
-            foreach ($transaksi as $key => $value) {
-                $statusTransaksi = $value['status'];
-                $status = null;
+                    $detail['name'] = $detail['menu']['name'] ?? null;
+                    $detail['category'] = $detail['menu']['category'] ?? null;
+                    $detail['price'] = $detail['menu']['price'] ?? null;
+                    $detail['picture'] = $detail['menu']['picture'] ?? null;
 
-                if ($statusTransaksi == 'cook') {
-                    $status = 'Proses Memasak';
+                    unset($detail['menu']);
                 }
 
-                $temp = [
-                    'status' => $status,
-                    'transaksi' => $value,
-                ];
+                return $item;
+            });
 
-                $result[] = $temp;
 
-            }
 
-            return $this->sendMassage($result, 200, true);
-        } else {
-            return $this->sendMassage([], 200, true);
+        $result = [];
+
+        foreach ($transaksi as $key => $value) {
+            $temp = [
+                'transaksi' => $value,
+            ];
+            $result[] = $temp;
         }
+
+        return $this->sendMassage($result, 200, true);
+
     }
 
     public function getAllNoMeja()

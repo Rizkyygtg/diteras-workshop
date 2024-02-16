@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/providers/login_provider.dart';
+import '../../fcm/fcm.dart';
 
 class LoginController extends GetxController {
   //TODO: Implement LoginController
@@ -17,9 +18,11 @@ class LoginController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
+    FcmService fcmService = FcmService();
+    var token = await fcmService.getDeviceToken();
     // save token ketika login view di render
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    sharedPreferences.setString('tokenFcm', "daowkdakemkdmaek");
+    sharedPreferences.setString('tokenFcm', token);
   }
 
   @override
@@ -56,6 +59,7 @@ class LoginController extends GetxController {
           });
         }
       } else {
+        EasyLoading.dismiss();
         Get.snackbar(
           'Login Gagal',
           'Username atau Password salah',
@@ -66,6 +70,7 @@ class LoginController extends GetxController {
         );
       }
     } catch (error) {
+      EasyLoading.dismiss();
       // Tangani pengecualian di sini, jika diperlukan
       print('An error occurred: $error');
     } finally {}

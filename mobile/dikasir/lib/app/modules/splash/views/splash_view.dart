@@ -17,7 +17,9 @@ class SplashView extends GetView<SplashController> {
       data: query.copyWith(
           textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15)),
       child: Scaffold(
+        backgroundColor: Colors.white,
         body: Container(
+          color: Colors.white,
           height: mediaHeight,
           width: mediaWidth,
           child: Stack(
@@ -25,7 +27,7 @@ class SplashView extends GetView<SplashController> {
               Align(
                 alignment: Alignment.center,
                 child: Image.asset(
-                  "assets/dikasir_2.png",
+                  "assets/logo_dikasiri.png",
                   width: 250,
                   height: 250,
                   fit: BoxFit.fill,

@@ -107,6 +107,7 @@ class MenuProvider extends GetxController {
           "menu_id": item.menuId,
           "qty": item.qty,
           "sub_total": item.subTotal,
+          "additional_qty": item.additional_qty,
         };
       }).toList();
 

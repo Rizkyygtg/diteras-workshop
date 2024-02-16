@@ -194,10 +194,9 @@ class _MakananState extends State<Makanan> {
                                               padding: const EdgeInsets.all(10),
                                               decoration: BoxDecoration(
                                                 image: DecorationImage(
-                                                  // image: NetworkImage(Api.gambar +
-                                                  //     menuData.foto.toString()),
-                                                  image: AssetImage(
-                                                      'assets/TefaBakery.jpg'),
+                                                  image: NetworkImage(Api
+                                                          .gambar +
+                                                      menuData.foto.toString()),
                                                   fit: BoxFit.cover,
                                                 ),
                                                 borderRadius: BorderRadius.all(

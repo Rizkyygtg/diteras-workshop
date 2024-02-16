@@ -52,23 +52,24 @@ class SideBarChef extends StatelessWidget {
                     ),
                     ListTile(
                       title: Text(
-                        "Dikasir TEFA",
+                        "Dikasiri",
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 30,
                             fontWeight: FontWeight.w800),
                       ),
                       subtitle: Text(
-                        "www.techieblossom.com",
+                        "Dikasiri.com",
                         style: TextStyle(
                           color: Color(0xFFFDFF2EC),
                           fontSize: 18,
                         ),
                       ),
                       leading: CircleAvatar(
+                        backgroundColor: Color(0xFFFDFF2EC),
                         child: Icon(
                           Icons.perm_identity,
-                          color: Colors.white,
+                          color: Color(0xFFF488D7A),
                         ),
                         radius: 40,
                       ),
@@ -252,11 +253,11 @@ class CustomMenuClipper extends CustomClipper<Path> {
 
     Path path = Path();
     path.moveTo(0, 0);
-    path.quadraticBezierTo(0, 8, 10, 16);
+    path.quadraticBezierTo(0, 10, 11, 20);
     path.quadraticBezierTo(
-        width - 570, height / 2 - 20, width - 570, height / 2);
-    path.quadraticBezierTo(width - 570, height / 2 + 20, 10, height - 16);
-    path.quadraticBezierTo(0, height - 8, 0, height);
+        width - 562, height / 2 - 20, width - 562, height / 2);
+    path.quadraticBezierTo(width - 562, height / 2 + 20, 11, height - 20);
+    path.quadraticBezierTo(0, height - 10, 0, height);
     path.close();
     return path;
   }
@@ -278,6 +279,7 @@ class MenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double textScaleFactor = MediaQuery.of(context).textScaleFactor;
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -287,7 +289,7 @@ class MenuItem extends StatelessWidget {
             Icon(
               icon,
               color: Color(0xFFFDFF2EC),
-              size: 30,
+              size: 25,
             ),
             SizedBox(
               width: 20,
@@ -296,7 +298,7 @@ class MenuItem extends StatelessWidget {
               title,
               style: TextStyle(
                   fontWeight: FontWeight.w300,
-                  fontSize: 26,
+                  fontSize: textScaleFactor <= 1.15 ? 17 : 12,
                   color: Colors.white),
             )
           ],

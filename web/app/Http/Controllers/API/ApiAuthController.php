@@ -31,7 +31,7 @@ class ApiAuthController extends Controller
                     $token = Str::random(200);
                     User::where('email', $dataEmail)->update([
                         'token' => $token,
-                        // 'token_fcm' => $dataTokenFcm,
+                        'fcm_token' => $dataTokenFcm,
                     ]);
                     $dataWaiter = User::where('email', $dataEmail)->first();
                     return $this->sendMassage($dataWaiter, 200, true);

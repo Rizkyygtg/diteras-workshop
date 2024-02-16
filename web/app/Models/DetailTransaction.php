@@ -20,6 +20,7 @@ class DetailTransaction extends Model
         'menu_id',
         'sub_total',
         'status',
+        'additional_qty',
         'qty'
     ];
 

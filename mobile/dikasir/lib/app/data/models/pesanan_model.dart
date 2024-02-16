@@ -1,5 +1,3 @@
-import 'package:mobx/mobx.dart';
-
 class Pesanan {
   List<DataResponse>? data;
   int? code;
@@ -52,7 +50,7 @@ class TransaksiResponse {
   int? totalReturn;
   String? waiterId;
   String? customerName;
-  String? tableId;
+  int? tableId;
   String? status;
   String? paymentType;
   String? createdAt;
@@ -120,6 +118,7 @@ class DetailTransaksiResponse {
   String? menuId;
   String? transactionId;
   int? qty;
+  int? additional_qty;
   int? subTotal;
   String? status;
   String? createdAt;
@@ -134,6 +133,7 @@ class DetailTransaksiResponse {
     this.menuId,
     this.transactionId,
     this.qty,
+    this.additional_qty,
     this.subTotal,
     this.status,
     this.createdAt,
@@ -149,6 +149,7 @@ class DetailTransaksiResponse {
     menuId = json['menu_id'];
     transactionId = json['transaction_id'];
     qty = json['qty'];
+    additional_qty = json['additional_qty'];
     subTotal = json['sub_total'];
     status = json['status'];
     createdAt = json['created_at'];
@@ -165,6 +166,7 @@ class DetailTransaksiResponse {
     data['menu_id'] = menuId;
     data['transaction_id'] = transactionId;
     data['qty'] = qty;
+    data['additional_qty'] = additional_qty;
     data['sub_total'] = subTotal;
     data['status'] = status;
     data['created_at'] = createdAt;
