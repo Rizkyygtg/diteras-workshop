@@ -64,16 +64,16 @@ class DashboardController extends Controller
         // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
         $chartDataJSON = json_encode($chartData);
 
-        $data = [
-            'total_price_today' => $totalPriceToday,
-            'totalPrice' => $totalPrice,
-            'totalProfitToday' => $totalProfitToday,
-            'totalCash' => $totalCash,
-            'totalQris' => $totalQris,
-            'chartDataJson' => $chartDataJSON
-        ];
+        // $data = [
+        //     'total_price_today' => $totalPriceToday,
+        //     'totalPrice' => $totalPrice,
+        //     'totalProfitToday' => $totalProfitToday,
+        //     'totalCash' => $totalCash,
+        //     'totalQris' => $totalQris,
+        //     'chartDataJson' => $chartDataJSON
+        // ];
 
-
-        return view("fast-menu.dashboard", $data);
+        // return view("fast-menu.dashboard", $data);
+        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON, 'totalSpend' => $totalSpend]);
     }
 }

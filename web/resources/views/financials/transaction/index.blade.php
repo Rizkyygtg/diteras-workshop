@@ -27,7 +27,7 @@
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tambah-menu">
                         Export PDF
                     </button>
-                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#tambah-menu">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#export-excel">
                         Export Excel
                     </button>
                 </div>
@@ -108,26 +108,59 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel1">Tambah Pengeluaran</h5>
+                            <h5 class="modal-title" id="exampleModalLabel1">Export PDF</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form action="{{ route('spendings.store') }}" method="post">
+                        <form action="{{ route('transactions.export-pdf') }}" method="post">
                             @csrf
                             <div class="modal-body">
-                                <div class="mb-3">
-                                    <label class="form-label" for="basic-default-fullname">Total</label>
-                                    <input type="number" class="form-control" id="basic-default-fullname"
-                                        placeholder="Ex:20000" name="total" />
+                                <div class="row gap-1">
+                                    <div class="col">
+                                        <label for="">Dari</label>
+                                        <input type="date" name="from" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label for="">Sampai</label>
+                                        <input type="date" name="to" class="form-control">
+                                    </div>
                                 </div>
-                                <div class="mb-3">
-                                    <label class="form-label" for="basic-default-fullname">Deskripsi</label>
-                                    <textarea name="description" id="" cols="30" class="form-control" rows="5"></textarea>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label" for="basic-default-fullname">Tanggal</label>
-                                    <input type="date" class="form-control" id="basic-default-fullname" name="date" />
-                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <div class="col-lg-4 col-md-6">
+        <small class="text-light fw-semibold"></small>
+        <div class="mt-3">
+            <div class="modal fade" id="export-excel" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel1">Export EXCEL</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form action="{{ route('transactions.export-excel') }}" method="post">
+                            @csrf
+                            <div class="modal-body">
+                                <div class="row gap-1">
+                                    <div class="col">
+                                        <label for="">Dari</label>
+                                        <input type="date" name="from" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label for="">Sampai</label>
+                                        <input type="date" name="to" class="form-control">
+                                    </div>
+                                </div>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
