@@ -43,6 +43,7 @@ class TransactionSeeder extends Seeder
                 'total_price' => 12000,
                 'total_pay' => 0,
                 'total_return' => 0,
+                'status_pesanan' => "1",
                 'status' => 'wait',
                 'customer_name' => 'ucup',
                 'waiter_id' => $user->id,

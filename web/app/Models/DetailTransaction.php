@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class DetailTransaction extends Model
 {
@@ -17,18 +18,31 @@ class DetailTransaction extends Model
         'id',
         'transaction_id',
         'menu_id',
+        'sub_total',
         'status',
+        'additional_qty',
         'qty'
     ];
 
 
     public function transaction()
     {
-        return $this->belongsTo(Transaction::class, 'transaction_id');
+        return $this->belongsTo(Transaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
     }
 
-    public function menu(){
-        return $this->belongsTo(Menu::class , "menu_id");
+    public function Menu()
+    {
+        return $this->belongsTo(Menu::class);
+    }
+
+    public function getCreatedAtAttribute($value)
+    {
+        return Carbon::parse($value)->format('Y-m-d H:i:s');
+    }
+
+    public function getUpdatedAtAttribute($value)
+    {
+        return Carbon::parse($value)->format('Y-m-d H:i:s');
     }
 
 }

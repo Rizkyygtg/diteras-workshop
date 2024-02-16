@@ -1,0 +1,144 @@
+import 'package:dikasir/app/modules/utils/waitingCook.dart';
+import 'package:flutter/material.dart';
+
+import 'package:get/get.dart';
+import 'package:badges/badges.dart' as badges;
+import 'package:google_fonts/google_fonts.dart';
+import '../../utils/Cook .dart';
+import '../controllers/konfimasi_pesanan_controller.dart';
+
+class KonfimasiPesananView extends GetView<KonfimasiPesananController> {
+  KonfimasiPesananController konfimasiPesananController =
+      Get.put(KonfimasiPesananController());
+
+  @override
+  Widget build(BuildContext context) {
+    double textScaleFactor = MediaQuery.of(context).textScaleFactor;
+
+    final mediaHeight = MediaQuery.of(context).size.height;
+    final myAppbar = AppBar(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      actions: [],
+      title: Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Orders",
+              style: GoogleFonts.poppins(
+                  textStyle: TextStyle(
+                      fontSize: 20,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600)),
+            ),
+            Text(
+              "Konfirmasi pesanan yang tertera di bawah",
+              style: GoogleFonts.poppins(
+                  textStyle: TextStyle(
+                      fontSize: 13,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w300)),
+            ),
+          ],
+        ),
+      ),
+      bottom: TabBar(
+          indicatorColor: Color(0xFFF488D7A),
+          dividerColor: Colors.white,
+          labelColor: Color(0xFFF488D7A),
+          unselectedLabelColor: Colors.black,
+          controller: konfimasiPesananController.tabController,
+          tabs: [
+            Tab(child: Obx(() {
+              return badges.Badge(
+                showBadge:
+                    (konfimasiPesananController.orderDikirim.isNotEmpty ??
+                        true),
+                badgeAnimation: badges.BadgeAnimation.slide(),
+                badgeContent: Text(
+                  (konfimasiPesananController.orderDikirim.length ?? 0)
+                      .toString(),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                  ),
+                ),
+                position: badges.BadgePosition.topEnd(top: -10, end: -15),
+                badgeStyle: badges.BadgeStyle(
+                  shape: badges.BadgeShape.circle,
+                  badgeColor: Colors.orange,
+                ),
+                child: Text(
+                  "Proses",
+                  style: TextStyle(
+                    fontSize: 14,
+                  ),
+                ),
+              );
+            })),
+            Tab(child: Obx(() {
+              return badges.Badge(
+                showBadge:
+                    (konfimasiPesananController.orderDiterima.isNotEmpty ??
+                        true),
+                badgeAnimation: badges.BadgeAnimation.slide(),
+                badgeContent: Text(
+                  (konfimasiPesananController.orderDiterima.length ?? 0)
+                      .toString(),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                  ),
+                ),
+                position: badges.BadgePosition.topEnd(top: -10, end: -15),
+                badgeStyle: badges.BadgeStyle(
+                  shape: badges.BadgeShape.circle,
+                  badgeColor: Colors.orange,
+                ),
+                child: Text(
+                  "Memasak",
+                  style: TextStyle(
+                    fontSize: 14,
+                  ),
+                ),
+              );
+            })),
+          ],
+          labelStyle: GoogleFonts.poppins(
+            textStyle: TextStyle(
+              fontSize: 14,
+              color: Color(0xFFF488D7A),
+              fontWeight: FontWeight.bold, // Font Weight untuk yang terpilih
+            ),
+          ),
+          unselectedLabelStyle: GoogleFonts.poppins(
+            textStyle: TextStyle(
+              fontSize: 14,
+              fontWeight:
+                  FontWeight.normal, // Font Weight untuk yang tidak terpilih
+            ),
+          )),
+    );
+    final query = MediaQuery.of(context);
+
+    return MediaQuery(
+      data: query.copyWith(
+          textScaleFactor: query.textScaleFactor.clamp(1.0, 1.15)),
+      child: DefaultTabController(
+        length: 3,
+        child: Scaffold(
+            appBar: myAppbar,
+            body: Container(
+              decoration: BoxDecoration(
+                color: const Color.fromARGB(255, 237, 237, 237),
+              ),
+              child: TabBarView(
+                  controller: konfimasiPesananController.tabController,
+                  children: [WaitingCook(), Cook()]),
+            )),
+      ),
+    );
+  }
+}

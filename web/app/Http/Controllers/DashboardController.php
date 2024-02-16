@@ -27,6 +27,7 @@ class DashboardController extends Controller
             ->groupByRaw('MONTH(created_at)')
             ->get();
 
+
         // Ubah hasil query menjadi asosiatif dengan kunci sebagai bulan
         $incomeByMonth = $totalIncomePerMonth->pluck('total_income', 'month')->all();
 
@@ -38,8 +39,8 @@ class DashboardController extends Controller
 
         // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
         foreach ($allMonths as $month) {
-            $tempResult =  $incomeByMonth[$month] ?? 0;
-            array_push($totalIncomePermonthResult , (int) $tempResult);
+            $tempResult = $incomeByMonth[$month] ?? 0;
+            array_push($totalIncomePermonthResult, (int) $tempResult);
         }
 
 
@@ -59,10 +60,20 @@ class DashboardController extends Controller
             ],
         ];
 
+
         // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
         $chartDataJSON = json_encode($chartData);
 
+        // $data = [
+        //     'total_price_today' => $totalPriceToday,
+        //     'totalPrice' => $totalPrice,
+        //     'totalProfitToday' => $totalProfitToday,
+        //     'totalCash' => $totalCash,
+        //     'totalQris' => $totalQris,
+        //     'chartDataJson' => $chartDataJSON
+        // ];
 
-        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON , 'totalSpend' => $totalSpend]);
+        // return view("fast-menu.dashboard", $data);
+        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON, 'totalSpend' => $totalSpend]);
     }
 }
