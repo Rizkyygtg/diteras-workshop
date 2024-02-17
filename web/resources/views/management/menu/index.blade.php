@@ -163,7 +163,6 @@
 
     <script>
         $(document).ready(function() {
-
             $('#delete-menu').on('show.bs.modal', function(event) {
                 var button = $(event.relatedTarget); // Button that triggered the modal
                 var menuId = button.data('id'); // Extract data-id attribute from the clicked button

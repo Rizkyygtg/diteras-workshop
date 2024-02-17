@@ -42,7 +42,6 @@ class Helper
         } catch (\Throwable $th) {
             throw new WebException($th->getMessage());
         }
-
     }
 
     static function successResponse($data, $message, $code, $status)

@@ -1,6 +1,10 @@
 @extends('auth.layouts.app')
+
+@section('title')
+    <title>Login Dikasir</title>
+@endsection
+
 @section('content')
-   
     <div class="container-sm" style="height: 100%">
         <div class="authentication-wrapper authentication-basic container-p-y mt-5">
             <div class="authentication-inner">
@@ -114,6 +118,4 @@
 
 
     <!-- ... (other HTML content) ... -->
-
-    
 @endsection

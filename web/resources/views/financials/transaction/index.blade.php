@@ -35,6 +35,25 @@
             <!-- Additional content related to "Data Menu" goes here -->
         </div>
 
+        <div class="card px-2 py-2 mb-4">
+            <form action="{{ route('filter-date') }}" method="post">
+                @csrf
+                <div class="row align-items-center">
+                    <div class="col-12 col-md-4">
+                        <label for="">Dari</label>
+                        <input type="date" class="form-control" name="from">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="">Sampai</label>
+                        <input type="date" class="form-control" name="to">
+                    </div>
+                    <div class="col-12 col-md-4 mt-2">
+                        <button class="btn btn-primary" type="submit">PROSES</button>
+                    </div>
+                </div>
+            </form>
+            <!-- Additional content related to "Data Menu" goes here -->
+        </div>
         <div class="card">
             <div class="card-body">
                 <div class="table-responsive">
@@ -51,8 +70,14 @@
                                 <th>Aksi</th>
                             </tr>
                         </thead>
+                        @php
+                            $totalPriceAll = 0;
+                        @endphp
                         <tbody>
                             @foreach ($transactions as $item)
+                                @php
+                                    $totalPriceAll += $item->total_price;
+                                @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
@@ -84,6 +109,10 @@
                             @endforeach
                         </tbody>
                         <tfoot>
+                            <tr>
+                                <td colspan="7" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td>Rp.{{ number_format($totalPriceAll) }}</td>
+                            </tr>
                             <tr>
                                 <th>No</th>
                                 <th>Kode TR</th>
@@ -146,7 +175,8 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel1">Export EXCEL</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
                         </div>
                         <form action="{{ route('transactions.export-excel') }}" method="post">
                             @csrf
@@ -184,7 +214,8 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel1">Hapus Pengeluaran</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
                         </div>
                         <h6 class="m-3">Apakah kamu yakin ingin menghapus data pengeluaran ini ?</h6>
                         <form id="delete-spending-form" method="post">

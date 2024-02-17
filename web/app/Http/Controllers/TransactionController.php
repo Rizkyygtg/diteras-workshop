@@ -29,7 +29,10 @@ class TransactionController extends Controller
     public function kasir()
     {
         $detailTransactions = DetailTransaction::where('status', '<>', 'served')->with('transaction', 'menu', 'transaction.table')->get();
-        return view('fast-menu.kasir', ['detailTransactions' => $detailTransactions]);
+        $transactions = Transaction::where('status', 'wait')
+            ->with('table', 'detailTransaction', 'detailTransaction.menu')
+            ->get();
+        return view('fast-menu.kasir', ['detailTransactions' => $detailTransactions, 'transactions' => $transactions]);
     }
 
 
@@ -106,7 +109,26 @@ class TransactionController extends Controller
         ]);
         $from = Carbon::parse($request->input('from'));
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
-        return Excel::download(new TransactionExport($from , $to) , 'transactions.xlsx');
+        return Excel::download(new TransactionExport($from, $to), 'transactions.xlsx');
+    }
+
+    public function filterByDate(Request $request)
+    {
+        $request->validate([
+            'from' => 'required',
+            'to' => 'required'
+        ], []);
+
+        $from = Carbon::parse($request->input('from'));
+        $to = Carbon::parse($request->input('to'))->addSeconds(10);
+        $transactions = Transaction::whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->get();
+
+        $fromDate = $from->format('Y-m-d');
+        $toDate = $to->format('Y-m-d');
+        return view('financials.transaction.filter', ['transactions' => $transactions, 'from' => $fromDate, 'to' => $toDate]);
+
     }
 
 

@@ -12,8 +12,7 @@
                                 <div class="card-body">
                                     <h5 class="card-title text-primary">Pendapatan Hari ini 🎉</h5>
                                     <p class="mb-4">
-                                        Kamu memiliki pendapatan kotor Hari ini <span
-                                            class="fw-bold">Rp.{{ $total_price_today }}</span>
+                                        Kamu memiliki pendapatan<span class="fw-bold">Rp.{{ $total_price_today }}</span>
                                         untuk melihat detail pendapatan silahkan klik tombol dibawah
                                     </p>
                                     <a href="{{ route('transactions.index') }}" class="btn btn-sm btn-outline-primary">Lihat
@@ -75,14 +74,8 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <span>Keuntungan Hari ini</span>
-                                    <h3 class="card-title text-nowrap mb-1">Rp</h3>
-                                    <small class="text-{{ $totalProfitToday < 0 ? 'danger' : 'success' }} fw-semibold">
-                                        <i
-                                            class="bx {{ $totalProfitToday < 0 ? 'bx-down-arrow-alt' : 'bx-up-arrow-alt' }}"></i>
-                                        {{ number_format($totalProfitToday) }}
-                                    </small>
-
+                                    <span>Pengeluaran Hari ini</span>
+                                    <h3 class="mb-0">Rp.{{ number_format($totalSpend) }}</h3>
                                 </div>
                             </div>
                         </div>
@@ -147,26 +140,6 @@
                                     </div>
                                     <span class="fw-semibold d-block mb-1">Qris Hari Ini</span>
                                     <h3 class="card-title mb-2">Rp.{{ $totalQris }}</h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- </div>
-                                <div class="row"> -->
-                        <div class="col-12 mb-4">
-                            <div class="card">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between flex-sm-row flex-column gap-3">
-                                        <div
-                                            class="d-flex flex-sm-column flex-row align-items-start justify-content-between">
-                                            <div class="card-title">
-                                                <h5 class="text-nowrap mb-2">Pengeluaran Hari ini</h5>
-                                            </div>
-                                            <div class="mt-sm-auto">
-                                                <h3 class="mb-0">Rp.{{ number_format($totalSpend) }}</h3>
-                                            </div>
-                                        </div>
-                                        <div id="profileReportChart"></div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
