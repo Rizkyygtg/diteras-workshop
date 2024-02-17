@@ -16,6 +16,43 @@
         <div class="row mb-2">
             <div class="col-12 col-md-7 mb-2">
                 <div id="transaction" class="card table-responsive">
+                    <table class="table table-flush">
+                        <thead>
+                            <tr>
+                                <th>ID TRANSAKSI</th>
+                                <th>TOTAL</th>
+                                <th>STATUS</th>
+                                <th>TANGGAL PESAN</th>
+                                <th>NO MEJA</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($transactions as $item)
+                                <tr>
+                                    <td>{{ $item->id }}</td>
+                                    <td>Rp.{{ number_format($item->total_price) }}</td>
+                                    <td>
+                                        @if ($item->status == 'wait')
+                                            <span class="badge bg-label-danger">Belum bayar</span>
+                                        @else
+                                            <span class="badge bg-label-success">Sudah bayar</span>
+                                        @endif
+                                    </td>
+                                    <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
+                                    <td>{{ $item->table->number_table }}</td>
+                                    <td>
+                                        @if ($item->status != 'wait')
+                                            <button class="btn btn-warning" disabled>Pilih</button>
+                                        @else
+                                            <button onclick="displayOrderBeforeConvertToJson('{{ $item }}')"
+                                                type="button" class="btn btn-warning">Pilih</button>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
             <div class="col-12 col-md-5">
@@ -431,7 +468,7 @@
                 var date = new Date(transaction.created_at);
 
                 cell1.textContent = transaction.id;
-                cell2.textContent = transaction.total_price;
+                cell2.textContent = numberWithCommas(transaction.total_price);
                 cell6.textContent = transaction.table.number_table;
                 var statusBadge = document.createElement('span');
                 var statusText = transaction.status == 'wait' ? 'belum dibayar' : 'sudah dibayar';
@@ -475,6 +512,7 @@
         }
 
         function displayOrder(transaction) {
+            console.log(transaction);
             var baseUrl = '{{ asset('/dikasir/images/menus/') }}';
 
 
@@ -528,7 +566,7 @@
 
                 // Buat elemen span untuk menyimpan informasi subtotal
                 var itemSubtotal = document.createElement('span');
-                itemSubtotal.textContent = `Rp ${item.sub_total}`;
+                itemSubtotal.textContent = `Rp` + numberWithCommas(transaction.total_price);
                 itemDiv.appendChild(itemSubtotal);
 
                 // Tambahkan item transaksi ke dalam container detail transaksi
@@ -655,8 +693,13 @@
                 let totalBayarInt = input.value.replace(',', '');
                 let totalKembalian = document.getElementById('total-kembalian');
                 let totalKembalianInt = totalBayarInt - totalHargaInt;
-                totalKembalian.innerHTML = 'Rp.' + totalKembalianInt;
+                totalKembalian.innerHTML = 'Rp.' + numberWithCommas(totalKembalianInt);
             }
+        }
+
+        function displayOrderBeforeConvertToJson(transaction) {
+            let transactionJson = JSON.parse(transaction);
+            displayOrder(transactionJson);
         }
     </script>
 @endsection

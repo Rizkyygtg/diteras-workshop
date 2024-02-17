@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\SpendingController;
 use App\Http\Controllers\TableController;
 use App\Http\Controllers\TransactionController;
@@ -44,6 +45,9 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::get("kasir", [TransactionController::class, 'kasir'])->name('kasir');
         Route::get("/struk/{transactionId}", [TransactionController::class, "printRecipt"])->name('receipt');
         Route::post("/transactions/remind", [TransactionController::class, "remind"])->name('remind');
+        Route::post("/transactions/filter-date", [TransactionController::class, "filterByDate"])->name('filter-date');
+
+        Route::resource("raws", RawMaterialController::class);
     });
 });
 

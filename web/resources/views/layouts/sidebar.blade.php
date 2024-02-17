@@ -62,6 +62,12 @@
                     <div data-i18n="Basic">User</div>
                 </a>
             </li>
+            <li class="menu-item">
+                <a href="{{ route('raws.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bxl-product-hunt"></i>
+                    <div data-i18n="Basic">Bahan Baku</div>
+                </a>
+            </li>
         @endif
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Keuangan</span>

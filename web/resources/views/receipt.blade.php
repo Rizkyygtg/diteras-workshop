@@ -37,7 +37,7 @@
             </div>
             <div class="value">
                 <p style="margin-bottom: 1px; text-align: right;">
-                    {{ date('Y-m-d', strtotime(\Carbon\Carbon::now())) }}</p>
+                    {{ date('Y-m-d h:m', strtotime(\Carbon\Carbon::now())) }}</p>
                 <p style="margin-bottom: 1px; text-align: right;">Pelayan : zam</p>
             </div>
         </div>

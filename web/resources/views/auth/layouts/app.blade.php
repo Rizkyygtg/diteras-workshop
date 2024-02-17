@@ -4,6 +4,8 @@
     data-assets-path="../assets/" data-template="vertical-menu-template-free">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 
+@yield('title')
+
 @include('layouts.header')
 
 <style>
