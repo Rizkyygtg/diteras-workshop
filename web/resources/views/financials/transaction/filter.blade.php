@@ -39,14 +39,22 @@
                 <div class="row align-items-center">
                     <div class="col-12 col-md-4">
                         <label for="">Dari</label>
-                        <input type="date" class="form-control" name="from" value="{{ $from }}">
+                        <input type="date" class="form-control" name="from">
                     </div>
                     <div class="col-12 col-md-4">
                         <label for="">Sampai</label>
-                        <input type="date" class="form-control" name="to" value="{{ $to }}">
+                        <input type="date" class="form-control" name="to">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="">Metode</label>
+                        <select name="payment_type" id="" class="form-control">
+                            <option value="all">Semua</option>
+                            <option value="cash">CASH</option>
+                            <option value="qris">QRIS</option>
+                        </select>
                     </div>
                     <div class="col-12 col-md-4 mt-2">
-                        <button class="btn btn-primary" type="submit">PROSES</button>
+                        <button class="btn btn-outline-success"  type="submit">Proses</button>
                     </div>
                 </div>
             </form>
@@ -64,6 +72,7 @@
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>Status</th>
+                                <th>Metode Pembayaran</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
@@ -82,6 +91,8 @@
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
+                                    <td><span class="badge bg-label-danger">{{ $item->payment_type }}</span></td>
+
                                     <td>
                                         @if ($item->status == 'wait')
                                             <span class="badge bg-label-warning">Menunggu Pembayaran</span>
@@ -107,7 +118,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="7" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td colspan="8" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
                             </tr>
                             <tr>
@@ -118,6 +129,7 @@
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>Status</th>
+                                <th>Metode Pembayaran</th>
                                 <th>Aksi</th>
                             </tr>
                         </tfoot>

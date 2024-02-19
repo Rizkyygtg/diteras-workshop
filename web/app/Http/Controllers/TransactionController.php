@@ -116,19 +116,25 @@ class TransactionController extends Controller
     {
         $request->validate([
             'from' => 'required',
-            'to' => 'required'
+            'to' => 'required',
+            'payment_type'
         ], []);
+
+
 
         $from = Carbon::parse($request->input('from'));
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
+        $paymentType = $request->input('payment_type');
         $transactions = Transaction::whereDate('created_at', '>=', $from)
-            ->whereDate('created_at', '<=', $to)
-            ->get();
+            ->whereDate('created_at', '<=', $to);
 
+        if ($paymentType !== 'all') {
+            $transactions->where('payment_type', $paymentType);
+        }
+        $transactions = $transactions->get();
         $fromDate = $from->format('Y-m-d');
         $toDate = $to->format('Y-m-d');
         return view('financials.transaction.filter', ['transactions' => $transactions, 'from' => $fromDate, 'to' => $toDate]);
-
     }
 
 
