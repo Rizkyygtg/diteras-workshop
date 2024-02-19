@@ -16,7 +16,7 @@ class MenuSeeder extends Seeder
         //
         $menus = [
             [
-                'name' => 'nasi goreng',
+                'name' => 'nasi goreng Pedas menggunakan udang tambahan',
                 'status' => 'available',
                 'price' => 12000,
                 'category' => 'food',

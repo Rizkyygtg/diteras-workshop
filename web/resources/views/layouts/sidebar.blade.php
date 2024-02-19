@@ -71,7 +71,6 @@
         @endif
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Keuangan</span>
-
         </li>
         <li class="menu-item {{ Request::is('admin/transactions') ? 'active' : '' }}">
             <a href="{{ route('transactions.index') }}" class="menu-link">
@@ -83,6 +82,12 @@
             <a href="{{ route('spendings.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-export"></i>
                 <div data-i18n="Basic">Pengeluaran</div>
+            </a>
+        </li>
+        <li class="menu-item {{ Request::is('admin/reports') ? 'active' : '' }}">
+            <a href="{{ route('reports.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-dots-vertical"></i>
+                <div data-i18n="Basic">Laporan</div>
             </a>
         </li>
         <li class="menu-header small text-uppercase">
