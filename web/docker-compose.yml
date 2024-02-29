@@ -24,11 +24,11 @@ services:
     tty: true
     ports:
       - 80:80
-      # - 443:443
+      - 443:443
     volumes:
       - ./:/var/www/html
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
-      # - ./nginx:/etc/ssl/private
+      - ./nginx/ssl:/etc/ssl/private
     depends_on:
       - laravel
     networks:
