@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('tables', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->integer('number_table');
+            $table->enum('status', ['ready', 'unready'])->default('ready');
             $table->timestamps();
         });
     }

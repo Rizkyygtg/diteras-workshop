@@ -7,6 +7,7 @@ use App\Models\Table;
 use Illuminate\Http\Request;
 use App\Http\Middleware\ApiKeyMiddleware;
 use App\Models\DetailTransaction;
+use App\Models\NoMeja;
 use App\Models\Transaction;
 use App\Models\User;
 use Carbon\Carbon;
@@ -37,7 +38,7 @@ class ApiTransaksiController extends Controller
                 $item['updated_at'] = Carbon::parse($item['updated_at'])->format('Y-m-d H:i:s');
 
                 // Mengubah id table menjadi number_table
-                $item['table_id'] = $item['table']['number_table'];
+                $item['table_id'] = $item['table']['number_table'] ?? null;
                 unset($item['table']);
 
                 foreach ($item['detail_transaction'] as &$detail) {
@@ -127,11 +128,11 @@ class ApiTransaksiController extends Controller
                         // Set atribut lainnya sesuai kebutuhan.
                     ]);
                 }
-
             }
         } else {
 
             $noMeja = Table::select("id")->where('number_table', $detailOrderan['table_id'])->first();
+
             // dd($noMeja->id);
 
             $transaksi = Transaction::create([
@@ -146,6 +147,10 @@ class ApiTransaksiController extends Controller
                 'total_return' => $detailOrderan['total_return'],
                 // Set atribut lainnya sesuai kebutuhan.
             ]);
+
+            $nomeja = NoMeja::find($noMeja->id);
+            $nomeja->status = 'unready';
+            $nomeja->save();
 
             foreach ($orderan as $order) {
                 $kodeId = Str::uuid();

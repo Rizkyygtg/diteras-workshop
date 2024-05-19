@@ -6,10 +6,12 @@ use App\Exceptions\BadRequestException;
 use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
 use App\Models\DetailTransaction;
+use App\Models\NoMeja;
 use App\Models\Transaction;
 use App\Utils\Helper;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class TransactionController extends Controller
@@ -47,37 +49,88 @@ class TransactionController extends Controller
         $this->validate($request, [
             'total_price' => 'required|numeric',
             'total_pay' => 'required|numeric',
-            'id' => 'required',
+            // 'id' => 'required',
+            'customer' => 'required',
             'payment_type' => 'required'
         ]);
+
+        // Buat random number sebanyak 8 digit
+        $idTr = "TRK" . rand(10000000, 99999999);
 
         $totalPrice = $request->input('total_price');
         $totalPay = $request->input('total_pay');
         if ($totalPay < $totalPrice) {
             throw new BadRequestException('total pembayaran kurang');
         }
+
         try {
             //code...
-            $transaction = Transaction::where('id', $request->input('id'))->with('detailTransaction', 'detailTransaction.menu')->first();
-            if ($transaction->status == 'done') {
-                throw new BadRequestException('Ops transaksi sudah dibayar');
-            }
-            foreach ($transaction->detailTransaction as $key => $value) {
-                # code...
-                if ($value->status != 'served') {
-                    throw new BadRequestException($value->menu->name . ' Belum disajikan ke customer mohon cek terlebih dahulu pada sisi pemasak');
-                }
-            }
+            $transaction = new Transaction;
+            $transaction->id = $idTr;
             $transaction->total_pay = $totalPay;
+            $transaction->total_price = $totalPrice;
             $transaction->total_return = $totalPay - $totalPrice;
+            $transaction->status_pesanan = 1;
+            // $transaction->waiter_id = Auth::user()->id;
+
+            // cek jika ada table id
+            if ($request->has('table_id') || $request->input('table_id') != ''){
+                $transaction->table_id = $request->input('table_id');
+
+                $transaction->waiter_id = "c756761a-4550-4901-849b-e98fe0d02549";
+
+                // update status no meja
+                $nomeja = NoMeja::find($request->input('table_id'));
+                $nomeja->status = 'unready';
+                $nomeja->save();
+            }
+
             $transaction->status = 'done';
+            $transaction->customer_name = $request->customer;
             $transaction->payment_type = $request->input('payment_type');
             $transaction->save();
+
+            // ubah status no meja
+            // $nomeja = NoMeja::find($request->input('table_id'));
+
+            foreach ($request->input('cart') as $key => $value) {
+                $detailTransaction = new DetailTransaction;
+                $detailTransaction->transaction_id = $transaction->id;
+                $detailTransaction->menu_id = $value['id'];
+                $detailTransaction->qty = $value['qty'];
+                $detailTransaction->sub_total = $value['sub_total'];
+                $detailTransaction->status = $value['type'] == "siap saji" ? 'served' : 'waiting_for_cooking';
+                $detailTransaction->save();
+            }
+
             return Helper::successResponse($transaction, 'success pay', 200, true);
         } catch (\Throwable $th) {
             //throw $th;
             throw new BadRequestException($th->getMessage());
         }
+
+        // try {
+        //     //code...
+        //     $transaction = Transaction::where('id', $request->input('id'))->with('detailTransaction', 'detailTransaction.menu')->first();
+        //     if ($transaction->status == 'done') {
+        //         throw new BadRequestException('Ops transaksi sudah dibayar');
+        //     }
+        //     foreach ($transaction->detailTransaction as $key => $value) {
+        //         # code...
+        //         if ($value->status != 'served') {
+        //             throw new BadRequestException($value->menu->name . ' Belum disajikan ke customer mohon cek terlebih dahulu pada sisi pemasak');
+        //         }
+        //     }
+        //     $transaction->total_pay = $totalPay;
+        //     $transaction->total_return = $totalPay - $totalPrice;
+        //     $transaction->status = 'done';
+        //     $transaction->payment_type = $request->input('payment_type');
+        //     $transaction->save();
+        //     return Helper::successResponse($transaction, 'success pay', 200, true);
+        // } catch (\Throwable $th) {
+        //     //throw $th;
+        //     throw new BadRequestException($th->getMessage());
+        // }
 
     }
 
@@ -109,6 +162,4 @@ class TransactionController extends Controller
         }
         throw new BadRequestException("Ops , please insert status");
     }
-
-
 }

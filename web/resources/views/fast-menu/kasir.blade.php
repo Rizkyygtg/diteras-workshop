@@ -3,75 +3,100 @@
     <div class="navbar-nav align-items-center">
         <div class="nav-item d-flex align-items-center">
             <i class="bx bx-search fs-4 lh-0"></i>
-            <input type="text" id="searchInput" class="form-control border-0 shadow-none" placeholder="Cari Customer"
+            <input type="text" id="searchInput" class="form-control border-0 shadow-none" placeholder="Cari Menu"
                 aria-label="Search..." onkeypress="handleKeyPress(event)" />
         </div>
     </div>
 @endsection
 
-
+@section('onstart')
+    handleStart({{ $menus }})
+@endsection
 
 @section('content')
     <div class="container">
+        {{-- <div class="col-12 mb-2">
+            <div id="transaction" class="card table-responsive">
+                <table class="table table-flush">
+                    <thead>
+                        <tr>
+                            <th>ID TRANSAKSI</th>
+                            <th>TOTAL</th>
+                            <th>STATUS</th>
+                            <th>TANGGAL PESAN</th>
+                            <th>NO MEJA</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($transactions as $item)
+                            <tr>
+                                <td>{{ $item->id }}</td>
+                                <td>Rp.{{ number_format($item->total_price) }}</td>
+                                <td>
+                                    @if ($item->status == 'wait')
+                                        <span class="badge bg-label-danger">Belum bayar</span>
+                                    @else
+                                        <span class="badge bg-label-success">Sudah bayar</span>
+                                    @endif
+                                </td>
+                                <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
+                                <td>{{ $item->table->number_table }}</td>
+                                <td>
+                                    @if ($item->status != 'wait')
+                                        <button class="btn btn-warning" disabled>Pilih</button>
+                                    @else
+                                        <button onclick="displayOrderBeforeConvertToJson('{{ $item }}')"
+                                            type="button" class="btn btn-warning">Pilih</button>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div> --}}
         <div class="row mb-2">
             <div class="col-12 col-md-7 mb-2">
-                <div id="transaction" class="card table-responsive">
-                    <table class="table table-flush">
-                        <thead>
-                            <tr>
-                                <th>ID TRANSAKSI</th>
-                                <th>TOTAL</th>
-                                <th>STATUS</th>
-                                <th>TANGGAL PESAN</th>
-                                <th>NO MEJA</th>
-                                <th>AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($transactions as $item)
-                                <tr>
-                                    <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price) }}</td>
-                                    <td>
-                                        @if ($item->status == 'wait')
-                                            <span class="badge bg-label-danger">Belum bayar</span>
-                                        @else
-                                            <span class="badge bg-label-success">Sudah bayar</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
-                                    <td>{{ $item->table->number_table }}</td>
-                                    <td>
-                                        @if ($item->status != 'wait')
-                                            <button class="btn btn-warning" disabled>Pilih</button>
-                                        @else
-                                            <button onclick="displayOrderBeforeConvertToJson('{{ $item }}')"
-                                                type="button" class="btn btn-warning">Pilih</button>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                <div class="card card-responsive p-3">
+                    <div class="d-flex flex-row">
+                        <button id="tabSemua" onclick="changeTab('semua')" class="btn btn-primary">Semua</button>
+                        <button id="tabMakanan" onclick="changeTab('makanan')" class="btn">Makanan</button>
+                        <button id="tabMinuman" onclick="changeTab('minuman')" class="btn">Minuman</button>
+                    </div>
+                    <div id="containerMenu" class="row overflow-auto" style="max-height: 400px;">
+                        {{-- <div class="col col-6 col-md-4 col-lg-3 mt-3">
+                            <div class="card">
+                                <img src="https://picsum.photos/200/300" class="img-fluid" style="height: 150px;"
+                                    alt="Picture">
+
+                                <div class="card-body">
+                                    <h5 class="card-title">Snack</h5>
+                                    <p class="card-text">Rp 20.000</p>
+                                </div>
+                            </div>
+                        </div> --}}
+                    </div>
                 </div>
             </div>
             <div class="col-12 col-md-5">
                 <div id="from-detail" class="card">
                     <div class="card-header">
-                        <div class="row">
+                        {{-- <div class="row">
                             <div class="col">
                                 <p class="badge bg-label-primary">Kode Transaksi</->
                             </div>
                             <div class="col">
                                 <p class="badge bg-label-success text-dark" id="kode_tr">-</p>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="row">
                             <div class="col">
                                 <p class="badge bg-label-primary">Order</->
                             </div>
                             <div class="col">
-                                <p class="badge bg-label-success text-dark">{{ \Carbon\Carbon::now()->format('y-m-d') }}</p>
+                                <p class="badge bg-label-success text-dark">{{ \Carbon\Carbon::now()->format('y-m-d') }}
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -82,8 +107,7 @@
                                 <label for="">Nama Customer</label>
                             </div>
                             <div class="col">
-                                <input for="" id="nama-customer" disabled value="-"
-                                    class="form-control"></input>
+                                <input for="" id="nama-customer" value="" class="form-control"></input>
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -108,6 +132,15 @@
                             <select name="" id="metode_pembayaran" class="form-control">
                                 <option value="cash">CASH</option>
                                 <option value="qris">QRIS</option>
+                            </select>
+                        </div>
+                        <div id="containerNoMeja" class="mt-2" style="display: none;">
+                            <label for="">No Meja</label>
+                            <select name="" id="no_meja" class="form-control">
+                                <option disabled selected value="">-</option>
+                                @foreach ($noMeja as $item)
+                                    <option value="{{ $item->id }}">{{ $item->number_table }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="row mt-2">
@@ -163,7 +196,7 @@
                                         src="{{ asset('/dikasir/images/menus/') . '/' . $item->menu->picture }}"
                                         alt="" srcset="">
                                 </td>
-                                <td class="text-center">{{ $item->transaction->table->number_table }}</td>
+                                <td class="text-center">{{ $item->transaction->table->number_table ?? "" }}</td>
                                 <td class="text-center">
                                     <span class="badge bg-label-primary">{{ $item->status }}</span>
                                 </td>
@@ -244,6 +277,68 @@
 
 @section('script-js')
     <script>
+        let selectedTab = "semua"
+        let menus = []
+
+        const handleStart = (menu) => {
+            menus = menu
+            renderMenu(menus)
+        }
+
+        const tabSemua = document.getElementById('tabSemua')
+        const tabMakanan = document.getElementById('tabMakanan')
+        const tabMinuman = document.getElementById('tabMinuman')
+        const containerMenu = document.getElementById('containerMenu')
+
+        const renderMenu = (menu, tab) => {
+
+            if (tab == 'makanan') {
+                menu = menu.filter(item => item.category == 'food')
+            } else if (tab == 'minuman') {
+                menu = menu.filter(item => item.category == 'drink')
+            }
+
+            containerMenu.innerHTML = ''
+            menu.forEach(item => {
+                let card = document.createElement('div')
+                card.classList.add('col', 'col-6', 'col-md-4', 'col-lg-3', 'mt-3')
+                card.innerHTML = `
+                <div onclick="clickItem('${item.id}')" class="card">
+                    <img src='/dikasir/images/menus/${item.picture}' class="img-fluid object-fit-cover" style="height: 150px;" alt="Picture">
+                    <div class="card-body">
+                        <h5 class="card-title
+                        ">${item.name}</h5>
+                        <p class="card-text">Rp ${item.price}</p>
+                    </div>
+                </div>
+                `
+                containerMenu.appendChild(card)
+            })
+        }
+
+        const changeTab = (tab) => {
+            selectedTab = tab
+            document.getElementById('searchInput').value = ''
+
+            if (tab == 'semua') {
+                tabSemua.classList.add('btn-primary')
+                tabMakanan.classList.remove('btn-primary')
+                tabMinuman.classList.remove('btn-primary')
+
+            } else if (tab == 'makanan') {
+                tabSemua.classList.remove('btn-primary')
+                tabMakanan.classList.add('btn-primary')
+                tabMinuman.classList.remove('btn-primary')
+            } else {
+                tabSemua.classList.remove('btn-primary')
+                tabMakanan.classList.remove('btn-primary')
+                tabMinuman.classList.add('btn-primary')
+            }
+
+            renderMenu(menus, selectedTab)
+        }
+
+
         document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('searchInput').focus();
             var totalBayarInput = document.getElementById('totalBayar');
@@ -390,11 +485,7 @@
                 // Ambil nilai dari input teks
                 var searchValue = document.getElementById('searchInput').value;
 
-                // Ambil base URL dari environment
-                var baseUrl = '{{ route('search-transactions') }}';
-
-                // Kirim permintaan API
-                searchCustomerAPI(baseUrl, searchValue);
+                renderMenu(menus.filter(item => item.name.toLowerCase().includes(searchValue.toLowerCase()), "semua"));
             }
         }
 
@@ -587,97 +678,108 @@
             detailTransactionContainer.innerHTML = '';
             let namaCustomer = document.getElementById('nama-customer');
             let totalHarga = document.getElementById('total-harga');
-            namaCustomer.value = '-';
+            namaCustomer.value = '';
             totalHarga.value = 0;
-            let kode_tr_span = document.getElementById('kode_tr');
-            kode_tr_span.innerHTML = '-';
+            totalHarga = 0;
+
+            // sembunyikan no meja
+            let containerNoMeja = document.getElementById('containerNoMeja');
+            containerNoMeja.style.display = 'none';
+
+            // hapus semua item dikeranjang
+            listCart = [];
+
         }
 
 
         function bayarOrder() {
 
-            let kode_tr = document.getElementById('kode_tr').innerHTML;
+            // let kode_tr = document.getElementById('kode_tr').innerHTML;
             let payment_type = document.getElementById('metode_pembayaran').value;
 
-            if (kode_tr == '-') {
+            let totalPrice = document.getElementById('total-harga').value;
+            let totalPay = document.getElementById('total-bayar').value;
+            let totalPriceInt = totalPrice.replace(",", "");
+            let totalPayInt = totalPay.replace(",", "");
+
+            // customer
+            let customerName = document.getElementById('nama-customer').value;
+
+            if (totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Terjadi Kesalahan',
-                    text: "Harap pilih transaksi terlebih dahulu",
+                    title: 'Kesalahan',
+                    text: "Nominal Bayar kurang",
                     confirmButtonColor: '#d33',
                     confirmButtonText: 'CLOSE'
                 });
             } else {
-                let totalPrice = document.getElementById('total-harga').value;
-                let totalPay = document.getElementById('total-bayar').value;
-                let totalPriceInt = totalPrice.replace(",", "");
-                let totalPayInt = totalPay.replace(",", "");
-                if (totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Kesalahan',
-                        text: "Nominal Bayar kurang",
-                        confirmButtonColor: '#d33',
-                        confirmButtonText: 'CLOSE'
-                    });
-                } else {
-                    let dataRequest = {
-                        total_pay: parseInt(totalPayInt),
-                        total_price: parseInt(totalPriceInt),
-                        id: kode_tr,
-                        payment_type: payment_type
-                    };
-                    $.ajax({
-                        type: 'POST',
-                        url: "{{ route('transactions.pay') }}",
-                        data: dataRequest,
-                        beforeSend: function() {
-                            // setting a timeout
+
+                // cek no meja
+                let noMeja = document.getElementById('no_meja').value;
+
+
+                
+                let dataRequest = {
+                    total_pay: parseInt(totalPayInt),
+                    total_price: parseInt(totalPriceInt),
+                    customer: customerName,
+                    table_id: noMeja,
+                    payment_type: payment_type,
+                    cart: listCart
+                };
+
+                console.log(dataRequest);
+                $.ajax({
+                    type: 'POST',
+                    url: "{{ route('transactions.pay') }}",
+                    data: dataRequest,
+                    beforeSend: function() {
+                        // setting a timeout
+                        Swal.fire({
+                            title: 'Processing...',
+                            onBeforeOpen: () => {
+                                Swal.showLoading();
+                            },
+                            allowOutsideClick: false,
+                            showConfirmButton: false,
+                        });
+                    },
+                    success: function(data) {
+                        Swal.close();
+                        if (data.status) {
                             Swal.fire({
-                                title: 'Processing...',
-                                onBeforeOpen: () => {
-                                    Swal.showLoading();
-                                },
-                                allowOutsideClick: false,
+                                icon: 'success',
+                                title: 'Transaction Successful!',
+                                text: 'Redirecting to the receipt...',
                                 showConfirmButton: false,
+                                timer: 2000,
+                                allowOutsideClick: false
+                            }).then(function() {
+                                window.open("/admin/struk/" + data.data.id);
+                                location.reload();
                             });
-                        },
-                        success: function(data) {
-                            Swal.close();
-                            if (data.status) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Transaction Successful!',
-                                    text: 'Redirecting to the receipt...',
-                                    showConfirmButton: false,
-                                    timer: 2000,
-                                    allowOutsideClick: false
-                                }).then(function() {
-                                    window.open("/admin/struk/" + data.data.id);
-                                    location.reload();
-                                });
-                            } else {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Transaction Failed!',
-                                    text: data.message,
-                                    confirmButtonColor: '#d33',
-                                    confirmButtonText: 'OK'
-                                });
-                            }
-                        },
-                        error: function(error) {
-                            Swal.close();
+                        } else {
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Transaction Failed!',
-                                text: error.responseJSON.message,
+                                text: data.message,
                                 confirmButtonColor: '#d33',
                                 confirmButtonText: 'OK'
                             });
                         }
-                    });
-                }
+                    },
+                    error: function(error) {
+                        Swal.close();
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Transaction Failed!',
+                            text: error.responseJSON.message,
+                            confirmButtonColor: '#d33',
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                });
             }
         }
 
@@ -697,9 +799,128 @@
             }
         }
 
+        let transaction = {};
+        let listCart = [];
+
+        let isWithNoTable = false;
+        let totalHarga = 0;
+        let noMeja = 0;
+
+        const renderDetail = (list) => {
+
+            let detailTransactionContainer = document.getElementById('detail-transaction');
+            detailTransactionContainer.innerHTML = '';
+
+            // Buat elemen div untuk menampilkan detail transaksi
+            var transactionDetailDiv = document.createElement('div');
+            transactionDetailDiv.classList.add('transaction-detail');
+
+            // Buat judul untuk detail transaksi
+            var transactionTitle = document.createElement('h5');
+            transactionTitle.textContent = 'Daftar Pesanan';
+            transactionTitle.classList.add('mt-4');
+            transactionDetailDiv.appendChild(transactionTitle);
+
+            // Loop melalui setiap item transaksi
+            list.forEach(item => {
+                // Buat elemen div untuk setiap item transaksi
+                var itemDiv = document.createElement('div');
+                itemDiv.classList.add('transaction-item');
+                itemDiv.classList.add('d-flex');
+                itemDiv.classList.add('align-items-center');
+                itemDiv.classList.add('justify-content-between');
+                itemDiv.classList.add('mt-2');
+                transactionDetailDiv.appendChild(itemDiv);
+
+                // Buat elemen img untuk menampilkan gambar menu
+                var menuImage = document.createElement('img');
+                menuImage.src = `/dikasir/images/menus/${item.picture}`; // Mengatur src gambar
+                menuImage.alt = item.name; // Mengatur teks alternatif
+                menuImage.classList.add('menu-image'); // Menambahkan kelas untuk styling
+                menuImage.classList.add('rounded');
+                menuImage.style.height = '60px';
+                menuImage.style.width = '60px';
+                menuImage.style.objectFit = 'cover';
+                itemDiv.appendChild(menuImage);
+
+                // Buat elemen span untuk menyimpan informasi nama menu
+                var itemName = document.createElement('span');
+                itemName.textContent = `${item.name} `;
+                itemName.classList.add('ml-1',
+                    'text-truncate'
+                ); // Menambahkan kelas Bootstrap 'ml-1' untuk margin kiri dan 'text-truncate' untuk teks yang terpotong
+                itemName.style.maxWidth =
+                    '100px'; // Menetapkan lebar maksimum menjadi 100pxitemDiv.appendChild(itemName);
+                itemDiv.appendChild(itemName);
+
+                // Buat elemen span untuk menyimpan informasi jumlah (qty)
+                var itemQty = document.createElement('span');
+                itemQty.textContent = `${item.qty} `;
+                itemDiv.appendChild(itemQty);
+
+                // Buat elemen span untuk menyimpan informasi subtotal
+                var itemSubtotal = document.createElement('span');
+                itemSubtotal.textContent = `Rp` + numberWithCommas(item.sub_total);
+                itemDiv.appendChild(itemSubtotal);
+
+
+
+
+            });
+
+
+
+            // Tambahkan container detail transaksi ke dalam elemen detailTransactionContainer
+            detailTransactionContainer.appendChild(transactionDetailDiv);
+
+            let totalHargaInput = document.getElementById('total-harga');
+            totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
+            totalHargaInput.value = numberWithCommas(totalHarga);
+
+
+
+        }
+
+        const clickItem = (item) => {
+            let containerNoMeja = document.getElementById('containerNoMeja');
+
+            const selectItem = menus.find(menu => menu.id == item);
+
+            if (listCart.find(menu => menu.id == selectItem.id)) {
+                listCart = listCart.map(menu => {
+                    if (menu.id == selectItem.id) {
+                        menu.qty += 1;
+                        menu.sub_total = menu.price * menu.qty;
+                    }
+                    return menu;
+                });
+            } else {
+                listCart.push({
+                    id: selectItem.id,
+                    name: selectItem.name,
+                    picture: selectItem.picture,
+                    price: selectItem.price,
+                    qty: 1,
+                    sub_total: selectItem.price,
+                    type: selectItem.type
+                });
+            }
+
+
+            if (selectItem.type !== "siap saji") {
+                isWithNoTable = true;
+                containerNoMeja.style.display = 'block';
+            }
+
+            renderDetail(listCart);
+
+            console.log(listCart);
+        }
+
         function displayOrderBeforeConvertToJson(transaction) {
             let transactionJson = JSON.parse(transaction);
-            displayOrder(transactionJson);
+            transaction = transactionJson;
+            displayOrder(transaction);
         }
     </script>
 @endsection

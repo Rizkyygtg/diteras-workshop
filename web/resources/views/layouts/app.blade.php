@@ -5,8 +5,14 @@
 
 @include('layouts.header')
 
+<style>
+    .modal-backdrop.show {
+        opacity: 0.3;
+    }
+</style>
 
-<body style="background: rgb(243, 243, 243)">
+
+<body onload="@yield('onstart')" style="background: rgb(243, 243, 243)">
     <!-- Layout wrapper -->
 
     <div class="toast-container top-0 end-0 p-3 ">

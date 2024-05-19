@@ -33,7 +33,7 @@
         <div class="d-flex justify-content-between" style="font-size: 11px;">
             <div class="order">
                 <p style="margin-bottom: 1px;">{{ $transaction->id }}</p>
-                <p style="margin-bottom: 1px;">No Meja : {{ $transaction->table->number_table }}</p>
+                <p style="margin-bottom: 1px;">No Meja : {{ $transaction->table->number_table ?? "" }}</p>
             </div>
             <div class="value">
                 <p style="margin-bottom: 1px; text-align: right;">

@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 @section('title')
-    <title>Dikasir || Menu</title>
+Dikasir || Menu
 @endsection
 @section('search')
     <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Data Menu</span>
@@ -106,11 +106,19 @@
                                         placeholder="20000" name="price" />
                                 </div>
                                 <div class="mb-3">
-                                    <label for="defaultSelect" class="form-label">Default select</label>
+                                    <label for="defaultSelect" class="form-label">Kategori</label>
                                     <select id="defaultSelect" class="form-select" name="category">
                                         <option value="">Kategori Menu</option>
                                         <option value="food">Makanan</option>
                                         <option value="drink">Minuman</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="type" class="form-label">Tipe</label>
+                                    <select id="type" class="form-select" name="type">
+                                        <option value="">Tipe</option>
+                                        <option value="siap saji">Siap Saji</option>
+                                        <option value="pra pemesanan">Pra Pemesanan</option>
                                     </select>
                                 </div>
                                 <div class="input-group">

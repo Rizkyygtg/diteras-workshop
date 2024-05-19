@@ -10,8 +10,7 @@ class NoMeja extends Model
     use HasFactory;
     protected $table = 'tables';
     protected $primaryKey = 'id';
-    public $incrementing = true;
+    public $incrementing = false;
     public $timestamps = true;
     protected $quarded = [];
-    protected $fillable = ["number_table"];
 }

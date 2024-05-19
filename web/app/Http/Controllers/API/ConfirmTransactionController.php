@@ -25,6 +25,7 @@ class ConfirmTransactionController extends Controller
         $kode = $request->kode;
         $kodeMenu = $request->kode_menu;
         $kodeTransaksi = $request->kode_tr;
+        $kodeTable = $request->kode_table;
 
         if ($kode == '1') {
             if (isset($kodeMenu, $kodeTransaksi)) {
@@ -148,6 +149,7 @@ class ConfirmTransactionController extends Controller
             ];
 
             array_push($validatePesanan, $temp);
+            $noMeja = Table::select("id")->where('number_table', $kodeTable)->first();
 
             if ($valid == true) {
                 Transaction::where('id', $kodeTransaksi)->update([
@@ -157,6 +159,10 @@ class ConfirmTransactionController extends Controller
                 DetailTransaction::where('transaction_id', $kodeTransaksi)->update([
                     'additional_qty' => null,
                 ]);
+
+                $nomeja = NoMeja::find($noMeja->id);
+                $nomeja->status = 'ready';
+                $nomeja->save();
             }
 
             return $validatePesanan;
@@ -184,7 +190,7 @@ class ConfirmTransactionController extends Controller
                 $item['updated_at'] = Carbon::parse($item['updated_at'])->format('Y-m-d H:i:s');
 
                 // Mengubah id table menjadi number_table
-                $item['table_id'] = $item['table']['number_table'];
+                $item['table_id'] = $item['table']['number_table']??null;
                 unset($item['table']);
 
                 foreach ($item['detail_transaction'] as &$detail) {
@@ -240,7 +246,7 @@ class ConfirmTransactionController extends Controller
                 $item['updated_at'] = Carbon::parse($item['updated_at'])->format('Y-m-d H:i:s');
 
                 // Mengubah id table menjadi number_table
-                $item['table_id'] = $item['table']['number_table'];
+                $item['table_id'] = $item['table']['number_table']??null;
                 unset($item['table']);
 
                 foreach ($item['detail_transaction'] as &$detail) {
@@ -275,16 +281,7 @@ class ConfirmTransactionController extends Controller
 
     public function getAllNoMeja()
     {
-        $noMeja = Table::whereNotIn('id', function ($query) {
-            $query->select('table_id')
-                ->from('transactions')
-                ->join('detail_transaction', 'transactions.id', '=', 'detail_transaction.transaction_id')
-                ->where('transactions.status', 'wait')
-                ->where(function ($query) {
-                    $query->where('detail_transaction.status', 'waiting_for_cooking')
-                        ->orWhere('detail_transaction.status', 'cook');
-                });
-        })
+        $noMeja = Table::where('status', 'ready')
             ->orderBy('number_table', 'ASC')
             ->get();
 

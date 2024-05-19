@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Exceptions\WebException;
 use App\Exports\TransactionExport;
 use App\Models\DetailTransaction;
+use App\Models\Menu;
+use App\Models\NoMeja;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Utils\Helper;
@@ -32,7 +34,19 @@ class TransactionController extends Controller
         $transactions = Transaction::where('status', 'wait')
             ->with('table', 'detailTransaction', 'detailTransaction.menu')
             ->get();
-        return view('fast-menu.kasir', ['detailTransactions' => $detailTransactions, 'transactions' => $transactions]);
+
+        $menus = Menu::where('status', 'available')->get();
+
+        // tampilkan no meja yang ready
+        $nomeja = NoMeja::where('status', 'ready')->get();
+
+
+        return view('fast-menu.kasir', [
+            'detailTransactions' => $detailTransactions,
+            'transactions' => $transactions,
+            'menus' => $menus,
+            'noMeja' => $nomeja
+        ]);
     }
 
 
@@ -43,6 +57,7 @@ class TransactionController extends Controller
         if (!isset($transaction)) {
             throw new WebException('Transaction with' . $transactionId . " Not found");
         }
+
         return view('receipt', ['transaction' => $transaction]);
     }
 
@@ -161,6 +176,7 @@ class TransactionController extends Controller
     {
         //
         $transaction = Transaction::where('id', $id)->with('detailTransaction', 'detailTransaction.menu')->first();
+
         return view('financials.transaction.detail', ['transaction' => $transaction]);
     }
 

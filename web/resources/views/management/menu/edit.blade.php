@@ -64,6 +64,14 @@
                         </select>
                     </div>
                     <div class="mb-3">
+                        <label for="type" class="form-label">Tipe Menu</label>
+                        <select id="type" class="form-select" name="type">
+                            <option value="">Pilih Tipe Menu</option>
+                            <option value="siap saji" @if ($menu->type == 'siap saji') selected @endif>Siap Saji</option>
+                            <option value="pra pemesanan" @if ($menu->type == 'pra pemesanan') selected @endif>Pra Pemesanan</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
                         <label for="defaultSelect" class="form-label">Status Menu</label>
                         <select id="defaultSelect" class="form-select" name="status">
                             <option value="">Pilih Status Menu</option>

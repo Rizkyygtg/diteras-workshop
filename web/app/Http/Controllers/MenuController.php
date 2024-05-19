@@ -36,6 +36,7 @@ class MenuController extends Controller
             'name' => 'required',
             'price' => 'required|numeric',
             'category' => 'required',
+            'type' => 'required',
             'picture' => 'required|file|max:2048', // Max size in kilobytes (2 MB = 2048 KB)
         ]);
 
@@ -102,6 +103,7 @@ class MenuController extends Controller
                     'name' => 'required',
                     'price' => 'required|numeric',
                     'category' => 'required',
+                    'type' => 'required',
                     'picture' => 'required|file|max:2048',
                     'status' => 'required'
                 ]);
@@ -124,6 +126,7 @@ class MenuController extends Controller
                     'name' => 'required',
                     'price' => 'required|numeric',
                     'category' => 'required',
+                    'type' => 'required',
                     'status' => 'required'
                 ]);
                 $data = $request->all();

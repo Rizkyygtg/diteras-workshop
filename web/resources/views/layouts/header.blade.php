@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="{{ asset('/') }}assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
 
     <!-- Page CSS -->
+    
 
     <!-- Helpers -->
     <script src="{{ asset('/') }}assets/vendor/js/helpers.js"></script>
