@@ -15,56 +15,16 @@
 
 @section('content')
     <div class="container">
-        {{-- <div class="col-12 mb-2">
-            <div id="transaction" class="card table-responsive">
-                <table class="table table-flush">
-                    <thead>
-                        <tr>
-                            <th>ID TRANSAKSI</th>
-                            <th>TOTAL</th>
-                            <th>STATUS</th>
-                            <th>TANGGAL PESAN</th>
-                            <th>NO MEJA</th>
-                            <th>AKSI</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($transactions as $item)
-                            <tr>
-                                <td>{{ $item->id }}</td>
-                                <td>Rp.{{ number_format($item->total_price) }}</td>
-                                <td>
-                                    @if ($item->status == 'wait')
-                                        <span class="badge bg-label-danger">Belum bayar</span>
-                                    @else
-                                        <span class="badge bg-label-success">Sudah bayar</span>
-                                    @endif
-                                </td>
-                                <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
-                                <td>{{ $item->table->number_table }}</td>
-                                <td>
-                                    @if ($item->status != 'wait')
-                                        <button class="btn btn-warning" disabled>Pilih</button>
-                                    @else
-                                        <button onclick="displayOrderBeforeConvertToJson('{{ $item }}')"
-                                            type="button" class="btn btn-warning">Pilih</button>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div> --}}
+
         <div class="row mb-2">
             <div class="col-12 col-md-7 mb-2">
                 <div class="card card-responsive p-3">
-                    <div class="d-flex flex-row">
+                    <div class="d-flex flex-row pb-2">
                         <button id="tabSemua" onclick="changeTab('semua')" class="btn btn-primary">Semua</button>
                         <button id="tabMakanan" onclick="changeTab('makanan')" class="btn">Makanan</button>
                         <button id="tabMinuman" onclick="changeTab('minuman')" class="btn">Minuman</button>
                     </div>
-                    <div id="containerMenu" class="row overflow-auto" style="max-height: 400px;">
+                    <div id="containerMenu" class="row overflow-auto p-2" style="max-height: 400px;">
                         {{-- <div class="col col-6 col-md-4 col-lg-3 mt-3">
                             <div class="card">
                                 <img src="https://picsum.photos/200/300" class="img-fluid" style="height: 150px;"
@@ -101,8 +61,16 @@
                         </div>
                     </div>
                     <div class="card-body mt-2">
-
-                        <div class="row">
+                        <div id="containerIdTransaksi" style="display: none;" class="row">
+                            <div class="col">
+                                <label for="">ID Transaksi</label>
+                            </div>
+                            <div class="col">
+                                <input for="" id="id-transaksi" disabled value=""
+                                    class="form-control"></input>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
                             <div class="col">
                                 <label for="">Nama Customer</label>
                             </div>
@@ -167,7 +135,48 @@
                 </div>
             </div>
         </div>
-        <div class="card container mt-4">
+        <div class="col-12 mb-2">
+            <div id="transaction" class="card table-responsive">
+                <table class="table table-flush">
+                    <thead>
+                        <tr>
+                            <th>ID TRANSAKSI</th>
+                            <th>TOTAL</th>
+                            <th>STATUS</th>
+                            <th>TANGGAL PESAN</th>
+                            {{-- <th>NO MEJA</th> --}}
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($transactions as $item)
+                            <tr>
+                                <td>{{ $item->id }}</td>
+                                <td>Rp.{{ number_format($item->total_price) }}</td>
+                                <td>
+                                    @if ($item->status == 'wait')
+                                        <span class="badge bg-label-danger">Belum bayar</span>
+                                    @else
+                                        <span class="badge bg-label-success">Sudah bayar</span>
+                                    @endif
+                                </td>
+                                <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
+                                {{-- <td>{{ $item->table->number_table }}</td> --}}
+                                <td>
+                                    @if ($item->status != 'wait')
+                                        <button class="btn btn-warning" disabled>Pilih</button>
+                                    @else
+                                        <button onclick="displayOrderBeforeConvertToJson('{{ $item }}')"
+                                            type="button" class="btn btn-warning">Pilih</button>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {{-- <div class="card container mt-4">
             <div class="card-title">
                 Daftar menu belum disajikan
             </div>
@@ -215,7 +224,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </div> --}}
     </div>
 
 
@@ -279,6 +288,7 @@
     <script>
         let selectedTab = "semua"
         let menus = []
+        let isUpdateTransaksi = false;
 
         const handleStart = (menu) => {
             menus = menu
@@ -604,6 +614,19 @@
 
         function displayOrder(transaction) {
             console.log(transaction);
+
+            // tampilkan no meja
+            let containerNoMeja = document.getElementById('containerNoMeja');
+            containerNoMeja.style.display = 'block';
+
+            // tampilkan id tr
+            let containerIdTransaksi = document.getElementById('containerIdTransaksi');
+            containerIdTransaksi.style.display = 'block';
+
+            // ubah value id transaksi
+            let idTransaksi = document.getElementById('id-transaksi');
+            idTransaksi.value = transaction.id;
+
             var baseUrl = '{{ asset('/dikasir/images/menus/') }}';
 
 
@@ -686,6 +709,10 @@
             let containerNoMeja = document.getElementById('containerNoMeja');
             containerNoMeja.style.display = 'none';
 
+            // sembunyikan id transaksi
+            let containerIdTransaksi = document.getElementById('containerIdTransaksi');
+            containerIdTransaksi.style.display = 'none';
+
             // hapus semua item dikeranjang
             listCart = [];
 
@@ -705,6 +732,7 @@
             // customer
             let customerName = document.getElementById('nama-customer').value;
 
+
             if (totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) {
                 Swal.fire({
                     icon: 'error',
@@ -717,19 +745,31 @@
 
                 // cek no meja
                 let noMeja = document.getElementById('no_meja').value;
+                let idTr = document.getElementById('id-transaksi').value
+
+                let dataRequest = {};
+
+                if (isUpdateTransaksi) {
+                    dataRequest = {
+                        total_pay: parseInt(totalPayInt),
+                        total_price: parseInt(totalPriceInt),
+                        table_id: noMeja,
+                        payment_type: payment_type,
+                        id_transaksi: document.getElementById('id-transaksi').value
+                    }
+                } else {
+                    dataRequest = {
+                        total_pay: parseInt(totalPayInt),
+                        total_price: parseInt(totalPriceInt),
+                        customer: customerName,
+                        table_id: noMeja,
+                        payment_type: payment_type,
+                        cart: listCart
+                    };
+                }
 
 
-                
-                let dataRequest = {
-                    total_pay: parseInt(totalPayInt),
-                    total_price: parseInt(totalPriceInt),
-                    customer: customerName,
-                    table_id: noMeja,
-                    payment_type: payment_type,
-                    cart: listCart
-                };
 
-                console.log(dataRequest);
                 $.ajax({
                     type: 'POST',
                     url: "{{ route('transactions.pay') }}",
@@ -882,6 +922,21 @@
         }
 
         const clickItem = (item) => {
+            if (isUpdateTransaksi) {
+                // field customer kosong
+                let namaCustomer = document.getElementById('nama-customer');
+                namaCustomer.value = '';
+
+                // sembunyikan field no meja
+                let containerNoMeja = document.getElementById('containerNoMeja');
+                containerNoMeja.style.display = 'none';
+
+                // sembunyikan id transaksi
+                let containerIdTransaksi = document.getElementById('containerIdTransaksi');
+                containerIdTransaksi.style.display = 'none';
+            }
+
+            isUpdateTransaksi = false;
             let containerNoMeja = document.getElementById('containerNoMeja');
 
             const selectItem = menus.find(menu => menu.id == item);
@@ -918,6 +973,7 @@
         }
 
         function displayOrderBeforeConvertToJson(transaction) {
+            isUpdateTransaksi = true;
             let transactionJson = JSON.parse(transaction);
             transaction = transactionJson;
             displayOrder(transaction);
