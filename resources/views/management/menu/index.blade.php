@@ -29,6 +29,7 @@ Dikasir || Menu
                                 <th>No</th>
                                 <th>Nama Menu</th>
                                 <th>Kategori</th>
+                                <th>Tipe Menu</th>
                                 <th>Harga</th>
                                 <th>Status Stok</th>
                                 <th>Foto</th>
@@ -41,6 +42,7 @@ Dikasir || Menu
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
                                     <td>{{ $item->category }}</td>
+                                    <td>{{ $item->type }}</td>
                                     <td>{{ number_format($item->price) }}</td>
                                     <td>
                                         @if ($item->status == 'available')
