@@ -78,6 +78,11 @@ class TransactionController extends Controller
                 $transaction->total_return = $totalPay - $totalPrice;
                 $transaction->status = 'done';
                 $transaction->table_id = $request->table_id;
+
+                $nomeja = NoMeja::find($request->table_id);
+                $nomeja->status = 'unready';
+                $nomeja->save();
+
                 $transaction->payment_type = $request->input('payment_type');
                 $transaction->save();
                 return Helper::successResponse($transaction, 'success pay', 200, true);
