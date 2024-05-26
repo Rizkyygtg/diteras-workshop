@@ -74,8 +74,8 @@
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
-                                <th>Status</th>
                                 <th>Metode Pembayaran</th>
+                                <th>Status</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>

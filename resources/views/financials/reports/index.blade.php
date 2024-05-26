@@ -112,7 +112,7 @@
                                                         title="hapus"></i></a>
                                             </div>
                                             <div class="col-4">
-                                                <a href="{{ route('transactions.show', ['transaction' => $item->id]) }}">
+                                                <a href="{{ route('transactions.show', ['transaction' => $item->transaction->id]) }}">
                                                     <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
                                                 </a>
                                             </div>

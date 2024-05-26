@@ -12,6 +12,7 @@ class ReportController extends Controller
     public function index()
     {
         $detailTransactions = DetailTransaction::with('transaction', 'Menu')->get();
+
         return view("financials/reports/index", ['reports' => $detailTransactions]);
     }
 

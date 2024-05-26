@@ -25,6 +25,7 @@ class TransactionController extends Controller
     {
         //
         $transactions = Transaction::all();
+
         return view('financials.transaction.index', ['transactions' => $transactions]);
     }
 
