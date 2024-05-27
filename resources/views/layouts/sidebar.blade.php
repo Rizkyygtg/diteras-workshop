@@ -78,12 +78,12 @@
                 <div data-i18n="Basic">Transaksi</div>
             </a>
         </li>
-        <li class="menu-item {{ Request::is('admin/spendings') ? 'active' : '' }}">
+        {{-- <li class="menu-item {{ Request::is('admin/spendings') ? 'active' : '' }}">
             <a href="{{ route('spendings.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-export"></i>
                 <div data-i18n="Basic">Pengeluaran</div>
             </a>
-        </li>
+        </li> --}}
         <li class="menu-item {{ Request::is('admin/reports') ? 'active' : '' }}">
             <a href="{{ route('reports.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-dots-vertical"></i>
