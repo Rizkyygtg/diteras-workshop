@@ -16,7 +16,7 @@ class ApiMenuController extends Controller
 
     public function product(Request $request)
     {
-        $product = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'pra pemesanan')
+        $product = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'siap saji')
             ->where('status', 'available')
             ->get()
             ->toArray();
@@ -27,7 +27,7 @@ class ApiMenuController extends Controller
 
     public function product_food(Request $request)
     {
-        $menu_food = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'pra pemesanan')
+        $menu_food = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'siap saji')
             ->where('status', 'available')
             ->where('category', 'food')
             ->get()->toArray();
@@ -38,7 +38,7 @@ class ApiMenuController extends Controller
 
     public function product_drink(Request $request)
     {
-        $menu_drink = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'pra pemesanan')
+        $menu_drink = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'siap saji')
             ->where('status', 'available')
             ->where('category', 'drink')
             ->get()->toArray();
