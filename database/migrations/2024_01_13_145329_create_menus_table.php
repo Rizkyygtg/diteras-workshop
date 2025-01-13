@@ -13,9 +13,10 @@ return new class extends Migration {
         Schema::create('menus', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('name');
-            $table->enum('category', ['food', 'drink']);
-            $table->enum('status' , ['available' , 'not_available']);
-            $table->bigInteger('price');
+            $table->enum('category', ['tumbler', 'totebag', 'gelas', 'pulpen', 'kaos', 'sticker', 'gantungan', 'lainnya']);
+            $table->enum('status', ['available', 'not_available']);
+            $table->bigInteger('harga_jual');
+            $table->bigInteger('harga_beli');
             $table->string('picture');
             $table->timestamps();
         });

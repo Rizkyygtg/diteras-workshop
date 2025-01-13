@@ -24,7 +24,7 @@
                         <button id="tabMakanan" onclick="changeTab('makanan')" class="btn">Makanan</button>
                         <button id="tabMinuman" onclick="changeTab('minuman')" class="btn">Minuman</button>
                     </div>
-                    <div id="containerMenu" class="row overflow-auto p-2" style="max-height: 400px;">
+                    <div id="containerMenu" class="row overflow-auto p-2" style="max-height: 70dvh;">
                         {{-- <div class="col col-6 col-md-4 col-lg-3 mt-3">
                             <div class="card">
                                 <img src="https://picsum.photos/200/300" class="img-fluid" style="height: 150px;"
@@ -135,7 +135,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 mb-2">
+        {{-- <div class="col-12 mb-2">
             <div id="transaction" class="card table-responsive">
                 <table class="table table-flush">
                     <thead>
@@ -144,7 +144,6 @@
                             <th>TOTAL</th>
                             <th>STATUS</th>
                             <th>TANGGAL PESAN</th>
-                            {{-- <th>NO MEJA</th> --}}
                             <th>AKSI</th>
                         </tr>
                     </thead>
@@ -161,7 +160,6 @@
                                     @endif
                                 </td>
                                 <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
-                                {{-- <td>{{ $item->table->number_table }}</td> --}}
                                 <td>
                                     @if ($item->status != 'wait')
                                         <button class="btn btn-warning" disabled>Pilih</button>
@@ -175,7 +173,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </div> --}}
         {{-- <div class="card container mt-4">
             <div class="card-title">
                 Daftar menu belum disajikan

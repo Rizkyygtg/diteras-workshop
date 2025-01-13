@@ -27,10 +27,11 @@ Dikasir || Menu
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Menu</th>
+                                <th>Nama</th>
                                 <th>Kategori</th>
-                                <th>Tipe Menu</th>
-                                <th>Harga</th>
+                                {{-- <th>Tipe Menu</th> --}}
+                                <th>Harga Jual</th>
+                                <th>Harga Beli</th>
                                 <th>Status Stok</th>
                                 <th>Foto</th>
                                 <th>Aksi</th>
@@ -42,8 +43,8 @@ Dikasir || Menu
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->name }}</td>
                                     <td>{{ $item->category }}</td>
-                                    <td>{{ $item->type }}</td>
-                                    <td>{{ number_format($item->price) }}</td>
+                                    <td>{{ number_format($item->harga_jual) }}</td>
+                                    <td>{{ number_format($item->harga_beli) }}</td>
                                     <td>
                                         @if ($item->status == 'available')
                                             <span class="badge text-bg-success">Tersedia</span>
@@ -53,7 +54,7 @@ Dikasir || Menu
                                     </td>
                                     <td>
                                         <img style="height: 50px" class="rounded"
-                                            src="{{ asset('/dikasir/images/menus/') . '/' . $item->picture }}"
+                                            src="{{ asset('/uploads/images/menus/') . '/' . $item->picture }}"
                                             alt="" srcset="">
                                     </td>
                                     <td>
@@ -70,9 +71,10 @@ Dikasir || Menu
                         <tfoot>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Menu</th>
+                                <th>Nama</th>
                                 <th>Kategori</th>
-                                <th>Harga</th>
+                                <th>Harga Jual</th>
+                                <th>Harga Beli</th>
                                 <th>Status Stok</th>
                                 <th>Foto</th>
                                 <th>Aksi</th>
@@ -98,34 +100,38 @@ Dikasir || Menu
                             @csrf
                             <div class="modal-body">
                                 <div class="mb-3">
-                                    <label class="form-label" for="basic-default-fullname">Nama Menu</label>
+                                    <label class="form-label" for="basic-default-fullname">Nama</label>
                                     <input type="text" class="form-control" id="basic-default-fullname"
-                                        placeholder="Nasi Goreng" name="name" />
+                                        placeholder="Masukkan disini" name="name" />
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label" for="basic-default-fullname">Harga</label>
+                                    <label class="form-label" for="basic-default-fullname">Harga Jual</label>
                                     <input type="number" class="form-control" id="basic-default-fullname"
-                                        placeholder="20000" name="price" />
+                                        placeholder="Masukkan disini" name="harga_jual" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="basic-default-fullname">Harga Beli</label>
+                                    <input type="number" class="form-control" id="basic-default-fullname"
+                                        placeholder="Masukkan disini" name="harga_beli" />
                                 </div>
                                 <div class="mb-3">
                                     <label for="defaultSelect" class="form-label">Kategori</label>
                                     <select id="defaultSelect" class="form-select" name="category">
-                                        <option value="">Kategori Menu</option>
-                                        <option value="food">Makanan</option>
-                                        <option value="drink">Minuman</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="type" class="form-label">Tipe</label>
-                                    <select id="type" class="form-select" name="type">
-                                        <option value="">Tipe</option>
-                                        <option value="siap saji">Siap Saji</option>
-                                        <option value="pra pemesanan">Pra Pemesanan</option>
+                                        <option value="">Kategori</option>
+                                        <option value="tumbler">Tumbler</option>
+                                        <option value="totebag">Totebag</option>
+                                        <option value="gelas">Gelas</option>
+                                        <option value="pulpen">Pulpen</option>
+                                        <option value="kaos">Kaos</option>
+                                        <option value="sticker">Sticker</option>
+                                        <option value="gantungan">Gantungan</option>
+                                        <option value="lainnya">Lainnya</option>
+
                                     </select>
                                 </div>
                                 <div class="input-group">
                                     <label class="input-group-text" for="inputGroupFile01">Upload</label>
-                                    <input type="file" class="form-control" id="inputGroupFile01" name="picture" />
+                                    <input type="file" required accept="image/*" class="form-control" id="inputGroupFile01" name="picture" />
                                 </div>
                             </div>
                             <div class="modal-footer">

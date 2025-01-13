@@ -34,13 +34,13 @@ class MenuController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'price' => 'required|numeric',
+            'harga_jual' => 'required|numeric',
+            'harga_beli' => 'required|numeric',
             'category' => 'required',
-            'type' => 'required',
             'picture' => 'required|file|max:2048', // Max size in kilobytes (2 MB = 2048 KB)
         ]);
 
-        $folderPath = "dikasir/images/menus";
+        $folderPath = "uploads/images/menus";
         $images = $request->file('picture');
         if (isset($images)) {
             // Generate nama unik untuk file gambar
@@ -62,8 +62,6 @@ class MenuController extends Controller
         } else {
             throw new WebException('Picture not found');
         }
-
-
     }
 
     /**
@@ -94,21 +92,21 @@ class MenuController extends Controller
     {
 
         $image = $request->file('picture');
-        $folderPath = "dikasir/images/menus";
+        $folderPath = "uploads/images/menus";
         try {
             //code...
             $menu = Menu::findOrFail($id);
             if (isset($image)) {
                 $this->validate($request, [
                     'name' => 'required',
-                    'price' => 'required|numeric',
+                    'harga_jual' => 'required|numeric',
+                    'harga_beli' => 'required|numeric',
                     'category' => 'required',
-                    'type' => 'required',
                     'picture' => 'required|file|max:2048',
                     'status' => 'required'
                 ]);
                 $pictureOldName = $menu->picture;
-                $oldPicturePath = 'dikasir/images/menus/' . $pictureOldName;
+                $oldPicturePath = 'uploads/images/menus/' . $pictureOldName;
                 $imageName = uniqid() . '.' . $image->getClientOriginalExtension();
 
                 // Pindahkan file gambar ke folder yang ditentukan
@@ -124,9 +122,9 @@ class MenuController extends Controller
             } else {
                 $this->validate($request, [
                     'name' => 'required',
-                    'price' => 'required|numeric',
+                    'harga_jual' => 'required|numeric',
+                    'harga_beli' => 'required|numeric',
                     'category' => 'required',
-                    'type' => 'required',
                     'status' => 'required'
                 ]);
                 $data = $request->all();
@@ -155,6 +153,5 @@ class MenuController extends Controller
             //throw $th;
             throw new WebException($th->getMessage());
         }
-
     }
 }

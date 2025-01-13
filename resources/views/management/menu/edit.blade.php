@@ -17,12 +17,13 @@
             </div>
             <div class="card-body">
 
-                <form action="{{ route('menus.update', ['menu' => $menu->id]) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('menus.update', ['menu' => $menu->id]) }}" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     @method('put')
                     <!-- Your HTML code -->
                     <div class="d-flex align-items-start align-items-sm-center gap-4 mt-2">
-                        <img src="{{ asset('/') }}dikasir/images/menus/{{ $menu->picture }}" alt="menu-picture"
+                        <img src="{{ asset('/') }}uploads/images/menus/{{ $menu->picture }}" alt="menu-picture"
                             class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
                         <div class="button-wrapper">
                             <label for="upload" class="btn btn-primary me-2 mb-4" tabindex="0">
@@ -46,31 +47,47 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label" for="basic-icon-default-company">Harga</label>
+                        <label class="form-label" for="basic-icon-default-company">Harga Jual</label>
                         <div class="input-group input-group-merge">
                             <span id="basic-icon-default-company2" class="input-group-text"><i
                                     class="bx bx-dollar"></i></span>
-                            <input type="number" id="basic-icon-default-company" class="form-control" placeholder="10000"
-                                aria-label="ACME Inc." aria-describedby="basic-icon-default-company2" name="price"
-                                value="{{ old('price', $menu->price) }}" />
+                            <input type="number" id="basic-icon-default-company" class="form-control" placeholder="Masukkan disini"
+                                aria-label="ACME Inc." aria-describedby="basic-icon-default-company2" name="harga_jual"
+                                value="{{ old('harga_jual', $menu->harga_jual) }}" />
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="defaultSelect" class="form-label">Kategori Menu</label>
-                        <select id="defaultSelect" class="form-select" name="category">
-                            <option value="">Pilih Kategori Menu</option>
-                            <option value="food" @if ($menu->category == 'food') selected @endif>Makanan</option>
-                            <option value="drink" @if ($menu->category == 'drink') selected @endif>Minuman</option>
-                        </select>
+                        <label class="form-label" for="basic-icon-default-company">Harga Beli</label>
+                        <div class="input-group input-group-merge">
+                            <span id="basic-icon-default-company2" class="input-group-text"><i
+                                    class="bx bx-dollar"></i></span>
+                            <input type="number" id="basic-icon-default-company" class="form-control" placeholder="Masukkan disini"
+                                aria-label="ACME Inc." aria-describedby="basic-icon-default-company2" name="harga_beli"
+                                value="{{ old('harga_beli', $menu->harga_beli) }}" />
+                        </div>
                     </div>
                     <div class="mb-3">
+                        <label for="defaultSelect" class="form-label">Kategori</label>
+                        <select id="defaultSelect" class="form-select" name="category">
+                            <option value="">Pilih Kategori Menu</option>
+                            <option value="tumbler" @if ($menu->category == 'tumbler') selected @endif>Tumbler</option>
+                            <option value="totebag" @if ($menu->category == 'totebag') selected @endif>Totebag</option>
+                            <option value="gelas" @if ($menu->category == 'gelas') selected @endif>Gelas</option>
+                            <option value="pulpen" @if ($menu->category == 'pulpen') selected @endif>Pulpen</option>
+                            <option value="kaos" @if ($menu->category == 'kaos') selected @endif>Kaos</option>
+                            <option value="sticker" @if ($menu->category == 'sticker') selected @endif>Sticker</option>
+                            <option value="gantungan" @if ($menu->category == 'gantungan') selected @endif>Gantungan</option>
+                            <option value="lainnya" @if ($menu->category == 'lainnya') selected @endif>Lainnya</option>
+                        </select>
+                    </div>
+                    {{-- <div class="mb-3">
                         <label for="type" class="form-label">Tipe Menu</label>
                         <select id="type" class="form-select" name="type">
                             <option value="">Pilih Tipe Menu</option>
                             <option value="siap saji" @if ($menu->type == 'siap saji') selected @endif>Siap Saji</option>
                             <option value="pra pemesanan" @if ($menu->type == 'pra pemesanan') selected @endif>Pra Pemesanan</option>
                         </select>
-                    </div>
+                    </div> --}}
                     <div class="mb-3">
                         <label for="defaultSelect" class="form-label">Status Menu</label>
                         <select id="defaultSelect" class="form-select" name="status">
@@ -81,7 +98,7 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Send</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
                 </form>
             </div>
         </div>

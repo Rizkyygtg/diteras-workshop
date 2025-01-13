@@ -9,14 +9,16 @@ use Illuminate\Database\Eloquent\Model;
 class Menu extends Model
 {
     use HasFactory, Uuids;
-    protected $fillable = [
-        'name',
-        'status',
-        'price',
-        'category',
-        'type',
-        'picture'
-    ];
+    // protected $fillable = [
+    //     'name',
+    //     'status',
+    //     'price',
+    //     'category',
+    //     'type',
+    //     'picture'
+    // ];
+
+    protected $guarded = [];
 
     public function DetailTransaksi()
     {

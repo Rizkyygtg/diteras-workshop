@@ -50,12 +50,12 @@
                     <div data-i18n="Basic">Menu</div>
                 </a>
             </li>
-            <li class="menu-item {{ Request::is('admin/tables') ? 'active' : '' }}">
+            {{-- <li class="menu-item {{ Request::is('admin/tables') ? 'active' : '' }}">
                 <a href="{{ route('tables.index') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-table"></i>
                     <div data-i18n="Basic">No Meja</div>
                 </a>
-            </li>
+            </li> --}}
             <li class="menu-item">
                 <a href="{{ route('users.index') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-user-circle"></i>
