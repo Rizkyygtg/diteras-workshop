@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->string('password');
             $table->enum('role', ['admin', 'cashier', 'customer', 'kurir'])->default('admin');
             $table->string('nohp')->nullable();
+            $table->text('alamat')->nullable();
             $table->string('token')->nullable();
             $table->string('fcm_token')->nullable();
             $table->string('profile_picture')->default('default.png');
