@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    Dikasir || Pengeluaran
+    Transaksi
 @endsection
 
 
@@ -15,7 +15,7 @@
 
 @section('search')
     <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Data
-        Pengeluaran</span>
+        Transaksi</span>
 @endsection
 
 @section('content')
@@ -105,14 +105,16 @@
                                     </td>
                                     <td>
                                         <div class="row gap-1">
+                                            {{-- <div class="col-4">
+                                                <button data-bs-toggle="modal" data-bs-target="#delete-spending" class="btn"><i class="bx bxs-trash text-danger"
+                                                        title="hapus"></i></button>
+                                            </div> --}}
                                             <div class="col-4">
-                                                <a href=""><i class="bx bxs-trash text-danger"
-                                                        title="hapus"></i></a>
-                                            </div>
-                                            <div class="col-4">
-                                                <a href="{{ route('transactions.show', ['transaction' => $item->id]) }}">
-                                                    <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
-                                                </a>
+                                                <button class="btn">
+                                                    <a href="{{ route('transactions.show', ['transaction' => $item->id]) }}">
+                                                        <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
+                                                    </a>
+                                                </button>
                                             </div>
                                         </div>
                                     </td>
@@ -225,11 +227,11 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel1">Hapus Pengeluaran</h5>
+                            <h5 class="modal-title" id="exampleModalLabel1">Hapus Transaksi</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Close"></button>
                         </div>
-                        <h6 class="m-3">Apakah kamu yakin ingin menghapus data pengeluaran ini ?</h6>
+                        <h6 class="m-3">Apakah kamu yakin ingin menghapus data transaksi ini ?</h6>
                         <form id="delete-spending-form" method="post">
                             @csrf
                             @method('DELETE')

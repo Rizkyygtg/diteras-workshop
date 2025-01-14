@@ -31,9 +31,8 @@ class TransactionController extends Controller
 
     public function kasir()
     {
-        $detailTransactions = DetailTransaction::where('status', '<>', 'served')->with('transaction', 'menu', 'transaction.table')->get();
-        $transactions = Transaction::where('status', 'wait')
-            ->with('table', 'detailTransaction', 'detailTransaction.menu')
+        $detailTransactions = DetailTransaction::with('transaction', 'menu', 'transaction.table')->get();
+        $transactions = Transaction::with('table', 'detailTransaction', 'detailTransaction.menu')
             ->get();
 
         $menus = Menu::where('status', 'available')->get();
@@ -92,7 +91,6 @@ class TransactionController extends Controller
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
         $transactions = Transaction::whereDate('created_at', '>=', $from)
             ->whereDate('created_at', '<=', $to)
-            ->where('status', 'done')
             ->get();
 
         if (sizeof($transactions) == 0) {

@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 @section('title')
-    <title>Dikasir || Menu</title>
+    Users
 @endsection
 @section('search')
     <a href="{{ route('menus.index') }}" style="text-decoration: none; margin-right: 5px">Menu / </a><span>Edit Menu</span>
@@ -13,7 +13,7 @@
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Edit User</h5>
-                <small class="text-muted float-end">Dikasir</small>
+                <small class="text-muted float-end">JTI-Merch</small>
             </div>
             <div class="card-body">
 

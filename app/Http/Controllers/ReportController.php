@@ -13,6 +13,8 @@ class ReportController extends Controller
     {
         $detailTransactions = DetailTransaction::with('transaction', 'Menu')->get();
 
+        // return "aaaa";
+
         return view("financials/reports/index", ['reports' => $detailTransactions]);
     }
 
@@ -40,7 +42,7 @@ class ReportController extends Controller
 
         $detailTransactions = $detailTransactionsQuery->get();
 
-        return view("financials/reports/filter", ['reports' => $detailTransactions, 'from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d'), 'paymentType' => $paymentType]);
+        return view("financials/reports/index", ['reports' => $detailTransactions, 'from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d'), 'paymentType' => $paymentType]);
 
     }
 }

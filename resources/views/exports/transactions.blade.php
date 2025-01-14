@@ -49,7 +49,7 @@
                 <tr>
                     <td>{{ $item->id }}</td>
                     <td>{{ $item->customer_name }}</td>
-                    <td>{{ $item->status }}</td>
+                    <td>Selesai</td>
                     <td>{{ $item->total_price }}</td>
                 </tr>
             @endforeach

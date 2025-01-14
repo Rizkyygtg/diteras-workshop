@@ -10,7 +10,7 @@
                 <img src="{{ asset('assets/img/logo.png') }}" height="70px" alt="">
 
             </span>
-            <span class="app-brand-text demo menu-text fw-bolder ms-2">Dikasir</span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2">JTI-Merch</span>
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -44,7 +44,7 @@
             <li class="menu-header small text-uppercase">
                 <span class="menu-header-text">Management</span>
             </li>
-            <li class="menu-item">
+            <li class="menu-item {{ Request::is('admin/menus') ? 'active' : '' }}">
                 <a href="{{ url('/admin/menus') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-food-menu"></i>
                     <div data-i18n="Basic">Menu</div>
@@ -56,7 +56,7 @@
                     <div data-i18n="Basic">No Meja</div>
                 </a>
             </li> --}}
-            <li class="menu-item">
+            <li class="menu-item {{ Request::is('admin/users') ? 'active' : '' }}">
                 <a href="{{ route('users.index') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-user-circle"></i>
                     <div data-i18n="Basic">User</div>

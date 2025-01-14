@@ -3,7 +3,7 @@
     <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Data User</span>
 @endsection
 @section('title')
-    Dikasir || User Management
+    User Management
 @endsection
 @section('content')
     <div class="container">

@@ -25,8 +25,7 @@ class TransactionExport implements FromCollection, WithHeadings
         //
         return Transaction::whereDate('created_at', '>=', $this->from)
             ->whereDate('created_at', '<=', $this->to)
-            ->where('status', 'done')
-            ->select('id', 'total_price', 'status', 'customer_name')
+            ->select('id', 'total_price', 'total_pay', 'customer_name')
             ->get();
     }
     public function headings(): array
@@ -34,7 +33,7 @@ class TransactionExport implements FromCollection, WithHeadings
         return [
             'ID',
             'Total Price',
-            'Status',
+            'Total Pay',
             'Customer Name'
         ];
     }

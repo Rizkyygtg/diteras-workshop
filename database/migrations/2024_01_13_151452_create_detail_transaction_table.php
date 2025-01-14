@@ -18,12 +18,12 @@ return new class extends Migration {
             $table->integer('additional_qty')->nullable(true);
             $table->integer('qty');
             $table->integer('sub_total');
-            $table->enum('status', [
-                'ordered',
-                'waiting_for_cooking',
-                'cook',
-                'served'
-            ]);
+            // $table->enum('status', [
+            //     'ordered',
+            //     'waiting_for_cooking',
+            //     'cook',
+            //     'served'
+            // ]);
             $table->timestamps();
         });
     }

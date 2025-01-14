@@ -1,4 +1,7 @@
 @extends('layouts.app')
+@section('title')
+    Kasir
+@endsection
 @section('search')
     <div class="navbar-nav align-items-center">
         <div class="nav-item d-flex align-items-center">
@@ -19,10 +22,17 @@
         <div class="row mb-2">
             <div class="col-12 col-md-7 mb-2">
                 <div class="card card-responsive p-3">
-                    <div class="d-flex flex-row pb-2">
+                    <div class="d-flex flex-row pb-2" style="overflow-x: auto">
                         <button id="tabSemua" onclick="changeTab('semua')" class="btn btn-primary">Semua</button>
-                        <button id="tabMakanan" onclick="changeTab('makanan')" class="btn">Makanan</button>
-                        <button id="tabMinuman" onclick="changeTab('minuman')" class="btn">Minuman</button>
+                        <button id="tabTumbler" onclick="changeTab('tumbler')" class="btn">Tumbler</button>
+                        <button id="tabTotebag" onclick="changeTab('totebag')" class="btn">Totebag</button>
+                        <button id="tabGelas" onclick="changeTab('gelas')" class="btn">Gelas</button>
+                        <button id="tabPulpen" onclick="changeTab('pulpen')" class="btn">Pulpen</button>
+                        <button id="tabKaos" onclick="changeTab('kaos')" class="btn">Kaos</button>
+                        <button id="tabSticker" onclick="changeTab('sticker')" class="btn">Sticker</button>
+                        <button id="tabGantungan" onclick="changeTab('gantungan')" class="btn">Gantungan</button>
+                        <button id="tabLainnya" onclick="changeTab('lainnya')" class="btn">Lainnya</button>
+
                     </div>
                     <div id="containerMenu" class="row overflow-auto p-2" style="max-height: 70dvh;">
                         {{-- <div class="col col-6 col-md-4 col-lg-3 mt-3">
@@ -290,20 +300,31 @@
 
         const handleStart = (menu) => {
             menus = menu
-            renderMenu(menus)
+            renderMenu(menus, "semua")
         }
 
         const tabSemua = document.getElementById('tabSemua')
-        const tabMakanan = document.getElementById('tabMakanan')
-        const tabMinuman = document.getElementById('tabMinuman')
+        const tabTumbler = document.getElementById('tabTumbler')
+        const tabTotebag = document.getElementById('tabTotebag')
+        const tabGelas = document.getElementById('tabGelas')
+        const tabPulpen = document.getElementById('tabPulpen')
+        const tabKaos = document.getElementById('tabKaos')
+        const tabSticker = document.getElementById('tabSticker')
+        const tabGantungan = document.getElementById('tabGantungan')
+        const tabLainnya = document.getElementById('tabLainnya')
+
+        const allTab = [tabSemua, tabTumbler, tabTotebag, tabGelas, tabPulpen, tabKaos, tabSticker, tabGantungan,
+            tabLainnya
+        ]
+
+
         const containerMenu = document.getElementById('containerMenu')
 
         const renderMenu = (menu, tab) => {
 
-            if (tab == 'makanan') {
-                menu = menu.filter(item => item.category == 'food')
-            } else if (tab == 'minuman') {
-                menu = menu.filter(item => item.category == 'drink')
+            if (tab != "semua") {
+                menu = menu.filter(item => item.category == tab)
+
             }
 
             containerMenu.innerHTML = ''
@@ -312,11 +333,11 @@
                 card.classList.add('col', 'col-6', 'col-md-4', 'col-lg-3', 'mt-3')
                 card.innerHTML = `
                 <div onclick="clickItem('${item.id}')" class="card">
-                    <img src='/dikasir/images/menus/${item.picture}' class="img-fluid object-fit-cover" style="height: 150px;" alt="Picture">
+                    <img src='/uploads/images/menus/${item.picture}' class="img-fluid object-fit-cover" style="height: 150px;" alt="Picture">
                     <div class="card-body">
                         <h5 class="card-title
                         ">${item.name}</h5>
-                        <p class="card-text">Rp ${item.price}</p>
+                        <p class="card-text">Rp ${item.harga_jual}</p>
                     </div>
                 </div>
                 `
@@ -324,24 +345,43 @@
             })
         }
 
+        const handleTab = (tabSelected) => {
+            allTab.forEach((item) => {
+                item.classList.remove('btn-primary')
+            })
+
+            tabSelected.classList.add('btn-primary')
+        }
+
+
+
         const changeTab = (tab) => {
             selectedTab = tab
             document.getElementById('searchInput').value = ''
 
-            if (tab == 'semua') {
-                tabSemua.classList.add('btn-primary')
-                tabMakanan.classList.remove('btn-primary')
-                tabMinuman.classList.remove('btn-primary')
 
-            } else if (tab == 'makanan') {
-                tabSemua.classList.remove('btn-primary')
-                tabMakanan.classList.add('btn-primary')
-                tabMinuman.classList.remove('btn-primary')
+
+            if (tab == 'semua') {
+                handleTab(tabSemua)
+
+            } else if (tab == 'tumbler') {
+                handleTab(tabTumbler)
+            } else if (tab == 'totebag') {
+                handleTab(tabTotebag)
+            } else if (tab == 'gelas') {
+                handleTab(tabGelas)
+            } else if (tab == 'pulpen') {
+                handleTab(tabPulpen)
+            } else if (tab == 'kaos') {
+                handleTab(tabKaos)
+            } else if (tab == 'sticker') {
+                handleTab(tabSticker)
+            } else if (tab == 'gantungan') {
+                handleTab(tabGantungan)
             } else {
-                tabSemua.classList.remove('btn-primary')
-                tabMakanan.classList.remove('btn-primary')
-                tabMinuman.classList.add('btn-primary')
+                handleTab(tabLainnya)
             }
+
 
             renderMenu(menus, selectedTab)
         }
@@ -492,8 +532,10 @@
             if (event.key === 'Enter') {
                 // Ambil nilai dari input teks
                 var searchValue = document.getElementById('searchInput').value;
+                handleTab(tabSemua)
 
-                renderMenu(menus.filter(item => item.name.toLowerCase().includes(searchValue.toLowerCase()), "semua"));
+                renderMenu(menus.filter(item => item.name.toLowerCase().includes(searchValue.toLowerCase())), "semua")
+
             }
         }
 
@@ -872,7 +914,7 @@
 
                 // Buat elemen img untuk menampilkan gambar menu
                 var menuImage = document.createElement('img');
-                menuImage.src = `/dikasir/images/menus/${item.picture}`; // Mengatur src gambar
+                menuImage.src = `/uploads/images/menus/${item.picture}`; // Mengatur src gambar
                 menuImage.alt = item.name; // Mengatur teks alternatif
                 menuImage.classList.add('menu-image'); // Menambahkan kelas untuk styling
                 menuImage.classList.add('rounded');
@@ -952,22 +994,21 @@
                     id: selectItem.id,
                     name: selectItem.name,
                     picture: selectItem.picture,
-                    price: selectItem.price,
+                    price: selectItem.harga_jual,
                     qty: 1,
-                    sub_total: selectItem.price,
+                    sub_total: selectItem.harga_jual,
                     type: selectItem.type
                 });
             }
 
 
-            if (selectItem.type !== "siap saji") {
-                isWithNoTable = true;
-                containerNoMeja.style.display = 'block';
-            }
+            // if (selectItem.type !== "siap saji") {
+            //     isWithNoTable = true;
+            //     containerNoMeja.style.display = 'block';
+            // }
 
             renderDetail(listCart);
 
-            console.log(listCart);
         }
 
         function displayOrderBeforeConvertToJson(transaction) {

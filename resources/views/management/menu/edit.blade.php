@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 @section('title')
-    <title>Dikasir || Menu</title>
+    Menu
 @endsection
 @section('search')
     <a href="{{ route('menus.index') }}" style="text-decoration: none; margin-right: 5px">Menu / </a><span>Edit Menu</span>

@@ -1,7 +1,7 @@
 @extends('auth.layouts.app')
 
 @section('title')
-    <title>Login Dikasir</title>
+    <title>Login {{ config('app.name') }}</title>
 @endsection
 
 @section('content')
@@ -66,7 +66,7 @@
                             </a>
                         </div>
                         <!-- /Logo -->
-                        <h4 class="mb-2 mt-2">Welcome to Dikasir! 👋</h4>
+                        <h4 class="mb-2 mt-2">Welcome to JTI-Merch! 👋</h4>
                         <p class="mb-4">Please sign-in to your account</p>
                         {{-- @if ($errors->any())
                             <div class="alert alert-danger alert-dismissible" role="alert">

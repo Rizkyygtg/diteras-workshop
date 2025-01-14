@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    Dikasir || Transaksi
+    Transaksi
 @endsection
 
 @section('style')

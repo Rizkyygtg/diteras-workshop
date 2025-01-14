@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="shortcut icon" href="{{ url(asset('img/logo-kotak.png')) }}">
-    <title>Dikasir | Nota</title>
+    <title>JTI-Merch | Nota</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
 
@@ -33,12 +33,11 @@
         <div class="d-flex justify-content-between" style="font-size: 11px;">
             <div class="order">
                 <p style="margin-bottom: 1px;">{{ $transaction->id }}</p>
-                <p style="margin-bottom: 1px;">No Meja : {{ $transaction->table->number_table ?? "-" }}</p>
             </div>
             <div class="value">
                 <p style="margin-bottom: 1px; text-align: right;">
                     {{ date('Y-m-d h:m', strtotime(\Carbon\Carbon::now())) }}</p>
-                <p style="margin-bottom: 1px; text-align: right;">Pelayan : Pelayan</p>
+                {{-- <p style="margin-bottom: 1px; text-align: right;">Pelayan : Pelayan</p> --}}
             </div>
         </div>
         <div class="d-flex justify-content-between" style="font-size: 11px;">
@@ -46,7 +45,7 @@
                 <p style="margin-bottom: 1px;">Customer : {{ $transaction->customer_name }}</p>
             </div>
             <div class="value">
-                <p style="margin-bottom: 1px;">Kasir : {{ auth()->user()->name }}</p>
+                {{-- <p style="margin-bottom: 1px;">Kasir : {{ auth()->user()->name }}</p> --}}
             </div>
         </div>
         <hr class="mb-1 mt-0" style="border-top: 2px dotted rgb(0, 0, 0)">
@@ -68,7 +67,7 @@
                             {{ $item->menu->name }}</td>
                         <td style="font-size: 11px; ">{{ $item->qty }}</td>
                         {{-- <td style="font-size: 11px">{{ $item->catatan }}</td> --}}
-                        <td style="font-size: 11px">{{ $item->menu->price }}</td>
+                        <td style="font-size: 11px">{{ number_format($item->menu->harga_jual) }}</td>
                         <td style="font-size: 11px">{{ number_format($item->sub_total) }}</td>
                     </tr>
                 @endforeach

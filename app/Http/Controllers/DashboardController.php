@@ -13,17 +13,16 @@ class DashboardController extends Controller
     public function index()
     {
 
-        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->where('status', 'done')->sum('total_price');
-        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'done')->where('payment_type', 'cash')->sum('total_price');
-        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'done')->where('payment_type', 'qris')->sum('total_price');
-        $totalPrice = Transaction::where('status', 'done')->sum('total_price');
+        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->sum('total_price');
+        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'cash')->sum('total_price');
+        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'qris')->sum('total_price');
+        $totalPrice = Transaction::sum('total_price');
         $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
         $totalProfitToday = $totalPriceToday - $totalSpend;
         $allMonths = range(1, 12);
 
         // Ambil pendapatan per bulan
-        $totalIncomePerMonth = Transaction::where('status', 'done')
-            ->selectRaw('COALESCE(SUM(total_price), 0) as total_income, MONTH(created_at) as month')
+        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price), 0) as total_income, MONTH(created_at) as month')
             ->groupByRaw('MONTH(created_at)')
             ->get();
 
