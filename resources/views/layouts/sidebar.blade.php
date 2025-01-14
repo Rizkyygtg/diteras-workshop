@@ -38,17 +38,17 @@
                 <div data-i18n="kasir">Kasir</div>
             </a>
         </li>
-        <li class="menu-item {{ Request::is('admin/transaksi-luar') ? 'active' : '' }}">
-            <a href="{{ route('kasir') }}" class="menu-link">
+        <li class="menu-item {{ Request::is('admin/konfirmasi-pesanan') ? 'active' : '' }}">
+            <a href="{{ route('konfirmasi-pesanan') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-transfer"></i>
 
-                <div data-i18n="kasir">Konfirmasi Pesanan</div>
+                <div data-i18n="konfirmasi-pesanan">Konfirmasi Pesanan</div>
             </a>
         </li>
-        <li class="menu-item {{ Request::is('admin/transaksi-luar') ? 'active' : '' }}">
-            <a href="{{ route('kasir') }}" class="menu-link">
+        <li class="menu-item {{ Request::is('admin/dapur') ? 'active' : '' }}">
+            <a href="{{ route('dapur') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-restaurant"></i>
-                <div data-i18n="kasir">Dapur</div>
+                <div data-i18n="dapur">Dapur</div>
             </a>
         </li>
 

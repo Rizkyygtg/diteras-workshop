@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Models\Menu;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -29,13 +30,21 @@ class DatabaseSeeder extends Seeder
             'nohp' => '081234567890',
         ]);
 
+        Menu::create([
+            'name' => 'Ayam Goreng',
+            'harga_jual' => 15000,
+            'harga_beli' => 15000,
+            'picture' => '67863a6a38ead.png',
+            'category' => 'tumbler',
+            'status' => 'available',
+
+        ]);
+
         $this->call([
             UserSeeder::class,
             // MenuSeeder::class,
             // TransactionSeeder::class,
             // DetailTransactionSeeder::class
         ]);
-
-        
     }
 }

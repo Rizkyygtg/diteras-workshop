@@ -21,6 +21,8 @@ return new class extends Migration {
                 'cash',
                 'qris'
             ])->nullable();
+            $table->text('alamat')->nullable();
+            $table->integer('nomeja')->nullable();
             $table->enum('tipe_pesanan', ['ditempat', 'diluar'])->default('ditempat');
 
             $table->enum('status', [

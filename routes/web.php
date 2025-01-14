@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KonfirmasiPesananController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\ReportController;
@@ -49,6 +51,14 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::post("/transactions/filter-date", [TransactionController::class, "filterByDate"])->name('filter-date');
         Route::get("/reports", [ReportController::class, "index"])->name('reports.index');
         Route::post("/reports/filter-date", [ReportController::class, "filterByDate"])->name('reports.filter');
+
+        Route::get('/dapur', [DapurController::class, 'index'])->name('dapur');
+        Route::get('/dapur/{transaction}', [DapurController::class, 'detail'])->name('dapur.show');
+        Route::post('/dapur/detail/proses', [DapurController::class, 'prosesMenu'])->name('dapur.proses.menu');
+        Route::post('/dapur/proses', [DapurController::class, 'selesaikanPesanan'])->name('dapur.proses');
+        
+        
+        Route::get('/konfirmasi-pesanan', [KonfirmasiPesananController::class, 'index'])->name('konfirmasi-pesanan');
 
         Route::resource("raws", RawMaterialController::class);
     });

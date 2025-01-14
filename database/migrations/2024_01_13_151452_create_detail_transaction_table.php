@@ -18,8 +18,8 @@ return new class extends Migration {
             // $table->integer('additional_qty')->nullable(true);
             $table->integer('qty');
             $table->integer('sub_total');
-            $table->enum('status', ['diproses', 'selesai'])->default('diproses');
-            $table->boolean('is_canceled')->default(false);
+            $table->enum('status', ['diproses', 'dibatalkan', 'selesai'])->default('diproses');
+            // $table->boolean('is_canceled')->default(false);
             $table->timestamps();
         });
     }
