@@ -38,6 +38,19 @@
                 <div data-i18n="kasir">Kasir</div>
             </a>
         </li>
+        <li class="menu-item {{ Request::is('admin/transaksi-luar') ? 'active' : '' }}">
+            <a href="{{ route('kasir') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-transfer"></i>
+
+                <div data-i18n="kasir">Konfirmasi Pesanan</div>
+            </a>
+        </li>
+        <li class="menu-item {{ Request::is('admin/transaksi-luar') ? 'active' : '' }}">
+            <a href="{{ route('kasir') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-restaurant"></i>
+                <div data-i18n="kasir">Dapur</div>
+            </a>
+        </li>
 
 
         @if (auth()->user()->role == 'admin')

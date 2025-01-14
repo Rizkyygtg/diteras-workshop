@@ -11,11 +11,12 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['waiter', 'admin', 'cashier', 'chef']);
+            $table->enum('role', ['admin', 'cashier', 'customer', 'kurir'])->default('admin');
+            $table->string('nohp')->nullable();
             $table->string('token')->nullable();
             $table->string('fcm_token')->nullable();
             $table->string('profile_picture')->default('default.png');

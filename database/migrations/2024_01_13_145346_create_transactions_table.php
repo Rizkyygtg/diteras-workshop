@@ -15,22 +15,21 @@ return new class extends Migration {
             $table->bigInteger('total_price')->default(0);
             $table->bigInteger('total_pay')->default(0);
             $table->bigInteger('total_return')->default(0);
-            // $table->enum('status_pesanan', [
-            //     '1',
-            //     '2',
-            //     '3',
-            // ]);
-            // $table->foreignUuid('waiter_id')->nullable()->references('id')->on('users')->onDelete('set null')->cascadeOnUpdate();
-            $table->string('customer_name');
-            // $table->foreignUuid('table_id')->nullable()->references('id')->on('tables')->onDelete('set null')->cascadeOnUpdate();
-            // $table->enum('status', [
-            //     'wait',
-            //     'done'
-            // ]);
+            $table->string('customer_name')->nullable();
+            $table->foreignId('customer_id')->nullable()->references('id')->on('users')->cascadeOnUpdate()->cascadeOnUpdate();
             $table->enum('payment_type', [
                 'cash',
                 'qris'
             ])->nullable();
+            $table->enum('tipe_pesanan', ['ditempat', 'diluar'])->default('ditempat');
+
+            $table->enum('status', [
+                'menunggu',
+                'diproses',
+                'dikirim',
+                'selesai',
+            ])->nullable();
+
             $table->timestamps();
         });
     }

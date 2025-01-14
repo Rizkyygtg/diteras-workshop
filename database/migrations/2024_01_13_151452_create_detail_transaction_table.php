@@ -15,15 +15,11 @@ return new class extends Migration {
             $table->foreignUuid('menu_id')->references('id')->on('menus')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('transaction_id')->nullable(false);
             $table->foreign('transaction_id')->references('id')->on('transactions')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->integer('additional_qty')->nullable(true);
+            // $table->integer('additional_qty')->nullable(true);
             $table->integer('qty');
             $table->integer('sub_total');
-            // $table->enum('status', [
-            //     'ordered',
-            //     'waiting_for_cooking',
-            //     'cook',
-            //     'served'
-            // ]);
+            $table->enum('status', ['diproses', 'selesai'])->default('diproses');
+            $table->boolean('is_canceled')->default(false);
             $table->timestamps();
         });
     }
