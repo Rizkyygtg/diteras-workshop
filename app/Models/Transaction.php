@@ -16,11 +16,12 @@ class Transaction extends Model
         'status',
         'total_price',
         'total_pay',
-        'status_pesanan',
+        'status',
         'waiter_id',
         'table_id',
         'total_return',
         'customer_name',
+        'customer_id',
         'payment_type'
     ];
 

@@ -68,7 +68,7 @@ class TransactionController extends Controller
             $transaction->id = $idTr;
             $transaction->total_pay = $totalPay;
             $transaction->total_price = $totalPrice;
-            $transaction->total_return = $totalPay - $totalPrice;
+            $transaction->kembalian = $totalPay - $totalPrice;
 
             $transaction->customer_name = $request->customer;
             $transaction->payment_type = $request->input('payment_type');

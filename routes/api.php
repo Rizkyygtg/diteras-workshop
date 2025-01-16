@@ -4,6 +4,7 @@ use App\Http\Controllers\API\ApiAuthController;
 use App\Http\Controllers\API\ApiMenuController;
 use App\Http\Controllers\API\ApiTransaksiController;
 use App\Http\Controllers\API\ConfirmTransactionController;
+use App\Http\Controllers\API\MobileTransaction;
 use App\Http\Controllers\API\TransactionController as APITransactionController;
 use App\Http\Controllers\TestApiController;
 use Illuminate\Http\Request;
@@ -44,6 +45,19 @@ Route::prefix('/v1/transaction')->group(function () {
     // waiter
     Route::post('/', [ApiTransaksiController::class, 'processOrder']);
 
+    // Trasaction mobile
+    Route::post('/transaksiCustomer', [MobileTransaction::class, 'transaksiCustomer']);
+    Route::post('/OnlineDitempat', [MobileTransaction::class, 'transaksiCustomerOnlineDiTempat']);
+
+    // Retrieve transactions in status customer
+    Route::get('/menunggu', [MobileTransaction::class, 'pesananMenunggu']);
+    Route::get('/diproses', [MobileTransaction::class, 'pesananDiproses']);
+    Route::get('/dikirim', [MobileTransaction::class, 'pesananDikirim']);
+    Route::get('/selesai', [MobileTransaction::class, 'pesananSelesai']);
+
+    // konfirm order customer
+    Route::post('/konfirmasiOrder', [MobileTransaction::class, 'konfirmasiOrder']);
+
     // Retrieve transactions in waiting status
     Route::get('/getTransaction', [ApiTransaksiController::class, 'pesananDiproses']);
 
@@ -54,6 +68,9 @@ Route::prefix('/v1/transaction')->group(function () {
     // Button Confirm 
     Route::post('/confirmToCookAndServed', [ConfirmTransactionController::class, 'prosesPesanan']);
 });
+
+// cancelled transaction
+Route::post('/cancelled/transaksi', [MobileTransaction::class, 'cancelledTransaksi']);
 
 Route::prefix('/v1/menu')->group(function () {
     // List Category of Product;
