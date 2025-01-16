@@ -11,12 +11,32 @@ use Carbon\Carbon;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Middleware\ApiKeyMiddleware;
+use Illuminate\Support\Facades\Validator;
 
 class ConfirmTransactionController extends Controller
 {
     public function __construct()
     {
         $this->middleware(ApiKeyMiddleware::class);
+    }
+
+    public function prosesKurir(Request $request)
+    {
+        $validation = Validator::make($request->all(), [
+            'id_transaction' => 'required|exists:transactions,id',
+            'id_kurir' => 'required|exists:users,id',
+        ]);
+
+        if ($validation->fails()) {
+            return $this->sendMassage($validation->errors()->first(), 400, false);
+        }
+
+        $transaction = Transaction::find($request->id_transaction);
+        $transaction->status = 'selesai';
+        $transaction->kurir_id = $request->id_kurir;
+        $transaction->save();
+
+        return $this->sendMassage('Pesanan berhasil diproses', 200, true);
     }
 
     public function prosesPesanan(Request $request)
