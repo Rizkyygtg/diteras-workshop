@@ -59,6 +59,7 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         
         
         Route::get('/konfirmasi-pesanan', [KonfirmasiPesananController::class, 'index'])->name('konfirmasi-pesanan');
+        Route::post('/konfirmasi-pesanan/proses', [KonfirmasiPesananController::class, 'proses'])->name('konfirmasi-pesanan.proses');
 
         Route::resource("raws", RawMaterialController::class);
     });

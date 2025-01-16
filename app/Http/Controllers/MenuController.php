@@ -35,7 +35,7 @@ class MenuController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'harga_jual' => 'required|numeric',
-            'harga_beli' => 'required|numeric',
+            // 'harga_beli' => 'required|numeric',
             'category' => 'required',
             'picture' => 'required|file|max:2048', // Max size in kilobytes (2 MB = 2048 KB)
         ]);
@@ -123,7 +123,7 @@ class MenuController extends Controller
                 $this->validate($request, [
                     'name' => 'required',
                     'harga_jual' => 'required|numeric',
-                    'harga_beli' => 'required|numeric',
+                    // 'harga_beli' => 'required|numeric',
                     'category' => 'required',
                     'status' => 'required'
                 ]);

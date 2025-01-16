@@ -33,9 +33,9 @@ class DatabaseSeeder extends Seeder
         Menu::create([
             'name' => 'Ayam Goreng',
             'harga_jual' => 15000,
-            'harga_beli' => 15000,
+            // 'harga_beli' => 15000,
             'picture' => '67863a6a38ead.png',
-            'category' => 'tumbler',
+            'category' => 'rice',
             'status' => 'available',
 
         ]);

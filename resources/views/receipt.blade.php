@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="shortcut icon" href="{{ url(asset('img/logo-kotak.png')) }}">
-    <title>JTI-Merch | Nota</title>
+    <title>{{ config('app.name') }} | Nota</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
 
@@ -26,7 +26,7 @@
 <body style="width: 250px">
     <div class="container">
         <div class="identitas">
-            <img src="{{ url(asset('/assets/img/logo.png')) }}" alt="Logo Dikasir" class="mx-auto d-block"
+            <img src="{{ url(asset('/assets/img/logoo.png')) }}" alt="Logo Dikasir" class="mx-auto d-block"
                 width="80">
         </div>
         <hr style="border-top: 2px dotted rgb(0, 0, 0)" class="mb-0">
@@ -45,7 +45,7 @@
                 <p style="margin-bottom: 1px;">Customer : {{ $transaction->customer_name }}</p>
             </div>
             <div class="value">
-                {{-- <p style="margin-bottom: 1px;">Kasir : {{ auth()->user()->name }}</p> --}}
+                <p style="margin-bottom: 1px;">No Meja : {{ $transaction->nomeja }}</p>
             </div>
         </div>
         <hr class="mb-1 mt-0" style="border-top: 2px dotted rgb(0, 0, 0)">

@@ -80,7 +80,7 @@
                                 <th>Nama Menu</th>
                                 <th>Foto</th>
                                 <th>Harga Jual</th>
-                                <th>Harga Beli</th>
+                                {{-- <th>Harga Beli</th> --}}
                                 <th>Jumlah</th>
                                 <th>Sub Total</th>
                                 <th>Status</th>
@@ -109,7 +109,7 @@
                                             style="height: 50px" alt=""></td>
 
                                     <td>Rp.{{ number_format($item->Menu->harga_jual) }}</td>
-                                    <td>Rp.{{ number_format($item->Menu->harga_beli) }}</td>
+                                    {{-- <td>Rp.{{ number_format($item->Menu->harga_beli) }}</td> --}}
                                     <td>{{ $item->qty }}</td>
                                     <td>Rp.{{ number_format($item->sub_total) }}</td>
                                     <td><span class="badge bg-label-primary">Selesai</span></td>
@@ -135,11 +135,11 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="10" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
                             </tr>
                             <tr>
-                                <td colspan="10" style="text-align: right;">Total Keuntungan : </td>
+                                <td colspan="9" style="text-align: right;">Total Keuntungan : </td>
                                 <td>Rp.{{ number_format($keuntungan) }}</td>
                             </tr>
                             <tr>
@@ -148,7 +148,7 @@
                                 <th>Nama Menu</th>
                                 <th>Foto</th>
                                 <th>Harga Jual</th>
-                                <th>Harga Beli</th>
+                                {{-- <th>Harga Beli</th> --}}
                                 <th>Jumlah</th>
                                 <th>Sub Total</th>
                                 <th>Status</th>

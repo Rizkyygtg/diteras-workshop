@@ -14,20 +14,27 @@
         <div class="col-lg-12 mb-4 order-0">
             <div class="card">
                 <div class="d-flex align-items-end row">
-                    <div class="col-sm-7">
+                    <div class="col-sm-12">
                         <div class="card-body">
                             <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price) }} 💸
                             </h5>
-                            <div class="d-flex gap-5 flex-wrap mb-4">
+                            <div class="d-flex gap-md-5 flex-wrap">
+                                <p class="card-title">Total Bayar : Rp. {{ number_format($transaction->total_pay) }}</p>
+                                <p class="card-title">Total Kembalian : Rp.
+                                    {{ number_format($transaction->total_return) }}</p>
+                            </div>
+
+                            <div class="d-flex gap-md-5 flex-wrap">
                                 <p class="">
-                                    Status Transaksi : <span class="badge bg-label-primary">Selesai</span>
+                                    Status Transaksi : <span
+                                        class="badge bg-label-primary">{{ $transaction->status }}</span>
                                 </p>
                                 <p class="">
                                     {{ $transaction->tipe_pesanan == 'ditempat' ? 'No Meja' : 'Alamat' }} : <span
                                         class="badge bg-label-danger">{{ $transaction->tipe_pesanan == 'ditempat' ? '7' : 'Gedung TI' }}</span>
                                 </p>
                             </div>
-                            <div class="d-flex flex-wrap gap-2">
+                            <div class="d-flex flex-wrap gap-2 mt-4">
                                 <a href="{{ route('receipt', ['transactionId' => $transaction->id]) }}" target="_blank"
                                     class="btn btn-sm btn-outline-primary">Cetak Ulang Struk</a>
                                 <form action="{{ route('dapur.proses') }}" method="post">
@@ -56,7 +63,7 @@
                                 <th>Nama Menu</th>
                                 <th>Foto</th>
                                 <th>Harga Jual</th>
-                                <th>Harga Beli</th>
+                                {{-- <th>Harga Beli</th> --}}
                                 <th>Jumlah</th>
                                 <th>Sub Total</th>
                                 <th>Status</th>
@@ -80,7 +87,7 @@
                                             alt="" srcset="">
                                     </td>
                                     <td>{{ number_format($item->menu->harga_jual) }}</td>
-                                    <td>{{ number_format($item->menu->harga_beli) }}</td>
+                                    {{-- <td>{{ number_format($item->menu->harga_beli) }}</td> --}}
                                     <td>{{ $item->qty }}</td>
                                     <td><span
                                             class="badge bg-label-success text-black">Rp.{{ number_format($item->sub_total) }}</span>
@@ -107,7 +114,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <th colspan="8" style="text-align: right">Total :</th>
+                                <th colspan="7" style="text-align: right">Total :</th>
                                 <th>Rp. {{ number_format($transaction->total_price) }}</th>
 
                             </tr>

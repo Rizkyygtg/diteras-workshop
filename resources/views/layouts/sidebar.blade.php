@@ -5,12 +5,12 @@
 </style>
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
-        <a href="index.html" class="app-brand-link">
-            <span class="app-brand-logo demo">
-                <img src="{{ asset('assets/img/logo.png') }}" height="70px" alt="">
+        <a style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-items: center" href="#" class="app-brand-link d-flex align-items-center justify-content">
+            <span style="" class="app-brand-logo demo w-full">
+                <img src="{{ asset('assets/img/logoo.png') }}" height="70px" alt="">
 
             </span>
-            <span class="app-brand-text demo menu-text fw-bolder ms-2">JTI-Merch</span>
+            {{-- <span class="app-brand-text demo menu-text fw-bolder ms-2">D-Teras</span> --}}
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">

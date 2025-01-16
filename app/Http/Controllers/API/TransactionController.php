@@ -46,6 +46,7 @@ class TransactionController extends Controller
 
     public function transactionPay(Request $request)
     {
+        // return $request->all();
         $this->validate($request, [
             'total_price' => 'required|numeric',
             'total_pay' => 'required|numeric',
@@ -69,6 +70,7 @@ class TransactionController extends Controller
             $transaction->total_pay = $totalPay;
             $transaction->total_price = $totalPrice;
             $transaction->total_return = $totalPay - $totalPrice;
+            $transaction->nomeja = $request->nomeja;
 
             $transaction->customer_name = $request->customer;
             $transaction->payment_type = $request->input('payment_type');

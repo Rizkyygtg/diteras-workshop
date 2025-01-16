@@ -11,7 +11,9 @@ class ReportController extends Controller
     //
     public function index()
     {
-        $detailTransactions = DetailTransaction::with('transaction', 'Menu')->get();
+        $detailTransactions = DetailTransaction::with('transaction', 'Menu')->whereHas('transaction', function($query){
+            $query->where('status', 'selesai');
+        })->get();
 
         // return "aaaa";
 
@@ -32,10 +34,15 @@ class ReportController extends Controller
 
         $detailTransactionsQuery = DetailTransaction::with('transaction', 'Menu')
             ->whereDate('created_at', '>=', $from)
+            ->whereHas('transaction', function($query){
+                $query->where('status', 'selesai');
+            })
             ->whereDate('created_at', '<=', $to);
 
         if ($paymentType != 'all') {
-            $detailTransactionsQuery->whereHas('transaction', function ($query) use ($paymentType) {
+            $detailTransactionsQuery->whereHas('transaction', function($query){
+                $query->where('status', 'selesai');
+            })->whereHas('transaction', function ($query) use ($paymentType) {
                 $query->where('payment_type', $paymentType);
             });
         }
