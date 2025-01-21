@@ -40,6 +40,13 @@ class DatabaseSeeder extends Seeder
             'role' => 'customer',
             'nohp' => '081234567890',
         ]);
+        User::create([
+            'name' => 'Kurir',
+            'email' => 'kurir@gmail.com',
+            'password' => bcrypt('rahasia'),
+            'role' => 'kurir',
+            'nohp' => '081234567890',
+        ]);
 
         Menu::create([
             'name' => 'Ayam Goreng',
