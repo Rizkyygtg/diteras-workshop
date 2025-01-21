@@ -16,7 +16,7 @@ class ApiMenuController extends Controller
 
     public function product(Request $request)
     {
-        $product = Menu::select('id', 'name', 'price', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('type', 'siap saji')
+        $product = Menu::select('id', 'name', 'harga_jual', 'picture', 'status', 'category', 'created_at', 'updated_at')->where('status', 'available')
             ->where('status', 'available')
             ->get()
             ->toArray();

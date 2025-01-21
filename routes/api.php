@@ -4,6 +4,7 @@ use App\Http\Controllers\API\ApiAuthController;
 use App\Http\Controllers\API\ApiMenuController;
 use App\Http\Controllers\API\ApiTransaksiController;
 use App\Http\Controllers\API\ConfirmTransactionController;
+use App\Http\Controllers\API\MobileTransaction;
 use App\Http\Controllers\API\TransactionController as APITransactionController;
 use App\Http\Controllers\TestApiController;
 use Illuminate\Http\Request;
@@ -44,8 +45,28 @@ Route::prefix('/v1/transaction')->group(function () {
     // waiter
     Route::post('/', [ApiTransaksiController::class, 'processOrder']);
 
+    // Trasaction mobile
+    Route::post('/transaksiCustomer', [MobileTransaction::class, 'transaksiCustomer']);
+    Route::post('/OnlineDitempat', [MobileTransaction::class, 'transaksiCustomerOnlineDiTempat']);
+
+    // Button Request Transaksi terbaru
+    Route::post('/kodeTrToQrCode', [MobileTransaction::class, 'selectKodeTr']);
+
+    // Retrieve transactions in status customer
+    Route::get('/menunggu', [MobileTransaction::class, 'pesananMenunggu']);
+    Route::get('/diproses', [MobileTransaction::class, 'pesananDiproses']);
+    Route::get('/dikirim', [MobileTransaction::class, 'pesananDikirim']);
+    Route::get('/selesai', [MobileTransaction::class, 'pesananSelesai']);
+    Route::get('/konfirmasi', [MobileTransaction::class, 'pesananKonfirmasi']);
+
+    // konfirm order kurir
+    Route::post('/konfirmasiOrderKurir', [MobileTransaction::class, 'prosesKurir']);
+
     // Retrieve transactions in waiting status
     Route::get('/getTransaction', [ApiTransaksiController::class, 'pesananDiproses']);
+
+    // get biaya kurir 
+    Route::get('/customer/biayaKurir', [APITransactionController::class, 'getBiayaKurir']);
 
     // Retrieve transactions 
     Route::get('/getWaitingCooking', [ConfirmTransactionController::class, 'pesananMemasak']);
@@ -54,6 +75,9 @@ Route::prefix('/v1/transaction')->group(function () {
     // Button Confirm 
     Route::post('/confirmToCookAndServed', [ConfirmTransactionController::class, 'prosesPesanan']);
 });
+
+// cancelled transaction
+Route::post('/cancelled/transaksi', [MobileTransaction::class, 'cancelledTransaksi']);
 
 Route::prefix('/v1/menu')->group(function () {
     // List Category of Product;

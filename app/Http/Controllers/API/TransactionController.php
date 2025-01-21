@@ -127,4 +127,21 @@ class TransactionController extends Controller
         }
         throw new BadRequestException("Ops , please insert status");
     }
+
+    public function getBiayaKurir()
+    {
+        // $kurir = Kurir::first();
+        $kurir = (object) [
+            'total_biaya_kurir' => [
+                'biayaRendah' => 1000,
+                'biayaSedang' => 4000,
+                'biayaTinggi' => 7000
+            ]
+        ];
+        return response()->json([
+            'data' => $kurir->total_biaya_kurir,
+            'message' => 'success fetch data',
+            'code' => 200
+        ], 200);
+    }
 }
