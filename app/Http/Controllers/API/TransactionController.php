@@ -46,6 +46,7 @@ class TransactionController extends Controller
 
     public function transactionPay(Request $request)
     {
+        // return $request->all();
         $this->validate($request, [
             'total_price' => 'required|numeric',
             'total_pay' => 'required|numeric',
@@ -68,7 +69,8 @@ class TransactionController extends Controller
             $transaction->id = $idTr;
             $transaction->total_pay = $totalPay;
             $transaction->total_price = $totalPrice;
-            $transaction->kembalian = $totalPay - $totalPrice;
+            $transaction->total_return = $totalPay - $totalPrice;
+            $transaction->nomeja = $request->nomeja;
 
             $transaction->customer_name = $request->customer;
             $transaction->payment_type = $request->input('payment_type');
@@ -124,5 +126,22 @@ class TransactionController extends Controller
             return Helper::successResponse($detailTransaction, "success fetch data", 200, true);
         }
         throw new BadRequestException("Ops , please insert status");
+    }
+
+    public function getBiayaKurir()
+    {
+        // $kurir = Kurir::first();
+        $kurir = (object) [
+            'total_biaya_kurir' => [
+                'biayaRendah' => 1000,
+                'biayaSedang' => 4000,
+                'biayaTinggi' => 7000
+            ]
+        ];
+        return response()->json([
+            'data' => $kurir->total_biaya_kurir,
+            'message' => 'success fetch data',
+            'code' => 200
+        ], 200);
     }
 }

@@ -56,7 +56,7 @@
                                 value="{{ old('harga_jual', $menu->harga_jual) }}" />
                         </div>
                     </div>
-                    <div class="mb-3">
+                    {{-- <div class="mb-3">
                         <label class="form-label" for="basic-icon-default-company">Harga Beli</label>
                         <div class="input-group input-group-merge">
                             <span id="basic-icon-default-company2" class="input-group-text"><i
@@ -65,19 +65,21 @@
                                 aria-label="ACME Inc." aria-describedby="basic-icon-default-company2" name="harga_beli"
                                 value="{{ old('harga_beli', $menu->harga_beli) }}" />
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="mb-3">
                         <label for="defaultSelect" class="form-label">Kategori</label>
                         <select id="defaultSelect" class="form-select" name="category">
                             <option value="">Pilih Kategori Menu</option>
-                            <option value="tumbler" @if ($menu->category == 'tumbler') selected @endif>Tumbler</option>
-                            <option value="totebag" @if ($menu->category == 'totebag') selected @endif>Totebag</option>
-                            <option value="gelas" @if ($menu->category == 'gelas') selected @endif>Gelas</option>
-                            <option value="pulpen" @if ($menu->category == 'pulpen') selected @endif>Pulpen</option>
-                            <option value="kaos" @if ($menu->category == 'kaos') selected @endif>Kaos</option>
-                            <option value="sticker" @if ($menu->category == 'sticker') selected @endif>Sticker</option>
-                            <option value="gantungan" @if ($menu->category == 'gantungan') selected @endif>Gantungan</option>
-                            <option value="lainnya" @if ($menu->category == 'lainnya') selected @endif>Lainnya</option>
+                            <option value="coffee" @if ($menu->category == 'coffee') selected @endif>Coffee</option>
+                            <option value="milk" @if ($menu->category == 'milk') selected @endif>Milk</option>
+                            <option value="non coffee" @if ($menu->category == 'non coffee') selected @endif>Non Coffee</option>
+                            <option value="pastry" @if ($menu->category == 'pastry') selected @endif>Pastry</option>
+                            <option value="rice" @if ($menu->category == 'rice') selected @endif>Rice</option>
+                            <option value="indomie" @if ($menu->category == 'indomie') selected @endif>Indomie</option>
+                            <option value="noodle kolagen" @if ($menu->category == 'noodle kolagen') selected @endif>Noodle Kolagen</option>
+                            <option value="noodle mala" @if ($menu->category == 'noodle mala') selected @endif>Noodle Mala</option>
+                            <option value="noodle chili oil" @if ($menu->category == 'noodle chili oil') selected @endif>Noodle Chili Oil</option>
+                            <option value="snack" @if ($menu->category == 'snack') selected @endif>Snack</option>
                         </select>
                     </div>
                     {{-- <div class="mb-3">

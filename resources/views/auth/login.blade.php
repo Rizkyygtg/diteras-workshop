@@ -60,13 +60,13 @@
                                             </g>
                                         </g>
                                     </svg> --}}
-                                    <img src="{{ asset('assets/img/logo.png') }}" height="100px" alt="">
+                                    <img src="{{ asset('assets/img/logoo.png') }}" height="100px" alt="">
                                 </span>
                                 {{-- <span class="app-brand-text demo text-body fw-bolder">Dikasir</span> --}}
                             </a>
                         </div>
                         <!-- /Logo -->
-                        <h4 class="mb-2 mt-2">Welcome to JTI-Merch! 👋</h4>
+                        <h4 class="mb-2 mt-2">Welcome to DiTeras! 👋</h4>
                         <p class="mb-4">Please sign-in to your account</p>
                         {{-- @if ($errors->any())
                             <div class="alert alert-danger alert-dismissible" role="alert">

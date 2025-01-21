@@ -9,6 +9,7 @@ use App\Http\Middleware\ApiKeyMiddleware;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Carbon;
 use App\Models\Transaction;
+use Illuminate\Support\Facades\Validator;
 
 class MobileTransaction extends Controller
 {
@@ -52,8 +53,8 @@ class MobileTransaction extends Controller
             $Transaksi->total_pay = $dataDetailOrderan['total_bayar'];
             $Transaksi->total_price = $dataDetailOrderan['total_harga'];
             $Transaksi->total_return = $dataDetailOrderan['kembalian'];
-            $Transaksi->tipe_pesanan = 'ditempat';
-            $Transaksi->status = 'diproses';
+            $Transaksi->tipe_pesanan = 'diluar';
+            $Transaksi->status = 'menunggu';
             $Transaksi->payment_type = $dataDetailOrderan['model_pembayaran'];
             $Transaksi->save();
             // $Transaksi->status_konfirm = "1";
@@ -97,6 +98,126 @@ class MobileTransaction extends Controller
             //throw $th;
             return $this->sendMassage($th->getMessage(), 500, false);
         }
+    }
+
+    public function transaksiCustomerOnlineDiTempat(Request $request)
+    {
+
+        try {
+            $now = Carbon::now();
+            // $threePM = $now->copy()->setHour(15)->setMinute(0)->setSecond(0);
+            // if ($now->isAfter($threePM)) {
+            //     return response()->json("Batas Pelayanan Transaksi adalah Jam 7 pagi hingga Jam 3 sore", 400);
+            // }
+
+            $dataDetailOrderan = $request->detail_orderan;
+            $dataOrderan = $request->orderan;
+            $token = $request->bearerToken();
+            // return $token;
+            $user = User::where('token', $token)->first();
+            $customer_id = $user->id;
+            $customer_name = $user->name;
+            $alamat = $user->alamat;
+
+            // $totalOngkir = Kurir::select('total_biaya_kurir')->where('id_kurir', 3219)->first();
+
+            $today = Carbon::now();
+
+            $idTr = "TRK" . rand(10000000, 99999999);
+
+            $Transaksi = new Transaction();
+            $Transaksi->id = $idTr;
+            $Transaksi->customer_id = $customer_id;
+            $Transaksi->customer_name = $customer_name;
+            $Transaksi->alamat = $alamat;
+            $Transaksi->total_pay = 0;
+            $Transaksi->total_price = $dataDetailOrderan['total_harga'];
+            $Transaksi->total_return = 0;
+            $Transaksi->tipe_pesanan = 'ditempat';
+            $Transaksi->status = 'menunggu';
+            $Transaksi->payment_type = $dataDetailOrderan['model_pembayaran'];
+            $Transaksi->save();
+            // $Transaksi->status_konfirm = "1";
+            // $Transaksi->status_pesanan = "1";
+            // $Transaksi->tanggal = $today;
+
+            // $Transaksi->id_kurir = $dataDetailOrderan['id_kurir'];
+            // $Transaksi->status_pengiriman = "proses";
+
+            // $Transaksi->bukti_pengiriman = $dataDetailOrderan['bukti_pengiriman'];
+            // $Transaksi->no_meja = 0;
+            // $Transaksi->total_biaya_kurir = $totalOngkir->total_biaya_kurir; // set 300 pada setiap 1 transaksi online
+            // $Transaksi->expired_at = now()->addMinutes(1);
+
+            foreach ($dataOrderan as $key => $value) {
+                // $kantinMenu = Menu::find($value['kode_menu']);
+                // $userKantin = User::with('Kantin')->where('id_kantin', $kantinMenu->id_kantin)->first();
+
+                $detail = new DetailTransaction;
+                $detail->transaction_id = $Transaksi->id;
+                $detail->menu_id = $value['kode_menu'];
+                $detail->qty = $value['qty_barang'];
+                $detail->sub_total = $value['total_harga_barang'];
+                $detail->status = 'diproses';
+                $detail->save();
+                // $hargaPokokMenu = Menu::where('id_menu', $value['kode_menu'])->first();
+                // $detail->subtotal_hargapokok = $hargaPokokMenu->harga_pokok * $value['qty_barang'];
+                // $detail->catatan = $value['catatan'];
+                // $this->service->sendNotifToSpesidicToken(
+                //     $userKantin->token_fcm,
+                //     Notification::create('Pesanan Baru', 'Ada Pesanan Baru nih')
+                //     ,
+                //     [
+                //         'detail' => $detail
+                //     ]
+                // );
+            }
+            // send message to customer
+            return $this->sendMassage("Data berhasil di tambahkan", 200, true);
+        } catch (\Throwable $th) {
+            //throw $th;
+            return $this->sendMassage($th->getMessage(), 500, false);
+        }
+    }
+
+    public function selectKodeTr(Request $request)
+    {
+        $token = $request->bearerToken();
+        $user = User::where('token', $token)->first();
+
+        if (!$user) {
+            return $this->sendMassage('Token tidak valid', 401, false);
+        }
+
+        $getKodeTransaksi = Transaction::select('id')->where('customer_id', $user->id)->where('tipe_pesanan', "ditempat")->orderBy('created_at', 'desc')
+            ->first();
+
+        // return $this->sendMassage($getKodeTransaksi, 200, true);
+
+        if (isset($getKodeTransaksi)) {
+            return $this->sendMassage($getKodeTransaksi->id, 200, true);
+        } else {
+            return $this->sendMassage([], 400, false);
+        }
+    }
+
+    public function prosesKurir(Request $request)
+    {
+        $validation = Validator::make($request->all(), [
+            'id_transaction' => 'required|exists:transactions,id',
+            'id_kurir' => 'required|exists:users,id',
+        ]);
+
+        if ($validation->fails()) {
+            return $this->sendMassage($validation->errors()->first(), 400, false);
+        }
+
+        $transaction = Transaction::find($request->id_transaction);
+        $transaction->status = 'selesai';
+        $transaction->kurir_id = $request->id_kurir;
+        $transaction->save();
+
+        return $this->sendMassage('Pesanan berhasil diproses', 200, true);
     }
 
     public function pesananMenunggu(Request $request)
@@ -393,6 +514,42 @@ class MobileTransaction extends Controller
 
         return response()->json([
             'data' => $formattedTransactions,
+            'code' => 200,
+            'status' => true
+        ]);
+    }
+
+    public function pesananKonfirmasi(Request $request)
+    {
+        $token = $request->bearerToken();
+        $user = User::where('token', $token)->first();
+
+        if (!$user) {
+            return response()->json([
+                'data' => null,
+                'code' => 401,
+                'status' => false
+            ]);
+        }
+
+        // return $user;
+        $transactions = Transaction::with(['detailTransaction.menu', 'customer'])
+            ->where('kurir_id', $user->id)
+            ->where('status', 'dikirim')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        if ($transactions->isEmpty()) {
+            return response()->json([
+                'data' => [],
+                'code' => 200,
+                'status' => true
+            ]);
+        }
+
+        // 
+        return response()->json([
+            'data' => $transactions,
             'code' => 200,
             'status' => true
         ]);

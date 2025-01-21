@@ -24,7 +24,7 @@ class TransactionController extends Controller
     public function index()
     {
         //
-        $transactions = Transaction::all();
+        $transactions = Transaction::where('status', 'selesai')->get();
 
         return view('financials.transaction.index', ['transactions' => $transactions]);
     }
@@ -91,6 +91,7 @@ class TransactionController extends Controller
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
         $transactions = Transaction::whereDate('created_at', '>=', $from)
             ->whereDate('created_at', '<=', $to)
+            ->where('status', 'selesai')
             ->get();
 
         if (sizeof($transactions) == 0) {
@@ -140,7 +141,8 @@ class TransactionController extends Controller
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
         $paymentType = $request->input('payment_type');
         $transactions = Transaction::whereDate('created_at', '>=', $from)
-            ->whereDate('created_at', '<=', $to);
+            ->whereDate('created_at', '<=', $to)
+            ->where('status', 'selesai');
 
         if ($paymentType !== 'all') {
             $transactions->where('payment_type', $paymentType);
@@ -174,7 +176,7 @@ class TransactionController extends Controller
     public function show(string $id)
     {
         //
-        $transaction = Transaction::where('id', $id)->with('detailTransaction', 'detailTransaction.menu')->first();
+        $transaction = Transaction::where('id', $id)->where('status', 'selesai')->with('detailTransaction', 'detailTransaction.menu')->first();
 
         return view('financials.transaction.detail', ['transaction' => $transaction]);
     }

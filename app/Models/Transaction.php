@@ -11,25 +11,31 @@ class Transaction extends Model
     use HasFactory;
 
 
-    protected $fillable = [
-        'id',
-        'status',
-        'total_price',
-        'total_pay',
-        'status',
-        'waiter_id',
-        'table_id',
-        'total_return',
-        'customer_name',
-        'customer_id',
-        'payment_type'
-    ];
+    // protected $fillable = [
+    //     'id',
+    //     'status',
+    //     'total_price',
+    //     'total_pay',
+    //     'status_pesanan',
+    //     'waiter_id',
+    //     'table_id',
+    //     'total_return',
+    //     'customer_name',
+    //     'payment_type'
+    // ];
+
+    protected $guarded = [];
 
     public $incrementing = false;
 
     public function table()
     {
         return $this->belongsTo(Table::class, 'table_id');
+    }
+
+    public function customer()
+    {
+        return $this->belongsTo(User::class, 'customer_id', 'id');
     }
 
     public function waiter()

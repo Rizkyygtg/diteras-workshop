@@ -31,7 +31,7 @@ Menu
                                 <th>Kategori</th>
                                 {{-- <th>Tipe Menu</th> --}}
                                 <th>Harga Jual</th>
-                                <th>Harga Beli</th>
+                                {{-- <th>Harga Beli</th> --}}
                                 <th>Status Stok</th>
                                 <th>Foto</th>
                                 <th>Aksi</th>
@@ -44,7 +44,7 @@ Menu
                                     <td>{{ $item->name }}</td>
                                     <td>{{ $item->category }}</td>
                                     <td>{{ number_format($item->harga_jual) }}</td>
-                                    <td>{{ number_format($item->harga_beli) }}</td>
+                                    {{-- <td>{{ number_format($item->harga_beli) }}</td> --}}
                                     <td>
                                         @if ($item->status == 'available')
                                             <span class="badge text-bg-success">Tersedia</span>
@@ -74,7 +74,7 @@ Menu
                                 <th>Nama</th>
                                 <th>Kategori</th>
                                 <th>Harga Jual</th>
-                                <th>Harga Beli</th>
+                                {{-- <th>Harga Beli</th> --}}
                                 <th>Status Stok</th>
                                 <th>Foto</th>
                                 <th>Aksi</th>
@@ -109,23 +109,25 @@ Menu
                                     <input type="number" class="form-control" id="basic-default-fullname"
                                         placeholder="Masukkan disini" name="harga_jual" />
                                 </div>
-                                <div class="mb-3">
+                                {{-- <div class="mb-3">
                                     <label class="form-label" for="basic-default-fullname">Harga Beli</label>
                                     <input type="number" class="form-control" id="basic-default-fullname"
                                         placeholder="Masukkan disini" name="harga_beli" />
-                                </div>
+                                </div> --}}
                                 <div class="mb-3">
                                     <label for="defaultSelect" class="form-label">Kategori</label>
                                     <select id="defaultSelect" class="form-select" name="category">
                                         <option value="">Kategori</option>
-                                        <option value="tumbler">Tumbler</option>
-                                        <option value="totebag">Totebag</option>
-                                        <option value="gelas">Gelas</option>
-                                        <option value="pulpen">Pulpen</option>
-                                        <option value="kaos">Kaos</option>
-                                        <option value="sticker">Sticker</option>
-                                        <option value="gantungan">Gantungan</option>
-                                        <option value="lainnya">Lainnya</option>
+                                        <option value="coffee">Coffee</option>
+                                        <option value="milk">Milk</option>
+                                        <option value="non coffee">Non Coffee</option>
+                                        <option value="pastry">Pastry</option>
+                                        <option value="rice">Rice</option>
+                                        <option value="indomie">Indomie</option>
+                                        <option value="noodle kolagen">Noodle Kolagen</option>
+                                        <option value="noodle mala">Noodle Mala</option>
+                                        <option value="noodle chili oil">Noodle Chili Oil</option>
+                                        <option value="snack">Snack</option>
 
                                     </select>
                                 </div>

@@ -14,7 +14,8 @@
 
 
 @section('search')
-    <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Konfirmasi Pesanan</span>
+    <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Konfirmasi
+        Pesanan</span>
 @endsection
 
 @section('content')
@@ -74,11 +75,9 @@
                                                         title="hapus"></i></button>
                                             </div> --}}
                                             <div class="col-4">
-                                                <button class="btn">
-                                                    <a
-                                                        href="{{ route('dapur.show', ['transaction' => $item->id]) }}">
-                                                        <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
-                                                    </a>
+                                                <button onclick="showModal({{ $item }})" class="btn">
+                                                    <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
+
                                                 </button>
                                             </div>
                                         </div>
@@ -88,7 +87,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="8" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
                             </tr>
                             <tr>
@@ -97,6 +96,7 @@
                                 <th>Total Harga</th>
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
+                                <th>Tipe Pesanan</th>
                                 <th>Nama Customer</th>
                                 <th>Status</th>
                                 <th>Metode Pembayaran</th>
@@ -109,120 +109,181 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-md-6">
-        <small class="text-light fw-semibold"></small>
-        <div class="mt-3">
-            <div class="modal fade" id="tambah-menu" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel1">Export PDF</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <form action="{{ route('transactions.export-pdf') }}" method="post">
-                            @csrf
-                            <div class="modal-body">
-                                <div class="row gap-1">
-                                    <div class="col">
-                                        <label for="">Dari</label>
-                                        <input type="date" name="from" class="form-control">
+    <form id="formProses" action="{{ route('konfirmasi-pesanan.proses') }}" method="post">
+        @csrf
+        <div class="col-lg-4 col-md-6">
+            <small class="text-light fw-semibold"></small>
+            <div class="mt-3">
+                <div class="modal fade" id="detail-pesanan" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel1">Detail Pesanan</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+
+
+                            <form action="{{ route('transactions.export-pdf') }}" method="post">
+                                @csrf
+                                <div class="modal-body">
+                                    <div class="table-responsive">
+                                        <table id="tableDetailPesanan" class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Nama Menu</th>
+                                                    <th>QTY</th>
+                                                    <th>Subtotal</th>
+                                                </tr>
+                                            </thead>
+
+
+                                        </table>
                                     </div>
-                                    <div class="col">
-                                        <label for="">Sampai</label>
-                                        <input type="date" name="to" class="form-control">
+
+                                    <h5>Informasi Pesanan</h5>
+                                    <div id="contentInformasiPesanan" class="d-flex flex-column gap-3">
+                                        {{-- content --}}
+
+
+
                                     </div>
                                 </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
-                                    Close
-                                </button>
-                                <button type="submit" class="btn btn-primary">Simpan</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-4 col-md-6">
-        <small class="text-light fw-semibold"></small>
-        <div class="mt-3">
-            <div class="modal fade" id="export-excel" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel1">Export EXCEL</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <form action="{{ route('transactions.export-excel') }}" method="post">
-                            @csrf
-                            <div class="modal-body">
-                                <div class="row gap-1">
-                                    <div class="col">
-                                        <label for="">Dari</label>
-                                        <input type="date" name="from" class="form-control">
-                                    </div>
-                                    <div class="col">
-                                        <label for="">Sampai</label>
-                                        <input type="date" name="to" class="form-control">
-                                    </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                                        Close
+                                    </button>
+                                    <button disabled id="submitProses" type="submit" class="btn btn-primary">Proses Pesanan</button>
                                 </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
-                                    Close
-                                </button>
-                                <button type="submit" class="btn btn-primary">Simpan</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="col-lg-4 col-md-6">
-        <small class="text-light fw-semibold"></small>
-        <div class="mt-3">
-            <div class="modal fade" id="delete-spending" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel1">Hapus Transaksi</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
+                            </form>
                         </div>
-                        <h6 class="m-3">Apakah kamu yakin ingin menghapus data transaksi ini ?</h6>
-                        <form id="delete-spending-form" method="post">
-                            @csrf
-                            @method('DELETE')
-                            <input type="hidden" id="menuIdToDelete" value="" name="id">
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-outline-danger"
-                                    data-bs-dismiss="modal">Cancel</button>
-                                <button type="submit" class="btn btn-primary">Yes, Delete</button>
-                            </div>
-                        </form>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </form>
+
+
     <script>
-        $(document).ready(function() {
+        const contentInformasiPesanan = document.getElementById('contentInformasiPesanan');
 
-            $('#delete-spending').on('show.bs.modal', function(event) {
-                var button = $(event.relatedTarget); // Button that triggered the modal
-                var menuId = button.data('id'); // Extract data-id attribute from the clicked button
-                $('#menuIdToDelete').val(menuId); // Set the value of the hidden input
-                // Dynamically set the action URL of the form
-                var formAction = "{{ route('spendings.destroy', ['spending' => ':spendingId']) }}";
-                formAction = formAction.replace(':spendingId', menuId);
-                $('#delete-spending-form').attr('action', formAction);
+        const tableDetailPesanan = document.getElementById('tableDetailPesanan');
+
+        const showModal = (item) => {
+
+            let detailPesanan = item.detail_transaction;
+
+            let html = '';
+            let no = 1;
+            detailPesanan.forEach((item) => {
+                html += `
+                    <tr>
+                        <td>${no++}</td>
+                        <td>${item.menu.name}</td>
+                        <td>${item.qty}</td>
+                        <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.sub_total)}</td>
+                    </tr>
+                `;
             });
-        });
+
+
+            tableDetailPesanan.innerHTML = `
+                <input type="text" name="id_transaction" value="${item.id}" hidden  class="form-control">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Menu</th>
+                        <th>QTY</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${html}
+                </tbody>
+            `;
+
+
+
+            if (item.tipe_pesanan == 'ditempat') {
+                contentInformasiPesanan.innerHTML = `
+                    <div class="col">
+                        <label for="">Total Harga</label>
+                        <input id="total-harga" type="text" name="total_harga" value="${numberWithCommas(item.total_price)}" disabled class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="">Total Bayar</label>
+                        <input id="total-bayar" oninput="formatInputRupiah()" type="text" name="total_bayar" value="" required class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="">Kembalian</label>
+                        <input id="total-kembalian" type="text" name="kembalian" disabled class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="">No Meja</label>
+                        <input required type="number" name="no_meja" class="form-control">
+                    </div>
+                `;
+            } else {
+                let buttonsubmitProses = document.getElementById('submitProses');
+                buttonsubmitProses.disabled = false;
+
+                contentInformasiPesanan.innerHTML = `
+                    <div class="col">
+                        <label for="">Total Bayar</label>
+                        <input disabled type="text" name="payy" value="${numberWithCommas(item.total_pay) ?? "-"}" class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="">Total Kembalian</label>
+                        <input disabled type="text" name="rett" value="${numberWithCommas(item.total_return) ?? "-"}" class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="">Alamat</label>
+                        <input disabled type="text" name="alamat" value="${item.alamat ?? "-"}" class="form-control">
+                    </div>
+                    <div class="col">
+                        <label for="">No HP</label>
+                        <input disabled type="text" name="nohp" value="${item.customer.nohp ?? "-"}" class="form-control">
+                   </div>
+                `;
+            }
+
+            $('#detail-pesanan').modal('show');
+        }
+
+        function numberWithCommas(x) {
+            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function formatInputRupiah() {
+            var input = document.getElementById("total-bayar");
+            let totalHarga = document.getElementById('total-harga').value;
+            var nilai = parseInt(input.value.replace(/[^0-9]/g, ''), 10);
+
+
+            if (isNaN(nilai)) {
+                input.value = 0;
+            } else {
+                input.value = numberWithCommas(nilai);
+                let totalHargaInt = totalHarga.replace(',', '');
+                let totalBayarInt = input.value.replace(',', '');
+                let totalKembalian = document.getElementById('total-kembalian');
+                let totalKembalianInt = totalBayarInt - totalHargaInt;
+
+                let buttonsubmitProses = document.getElementById('submitProses');
+
+                if (totalKembalianInt < 0) {
+                    totalKembalian.style.color = 'red';
+                    buttonsubmitProses.disabled = true;
+                } else {
+                    totalKembalian.style.color = 'black';
+                    buttonsubmitProses.disabled = false;
+                }
+
+                totalKembalian.value = 'Rp.' + numberWithCommas(totalKembalianInt);
+            }
+        }
+        $(document).ready(function() {});
     </script>
 @endsection

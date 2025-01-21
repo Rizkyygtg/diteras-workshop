@@ -81,11 +81,13 @@
                         </thead>
                         @php
                             $totalPriceAll = 0;
+                            $keuntungan = 0;
                         @endphp
                         <tbody>
                             @foreach ($transactions as $item)
                                 @php
                                     $totalPriceAll += $item->total_price;
+                                    $keuntungan += 1000;
                                 @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
@@ -125,6 +127,18 @@
                             <tr>
                                 <td colspan="8" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="8" style="text-align: right;">Keuntungan : </td>
+                                <td>Rp.{{ number_format($keuntungan) }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="8" style="text-align: right;">D-Teras : </td>
+                                <td>Rp.{{ number_format($keuntungan * 0.6) }}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="8" style="text-align: right;">TEFA : </td>
+                                <td>Rp.{{ number_format($keuntungan * 0.4) }}</td>
                             </tr>
                             <tr>
                                 <th>No</th>

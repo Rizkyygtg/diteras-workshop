@@ -23,15 +23,17 @@
             <div class="col-12 col-md-7 mb-2">
                 <div class="card card-responsive p-3">
                     <div class="d-flex flex-row pb-2" style="overflow-x: auto">
-                        <button id="tabSemua" onclick="changeTab('semua')" class="btn btn-primary">Semua</button>
-                        <button id="tabTumbler" onclick="changeTab('tumbler')" class="btn">Tumbler</button>
-                        <button id="tabTotebag" onclick="changeTab('totebag')" class="btn">Totebag</button>
-                        <button id="tabGelas" onclick="changeTab('gelas')" class="btn">Gelas</button>
-                        <button id="tabPulpen" onclick="changeTab('pulpen')" class="btn">Pulpen</button>
-                        <button id="tabKaos" onclick="changeTab('kaos')" class="btn">Kaos</button>
-                        <button id="tabSticker" onclick="changeTab('sticker')" class="btn">Sticker</button>
-                        <button id="tabGantungan" onclick="changeTab('gantungan')" class="btn">Gantungan</button>
-                        <button id="tabLainnya" onclick="changeTab('lainnya')" class="btn">Lainnya</button>
+                        <button id="tabSemua" onclick="changeTab('semua')" class="btn btn-primary text-nowrap">Semua</button>
+                        <button id="tabCoffee" onclick="changeTab('coffee')" class="btn text-nowrap">Coffee</button>
+                        <button id="tabMilk" onclick="changeTab('milk')" class="btn text-nowrap">Milk</button>
+                        <button id="tabNonCoffee" onclick="changeTab('non coffee')" class="btn text-nowrap">Non Coffee</button>
+                        <button id="tabPastry" onclick="changeTab('pastry')" class="btn text-nowrap">Pastry</button>
+                        <button id="tabRice" onclick="changeTab('rice')" class="btn text-nowrap">Rice</button>
+                        <button id="tabIndomie" onclick="changeTab('indomie')" class="btn text-nowrap">Indomie</button>
+                        <button id="tabNoodleKolagen" onclick="changeTab('noodle kolagen')" class="btn text-nowrap">Noodle Kolagen</button>
+                        <button id="tabNoodleMala" onclick="changeTab('noodle mala')" class="btn text-nowrap">Noodle Mala</button>
+                        <button id="tabNoodleChiliOil" onclick="changeTab('noodle chili oil')" class="btn text-nowrap">Noodle Chili Oil</button>
+                        <button id="tabSnack" onclick="changeTab('snack')" class="btn text-nowrap">Snack</button>
 
                     </div>
                     <div id="containerMenu" class="row overflow-auto p-2" style="max-height: 70dvh;">
@@ -105,6 +107,14 @@
                                     class="form-control"></input>
                             </div>
                         </div>
+                        <div class="row mt-2">
+                            <div class="col">
+                                <label for="">No Meja</label>
+                            </div>
+                            <div class="col">
+                                <input for="" value="" id="nomeja" name="nomeja" class="form-control"></input>
+                            </div>
+                        </div>
                         <div class="mt-2">
                             <label for="">Metode Pembayaran</label>
                             <select name="" id="metode_pembayaran" class="form-control">
@@ -112,15 +122,15 @@
                                 <option value="qris">QRIS</option>
                             </select>
                         </div>
-                        <div id="containerNoMeja" class="mt-2" style="display: none;">
+                        {{-- <div id="containerNoMeja" class="mt-2" style="display: none;">
                             <label for="">No Meja</label>
-                            <select name="" id="no_meja" class="form-control">
+                            <select name="" id="nouse" class="form-control">
                                 <option disabled selected value="">-</option>
                                 @foreach ($noMeja as $item)
                                     <option value="{{ $item->id }}">{{ $item->number_table }}</option>
                                 @endforeach
                             </select>
-                        </div>
+                        </div> --}}
                         <div class="row mt-2">
                             <div class="col">
                                 <label for="">Kembalian</label>
@@ -304,17 +314,19 @@
         }
 
         const tabSemua = document.getElementById('tabSemua')
-        const tabTumbler = document.getElementById('tabTumbler')
-        const tabTotebag = document.getElementById('tabTotebag')
-        const tabGelas = document.getElementById('tabGelas')
-        const tabPulpen = document.getElementById('tabPulpen')
-        const tabKaos = document.getElementById('tabKaos')
-        const tabSticker = document.getElementById('tabSticker')
-        const tabGantungan = document.getElementById('tabGantungan')
-        const tabLainnya = document.getElementById('tabLainnya')
+        const tabCoffee = document.getElementById('tabCoffee')
+        const tabMilk = document.getElementById('tabMilk')
+        const tabNonCoffee = document.getElementById('tabNonCoffee')
+        const tabPastry = document.getElementById('tabPastry')
+        const tabRice = document.getElementById('tabRice')
+        const tabIndomie = document.getElementById('tabIndomie')
+        const tabNoodleKolagen = document.getElementById('tabNoodleKolagen')
+        const tabNoodleMala = document.getElementById('tabNoodleMala')
+        const tabNoodleChiliOil = document.getElementById('tabNoodleChiliOil')
+        const tabSnack = document.getElementById('tabSnack')
 
-        const allTab = [tabSemua, tabTumbler, tabTotebag, tabGelas, tabPulpen, tabKaos, tabSticker, tabGantungan,
-            tabLainnya
+        const allTab = [tabSemua, tabCoffee, tabMilk, tabNonCoffee, tabPastry, tabRice, tabIndomie, tabNoodleKolagen,
+            tabNoodleMala, tabNoodleChiliOil, tabSnack
         ]
 
 
@@ -364,22 +376,26 @@
             if (tab == 'semua') {
                 handleTab(tabSemua)
 
-            } else if (tab == 'tumbler') {
-                handleTab(tabTumbler)
-            } else if (tab == 'totebag') {
-                handleTab(tabTotebag)
-            } else if (tab == 'gelas') {
-                handleTab(tabGelas)
-            } else if (tab == 'pulpen') {
-                handleTab(tabPulpen)
-            } else if (tab == 'kaos') {
-                handleTab(tabKaos)
-            } else if (tab == 'sticker') {
-                handleTab(tabSticker)
-            } else if (tab == 'gantungan') {
-                handleTab(tabGantungan)
+            } else if (tab == 'coffee') {
+                handleTab(tabCoffee)
+            } else if (tab == 'milk') {
+                handleTab(tabMilk)
+            } else if (tab == 'non coffee') {
+                handleTab(tabNonCoffee)
+            } else if (tab == 'pastry') {
+                handleTab(tabPastry)
+            } else if (tab == 'rice') {
+                handleTab(tabRice)
+            } else if (tab == 'indomie') {
+                handleTab(tabIndomie)
+            } else if (tab == 'noodle kolagen') {
+                handleTab(tabNoodleKolagen)
+            } else if (tab == 'noodle mala') {
+                handleTab(tabNoodleMala)
+            } else if (tab == 'noodle chili oil') {
+                handleTab(tabNoodleChiliOil)
             } else {
-                handleTab(tabLainnya)
+                handleTab(tabSnack)
             }
 
 
@@ -462,6 +478,8 @@
                 let totalPay = document.getElementById('totalBayar').value;
                 let totalReturn = document.getElementById('totalKembalian').value;
                 let payment_type = document.getElementById('payment_type').value;
+                // nomeja
+                let nomeja = document.getElementById('nomeja').value;
 
                 let replacedTotalPrice = totalPrice.replace(',', '');
                 let replacedTotalPay = totalPay.replace(',', '');
@@ -470,7 +488,8 @@
                     total_pay: parseInt(replacedTotalPay),
                     total_price: parseInt(replacedTotalPrice),
                     id: id,
-                    payment_type: payment_type
+                    payment_type: payment_type,
+                    nomeja: nomeja,
                 };
                 console.log(dataRequest);
 
@@ -656,8 +675,8 @@
             console.log(transaction);
 
             // tampilkan no meja
-            let containerNoMeja = document.getElementById('containerNoMeja');
-            containerNoMeja.style.display = 'block';
+            // let containerNoMeja = document.getElementById('containerNoMeja');
+            // containerNoMeja.style.display = 'block';
 
             // tampilkan id tr
             let containerIdTransaksi = document.getElementById('containerIdTransaksi');
@@ -746,8 +765,8 @@
             totalHarga = 0;
 
             // sembunyikan no meja
-            let containerNoMeja = document.getElementById('containerNoMeja');
-            containerNoMeja.style.display = 'none';
+            // let containerNoMeja = document.getElementById('containerNoMeja');
+            // containerNoMeja.style.display = 'none';
 
             // sembunyikan id transaksi
             let containerIdTransaksi = document.getElementById('containerIdTransaksi');
@@ -771,6 +790,8 @@
 
             // customer
             let customerName = document.getElementById('nama-customer').value;
+            // nomeja
+            let nomeja = document.getElementById('nomeja').value;
 
 
             if (totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) {
@@ -784,7 +805,7 @@
             } else {
 
                 // cek no meja
-                let noMeja = document.getElementById('no_meja').value;
+                // let noMeja = document.getElementById('no_meja').value;
                 let idTr = document.getElementById('id-transaksi').value
 
                 let dataRequest = {};
@@ -793,7 +814,7 @@
                     dataRequest = {
                         total_pay: parseInt(totalPayInt),
                         total_price: parseInt(totalPriceInt),
-                        table_id: noMeja,
+                        // table_id: noMeja,
                         payment_type: payment_type,
                         id_transaksi: document.getElementById('id-transaksi').value
                     }
@@ -802,9 +823,10 @@
                         total_pay: parseInt(totalPayInt),
                         total_price: parseInt(totalPriceInt),
                         customer: customerName,
-                        table_id: noMeja,
+                        // table_id: noMeja,
                         payment_type: payment_type,
-                        cart: listCart
+                        cart: listCart,
+                        nomeja: nomeja
                     };
                 }
 
@@ -884,7 +906,7 @@
 
         let isWithNoTable = false;
         let totalHarga = 0;
-        let noMeja = 0;
+        // let noMeja = 0;
 
         const renderDetail = (list) => {
 
@@ -968,8 +990,8 @@
                 namaCustomer.value = '';
 
                 // sembunyikan field no meja
-                let containerNoMeja = document.getElementById('containerNoMeja');
-                containerNoMeja.style.display = 'none';
+                // let containerNoMeja = document.getElementById('containerNoMeja');
+                // containerNoMeja.style.display = 'none';
 
                 // sembunyikan id transaksi
                 let containerIdTransaksi = document.getElementById('containerIdTransaksi');
@@ -977,7 +999,7 @@
             }
 
             isUpdateTransaksi = false;
-            let containerNoMeja = document.getElementById('containerNoMeja');
+            // let containerNoMeja = document.getElementById('containerNoMeja');
 
             const selectItem = menus.find(menu => menu.id == item);
 

@@ -49,17 +49,24 @@ Route::prefix('/v1/transaction')->group(function () {
     Route::post('/transaksiCustomer', [MobileTransaction::class, 'transaksiCustomer']);
     Route::post('/OnlineDitempat', [MobileTransaction::class, 'transaksiCustomerOnlineDiTempat']);
 
+    // Button Request Transaksi terbaru
+    Route::post('/kodeTrToQrCode', [MobileTransaction::class, 'selectKodeTr']);
+
     // Retrieve transactions in status customer
     Route::get('/menunggu', [MobileTransaction::class, 'pesananMenunggu']);
     Route::get('/diproses', [MobileTransaction::class, 'pesananDiproses']);
     Route::get('/dikirim', [MobileTransaction::class, 'pesananDikirim']);
     Route::get('/selesai', [MobileTransaction::class, 'pesananSelesai']);
+    Route::get('/konfirmasi', [MobileTransaction::class, 'pesananKonfirmasi']);
 
-    // konfirm order customer
-    Route::post('/konfirmasiOrder', [MobileTransaction::class, 'konfirmasiOrder']);
+    // konfirm order kurir
+    Route::post('/konfirmasiOrderKurir', [MobileTransaction::class, 'prosesKurir']);
 
     // Retrieve transactions in waiting status
     Route::get('/getTransaction', [ApiTransaksiController::class, 'pesananDiproses']);
+
+    // get biaya kurir 
+    Route::get('/customer/biayaKurir', [APITransactionController::class, 'getBiayaKurir']);
 
     // Retrieve transactions 
     Route::get('/getWaitingCooking', [ConfirmTransactionController::class, 'pesananMemasak']);

@@ -42,7 +42,7 @@
                                 <th>Nama Menu</th>
                                 <th>Foto</th>
                                 <th>Harga Jual</th>
-                                <th>Harga Beli</th>
+                                {{-- <th>Harga Beli</th> --}}
                                 <th>Jumlah</th>
                                 <th>Sub Total</th>
                                 <th>Status</th>
@@ -65,7 +65,7 @@
                                             alt="" srcset="">
                                     </td>
                                     <td>{{ number_format($item->menu->harga_jual) }}</td>
-                                    <td>{{ number_format($item->menu->harga_beli) }}</td>
+                                    {{-- <td>{{ number_format($item->menu->harga_beli) }}</td> --}}
                                     <td>{{ $item->qty }}</td>
                                     <td><span
                                             class="badge bg-label-success text-black">Rp.{{ number_format($item->sub_total) }}</span>
@@ -76,12 +76,12 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <th colspan="7" style="text-align: right">Total :</th>
+                                <th colspan="6" style="text-align: right">Total :</th>
                                 <th>Rp. {{ number_format($transaction->total_price) }}</th>
                                 
                             </tr>
                             <tr>
-                                <th colspan="7" style="text-align: right">Keuntungan :</th>
+                                <th colspan="6" style="text-align: right">Keuntungan :</th>
                                 <th>Rp. {{ number_format($keuntungan) }}</th>
                                 
                             </tr>

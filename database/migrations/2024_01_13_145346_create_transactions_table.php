@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->bigInteger('total_return')->default(0);
             $table->string('customer_name')->nullable();
             $table->foreignId('customer_id')->nullable()->references('id')->on('users')->cascadeOnUpdate()->cascadeOnUpdate();
+            $table->foreignId('kurir_id')->nullable()->references('id')->on('users')->cascadeOnUpdate()->cascadeOnUpdate();
             $table->enum('payment_type', [
                 'cash',
                 'qris'
