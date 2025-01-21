@@ -103,6 +103,17 @@
                 <div data-i18n="Basic">Laporan</div>
             </a>
         </li>
+
+        <li class="menu-header small text-uppercase">
+            <span class="menu-header-text">Pengaturan</span>
+        </li>
+        <li class="menu-item {{ Request::is('admin/setting') ? 'active' : '' }}">
+            <a href="{{ route('setting') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-cog"></i>
+                <div data-i18n="Basic">Pengaturan</div>
+            </a>
+        </li>
+        
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Authentikasi</span>
         </li>

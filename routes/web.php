@@ -5,6 +5,7 @@ use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KonfirmasiPesananController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SpendingController;
@@ -56,12 +57,15 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::get('/dapur/{transaction}', [DapurController::class, 'detail'])->name('dapur.show');
         Route::post('/dapur/detail/proses', [DapurController::class, 'prosesMenu'])->name('dapur.proses.menu');
         Route::post('/dapur/proses', [DapurController::class, 'selesaikanPesanan'])->name('dapur.proses');
-        
-        
+
+
         Route::get('/konfirmasi-pesanan', [KonfirmasiPesananController::class, 'index'])->name('konfirmasi-pesanan');
         Route::post('/konfirmasi-pesanan/proses', [KonfirmasiPesananController::class, 'proses'])->name('konfirmasi-pesanan.proses');
 
         Route::resource("raws", RawMaterialController::class);
+
+        Route::get('/setting', [PengaturanController::class, 'index'])->name('setting');
+        Route::post('/setting/update', [PengaturanController::class, 'update'])->name('setting.update');
     });
 });
 

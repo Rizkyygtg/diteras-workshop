@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 use App\Models\Menu;
+use App\Models\Pengaturan;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -21,6 +22,16 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
+
+        Pengaturan::create([
+            'biaya_layanan' => 1000,
+            'keuntungan_diteras' => 7,
+            'keuntungan_jtinova' => 3,
+            'biaya_kurir_1' => 2000,
+            'biaya_kurir_3' => 3000,
+            'biaya_kurir_5' => 5000,
+            'biaya_kurir_10' => 10000,
+        ]);
 
         User::create([
             'name' => 'Customer',

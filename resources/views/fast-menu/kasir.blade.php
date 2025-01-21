@@ -23,16 +23,21 @@
             <div class="col-12 col-md-7 mb-2">
                 <div class="card card-responsive p-3">
                     <div class="d-flex flex-row pb-2" style="overflow-x: auto">
-                        <button id="tabSemua" onclick="changeTab('semua')" class="btn btn-primary text-nowrap">Semua</button>
+                        <button id="tabSemua" onclick="changeTab('semua')"
+                            class="btn btn-primary text-nowrap">Semua</button>
                         <button id="tabCoffee" onclick="changeTab('coffee')" class="btn text-nowrap">Coffee</button>
                         <button id="tabMilk" onclick="changeTab('milk')" class="btn text-nowrap">Milk</button>
-                        <button id="tabNonCoffee" onclick="changeTab('non coffee')" class="btn text-nowrap">Non Coffee</button>
+                        <button id="tabNonCoffee" onclick="changeTab('non coffee')" class="btn text-nowrap">Non
+                            Coffee</button>
                         <button id="tabPastry" onclick="changeTab('pastry')" class="btn text-nowrap">Pastry</button>
                         <button id="tabRice" onclick="changeTab('rice')" class="btn text-nowrap">Rice</button>
                         <button id="tabIndomie" onclick="changeTab('indomie')" class="btn text-nowrap">Indomie</button>
-                        <button id="tabNoodleKolagen" onclick="changeTab('noodle kolagen')" class="btn text-nowrap">Noodle Kolagen</button>
-                        <button id="tabNoodleMala" onclick="changeTab('noodle mala')" class="btn text-nowrap">Noodle Mala</button>
-                        <button id="tabNoodleChiliOil" onclick="changeTab('noodle chili oil')" class="btn text-nowrap">Noodle Chili Oil</button>
+                        <button id="tabNoodleKolagen" onclick="changeTab('noodle kolagen')" class="btn text-nowrap">Noodle
+                            Kolagen</button>
+                        <button id="tabNoodleMala" onclick="changeTab('noodle mala')" class="btn text-nowrap">Noodle
+                            Mala</button>
+                        <button id="tabNoodleChiliOil" onclick="changeTab('noodle chili oil')"
+                            class="btn text-nowrap">Noodle Chili Oil</button>
                         <button id="tabSnack" onclick="changeTab('snack')" class="btn text-nowrap">Snack</button>
 
                     </div>
@@ -112,7 +117,8 @@
                                 <label for="">No Meja</label>
                             </div>
                             <div class="col">
-                                <input for="" value="" id="nomeja" name="nomeja" class="form-control"></input>
+                                <input for="" value="" id="nomeja" name="nomeja"
+                                    class="form-control"></input>
                             </div>
                         </div>
                         <div class="mt-2">
@@ -355,6 +361,17 @@
                 `
                 containerMenu.appendChild(card)
             })
+
+            if (menu.length === 0) {
+                let emptyMessage = document.createElement('div');
+                emptyMessage.classList.add('col-12', 'text-center', 'mt-3');
+                emptyMessage.innerHTML = `
+                    <div class="alert alert-warning" role="alert">
+                        Menu tidak tersedia.
+                    </div>
+                `;
+                containerMenu.appendChild(emptyMessage);
+            }
         }
 
         const handleTab = (tabSelected) => {
@@ -834,7 +851,7 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: "{{ route('transactions.pay') }}",
+                    url: "{{ secure_url(route('transactions.pay')) }}",
                     data: dataRequest,
                     beforeSend: function() {
                         // setting a timeout
@@ -927,47 +944,85 @@
             list.forEach(item => {
                 // Buat elemen div untuk setiap item transaksi
                 var itemDiv = document.createElement('div');
-                itemDiv.classList.add('transaction-item');
-                itemDiv.classList.add('d-flex');
-                itemDiv.classList.add('align-items-center');
-                itemDiv.classList.add('justify-content-between');
-                itemDiv.classList.add('mt-2');
+                itemDiv.classList.add('transaction-item', 'd-flex', 'align-items-center',
+                    'justify-content-start', 'mt-2', 'w-full', 'gap-4');
                 transactionDetailDiv.appendChild(itemDiv);
 
-                // Buat elemen img untuk menampilkan gambar menu
+                // / Buat elemen img untuk menampilkan gambar menu
                 var menuImage = document.createElement('img');
                 menuImage.src = `/uploads/images/menus/${item.picture}`; // Mengatur src gambar
                 menuImage.alt = item.name; // Mengatur teks alternatif
-                menuImage.classList.add('menu-image'); // Menambahkan kelas untuk styling
-                menuImage.classList.add('rounded');
+                menuImage.classList.add('menu-image', 'rounded');
                 menuImage.style.height = '60px';
                 menuImage.style.width = '60px';
                 menuImage.style.objectFit = 'cover';
                 itemDiv.appendChild(menuImage);
 
+                // Buat elemen div untuk menampung nama, qty, dan harga
+                var infoDiv = document.createElement('div');
+                infoDiv.classList.add('d-flex', 'flex-column', 'flex-grow-1');
+                itemDiv.appendChild(infoDiv);
+
                 // Buat elemen span untuk menyimpan informasi nama menu
                 var itemName = document.createElement('span');
-                itemName.textContent = `${item.name} `;
-                itemName.classList.add('ml-1',
-                    'text-truncate'
-                ); // Menambahkan kelas Bootstrap 'ml-1' untuk margin kiri dan 'text-truncate' untuk teks yang terpotong
-                itemName.style.maxWidth =
-                    '100px'; // Menetapkan lebar maksimum menjadi 100pxitemDiv.appendChild(itemName);
-                itemDiv.appendChild(itemName);
+                itemName.textContent = item.name;
+                itemName.classList.add('text-truncate');
+                itemName.style.maxWidth = '200px';
+                infoDiv.appendChild(itemName);
 
                 // Buat elemen span untuk menyimpan informasi jumlah (qty)
                 var itemQty = document.createElement('span');
-                itemQty.textContent = `${item.qty} `;
-                itemDiv.appendChild(itemQty);
+                itemQty.textContent = `Qty: ${item.qty}`;
+                infoDiv.appendChild(itemQty);
 
                 // Buat elemen span untuk menyimpan informasi subtotal
                 var itemSubtotal = document.createElement('span');
                 itemSubtotal.textContent = `Rp` + numberWithCommas(item.sub_total);
-                itemDiv.appendChild(itemSubtotal);
+                infoDiv.appendChild(itemSubtotal);
+
+                // Buat elemen div untuk menampung tombol plus dan minus
+                var buttonDiv = document.createElement('div');
+                buttonDiv.classList.add('d-flex', 'align-items-center', 'gap-1');
+                itemDiv.appendChild(buttonDiv);
+
+                // Buat tombol minus
+                var minusButton = document.createElement('button');
+                minusButton.textContent = '-';
+                minusButton.classList.add('btn', 'btn-sm', 'btn-outline-primary');
+                minusButton.addEventListener('click', () => {
+
+                    // Logika untuk mengurangi qty
+                    listCart = listCart.map(menu => {
+                        if (menu.id == item.id) {
+                            menu.qty -= 1;
+                            menu.sub_total = menu.price * menu.qty;
+                        }
+                        return menu;
+                    }).filter(menu => menu.qty > 0);
 
 
+                    renderDetail(listCart);
+                });
+                buttonDiv.appendChild(minusButton);
 
+                // Buat tombol plus
+                var plusButton = document.createElement('button');
+                plusButton.textContent = '+';
+                plusButton.classList.add('btn', 'btn-sm', 'btn-outline-primary', 'ml-1');
+                plusButton.addEventListener('click', () => {
+                    // Logika untuk menambah qty
+                    listCart = listCart.map(menu => {
+                        if (menu.id == item.id) {
+                            menu.qty += 1;
+                            menu.sub_total = menu.price * menu.qty;
+                        }
+                        return menu;
+                    });
 
+                    renderDetail(listCart);
+
+                });
+                buttonDiv.appendChild(plusButton);
             });
 
 
