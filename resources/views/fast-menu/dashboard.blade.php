@@ -131,8 +131,8 @@
                                                 class="rounded" />
                                         </div>
                                         <div class="dropdown">
-                                            <button class="btn p-0" type="button" id="cardOpt1"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false">
                                                 <i class="bx bx-dots-vertical-rounded"></i>
                                             </button>
                                             <div class="dropdown-menu" aria-labelledby="cardOpt1">
@@ -144,6 +144,16 @@
                                     <span class="fw-semibold d-block mb-1">Qris Hari Ini</span>
                                     <h3 class="card-title mb-2">Rp.{{ $totalQris }}</h3>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-8 order-2 order-md-3 order-lg-2 mb-4">
+                    <div class="card">
+                        <div class="row row-bordered g-0">
+                            <div class="col-md-12">
+                                <h5 class="card-header m-0 me-2 pb-3">Total Keuntungan Perbulan</h5>
+                                <canvas id="chartKeuntungan"></canvas>
                             </div>
                         </div>
                     </div>
@@ -174,6 +184,31 @@
         @endphp
         <script>
             // Data contoh untuk grafik
+            var chartKeuntungan = @json($chartKeuntungan);
+
+            var dataKeuntungan = {
+                labels: ['Total Keuntungan'],
+                datasets: [{
+                    label: 'JTI Merch',
+                    data: [chartKeuntungan * ({{ $pengaturan->keuntungan_diteras * 0.1 }})],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'JTI Nova',
+                    data: [chartKeuntungan * ({{ $pengaturan->keuntungan_jtinova * 0.1 }})],
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            var ctx = document.getElementById('chartKeuntungan').getContext('2d');
+            var myChart = new Chart(ctx, {
+                type: 'bar', // Jenis grafik (bar, line, pie, dll.)
+                data: dataKeuntungan,
+                options: options
+            });
 
             var inputString = "{{ $result }}";
             var cleanString = inputString.replace(/\[|\]/g, '');

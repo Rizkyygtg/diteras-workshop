@@ -15,6 +15,11 @@ return new class extends Migration {
             $table->bigInteger('total_price')->default(0);
             $table->bigInteger('total_pay')->default(0);
             $table->bigInteger('total_return')->default(0);
+            
+            $table->bigInteger('biaya_layanan')->default(0);
+            $table->bigInteger('biaya_kurir')->default(0);
+
+
             $table->string('customer_name')->nullable();
             $table->foreignId('customer_id')->nullable()->references('id')->on('users')->cascadeOnUpdate()->cascadeOnUpdate();
             $table->foreignId('kurir_id')->nullable()->references('id')->on('users')->cascadeOnUpdate()->cascadeOnUpdate();

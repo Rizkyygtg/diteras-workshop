@@ -7,6 +7,7 @@ use App\Exports\TransactionExport;
 use App\Models\DetailTransaction;
 use App\Models\Menu;
 use App\Models\NoMeja;
+use App\Models\Pengaturan;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Utils\Helper;
@@ -25,8 +26,9 @@ class TransactionController extends Controller
     {
         //
         $transactions = Transaction::where('status', 'selesai')->get();
+        $pengaturan = Pengaturan::first();
 
-        return view('financials.transaction.index', ['transactions' => $transactions]);
+        return view('financials.transaction.index', ['transactions' => $transactions, 'pengaturan' => $pengaturan]);
     }
 
     public function kasir()
@@ -40,12 +42,15 @@ class TransactionController extends Controller
         // tampilkan no meja yang ready
         $nomeja = NoMeja::where('status', 'ready')->get();
 
+        $pengaturan = Pengaturan::first();
+
 
         return view('fast-menu.kasir', [
             'detailTransactions' => $detailTransactions,
             'transactions' => $transactions,
             'menus' => $menus,
-            'noMeja' => $nomeja
+            'noMeja' => $nomeja,
+            'pengaturan' => $pengaturan
         ]);
     }
 
@@ -150,7 +155,9 @@ class TransactionController extends Controller
         $transactions = $transactions->get();
         $fromDate = $from->format('Y-m-d');
         $toDate = $to->format('Y-m-d');
-        return view('financials.transaction.filter', ['transactions' => $transactions, 'from' => $fromDate, 'to' => $toDate]);
+
+        $pengaturan = Pengaturan::first();
+        return view('financials.transaction.index', ['transactions' => $transactions, 'from' => $fromDate, 'to' => $toDate, 'pengaturan' => $pengaturan]);
     }
 
 

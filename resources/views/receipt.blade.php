@@ -83,6 +83,8 @@
                 {{-- <p class="mb-2" style="line-height: 1;">Subtotal</p>
                 <p class="mb-2" style="line-height: 1;">Diskon</p> --}}
                 <p class="fw-bold mb-2" style="line-height: 1;">Total</p>
+                <p class="fw-bold mb-2" style="line-height: 1;">Biaya Layanan</p>
+                <p class="fw-bold mb-2" style="line-height: 1;">Total Harga</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Bayar</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Kembali</p>
             </div>
@@ -96,6 +98,10 @@
                 @endif --}}
                 <p class="mb-2" style="line-height: 1; text-align: right;">
                     Rp.{{ number_format($transaction->total_price) }}</p>
+                <p class="mb-2" style="line-height: 1; text-align: right;">
+                    Rp.{{ number_format($transaction->biaya_layanan) }}</p>
+                <p class="mb-2" style="line-height: 1; text-align: right;">
+                    Rp.{{ number_format($transaction->total_price + $transaction->biaya_layanan) }}</p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">
                     Rp.{{ number_format($transaction->total_pay) }}</p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">

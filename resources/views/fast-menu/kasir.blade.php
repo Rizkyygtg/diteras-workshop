@@ -355,7 +355,7 @@
                     <div class="card-body">
                         <h5 class="card-title
                         ">${item.name}</h5>
-                        <p class="card-text">Rp ${item.harga_jual}</p>
+                        <p class="card-text">Rp ${numberWithCommas(item.harga_jual)}</p>
                     </div>
                 </div>
                 `
@@ -843,7 +843,8 @@
                         // table_id: noMeja,
                         payment_type: payment_type,
                         cart: listCart,
-                        nomeja: nomeja
+                        nomeja: nomeja,
+                        biaya_layanan: pengaturan.biaya_layanan,
                     };
                 }
 
@@ -924,6 +925,11 @@
         let isWithNoTable = false;
         let totalHarga = 0;
         // let noMeja = 0;
+
+        const pengaturan = @json($pengaturan);
+
+        // console.log(pengaturan);
+        
 
         const renderDetail = (list) => {
 
@@ -1032,6 +1038,7 @@
 
             let totalHargaInput = document.getElementById('total-harga');
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
+            totalHarga += pengaturan.biaya_layanan;
             totalHargaInput.value = numberWithCommas(totalHarga);
 
 

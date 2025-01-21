@@ -52,7 +52,8 @@ class TransactionController extends Controller
             'total_pay' => 'required|numeric',
             // 'id' => 'required',
             'customer' => 'required',
-            'payment_type' => 'required'
+            'payment_type' => 'required',
+            'biaya_layanan' => 'required',
         ]);
         // Buat random number sebanyak 8 digit
         $idTr = "TRK" . rand(10000000, 99999999);
@@ -68,9 +69,11 @@ class TransactionController extends Controller
             $transaction = new Transaction;
             $transaction->id = $idTr;
             $transaction->total_pay = $totalPay;
-            $transaction->total_price = $totalPrice;
+            $transaction->total_price = $totalPrice - $request->biaya_layanan;
             $transaction->total_return = $totalPay - $totalPrice;
             $transaction->nomeja = $request->nomeja;
+
+            $transaction->biaya_layanan = $request->biaya_layanan;
 
             $transaction->customer_name = $request->customer;
             $transaction->payment_type = $request->input('payment_type');

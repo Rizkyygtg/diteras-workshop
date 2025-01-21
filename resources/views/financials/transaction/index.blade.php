@@ -86,13 +86,13 @@
                         <tbody>
                             @foreach ($transactions as $item)
                                 @php
-                                    $totalPriceAll += $item->total_price;
-                                    $keuntungan += 1000;
+                                    $totalPriceAll += $item->total_price + $item->biaya_kurir;
+                                    $keuntungan += $item->biaya_layanan;
                                 @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price) }}</td>
+                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_kurir) }}</td>
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
@@ -134,11 +134,11 @@
                             </tr>
                             <tr>
                                 <td colspan="8" style="text-align: right;">D-Teras : </td>
-                                <td>Rp.{{ number_format($keuntungan * 0.6) }}</td>
+                                <td>Rp.{{ number_format($keuntungan * ($pengaturan->keuntungan_diteras * 0.1)) }}</td>
                             </tr>
                             <tr>
-                                <td colspan="8" style="text-align: right;">TEFA : </td>
-                                <td>Rp.{{ number_format($keuntungan * 0.4) }}</td>
+                                <td colspan="8" style="text-align: right;">JTI Nova : </td>
+                                <td>Rp.{{ number_format($keuntungan * ($pengaturan->keuntungan_jtinova * 0.1)) }}</td>
                             </tr>
                             <tr>
                                 <th>No</th>

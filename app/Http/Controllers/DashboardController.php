@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pengaturan;
 use App\Models\Spending;
 use App\Models\Transaction;
 use Carbon\Carbon;
@@ -13,6 +14,7 @@ class DashboardController extends Controller
     public function index()
     {
 
+        $pengaturan = Pengaturan::first();
         $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->sum('total_price');
         $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'cash')->sum('total_price');
         $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'qris')->sum('total_price');
@@ -63,6 +65,14 @@ class DashboardController extends Controller
         // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
         $chartDataJSON = json_encode($chartData);
 
+        $detail = Transaction::whereMonth('created_at', Carbon::now()->month)->where('status', 'selesai')->get();
+
+        $keuntungan = 0;
+
+        foreach ($detail as $item) {
+            $keuntungan += $item->biaya_layanan;
+        }
+
         // $data = [
         //     'total_price_today' => $totalPriceToday,
         //     'totalPrice' => $totalPrice,
@@ -73,6 +83,6 @@ class DashboardController extends Controller
         // ];
 
         // return view("fast-menu.dashboard", $data);
-        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON, 'totalSpend' => $totalSpend]);
+        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON, 'totalSpend' => $totalSpend,  'chartKeuntungan' => $keuntungan, 'pengaturan' => $pengaturan]);
     }
 }
