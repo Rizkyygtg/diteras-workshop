@@ -142,7 +142,31 @@
                                         </div>
                                     </div>
                                     <span class="fw-semibold d-block mb-1">Qris Hari Ini</span>
-                                    <h3 class="card-title mb-2">Rp.{{ $totalQris }}</h3>
+                                    <h3 class="card-title mb-2">Rp.{{ number_format($totalQris) }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="card-title d-flex align-items-start justify-content-between">
+                                        <div class="avatar flex-shrink-0">
+                                            <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card"
+                                                class="rounded" />
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false">
+                                                <i class="bx bx-dots-vertical-rounded"></i>
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="cardOpt1">
+                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="fw-semibold d-block mb-1">Peminjaman Hari Ini</span>
+                                    <h3 class="card-title mb-2">Rp.{{ number_format(30000) }}</h3>
                                 </div>
                             </div>
                         </div>

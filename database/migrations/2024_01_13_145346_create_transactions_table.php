@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->bigInteger('total_price')->default(0);
             $table->bigInteger('total_pay')->default(0);
             $table->bigInteger('total_return')->default(0);
-            
+
             $table->bigInteger('biaya_layanan')->default(0);
             $table->bigInteger('biaya_kurir')->default(0);
 
@@ -30,6 +30,8 @@ return new class extends Migration {
             $table->text('alamat')->nullable();
             $table->integer('nomeja')->nullable();
             $table->enum('tipe_pesanan', ['ditempat', 'diluar'])->default('ditempat');
+
+            $table->enum('kategori', ['biasa', 'penyewaan'])->default('biasa')->nullable();
 
             $table->enum('status', [
                 'menunggu',
