@@ -7,6 +7,7 @@ use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
 use App\Models\DetailTransaction;
 use App\Models\NoMeja;
+use App\Models\Pengaturan;
 use App\Models\Transaction;
 use App\Utils\Helper;
 use Carbon\Carbon;
@@ -134,15 +135,11 @@ class TransactionController extends Controller
     public function getBiayaKurir()
     {
         // $kurir = Kurir::first();
-        $kurir = (object) [
-            'total_biaya_kurir' => [
-                'biayaRendah' => 1000,
-                'biayaSedang' => 4000,
-                'biayaTinggi' => 7000
-            ]
-        ];
+
+        $pengaturan = Pengaturan::first();
+
         return response()->json([
-            'data' => $kurir->total_biaya_kurir,
+            'data' => $pengaturan,
             'message' => 'success fetch data',
             'code' => 200
         ], 200);
