@@ -48,6 +48,7 @@ class MobileTransaction extends Controller
             $Transaksi = new Transaction();
             $Transaksi->id = $idTr;
             $Transaksi->customer_id = $customer_id;
+            $Transaksi->kurir_id = "2";
             $Transaksi->customer_name = $customer_name;
             $Transaksi->alamat = $alamat;
             $Transaksi->total_pay = $dataDetailOrderan['total_bayar'];
