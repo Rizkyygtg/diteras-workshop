@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Models\Gedung;
 use App\Models\Menu;
 use App\Models\Pengaturan;
 use App\Models\User;
@@ -57,6 +58,14 @@ class DatabaseSeeder extends Seeder
             'status' => 'available',
 
         ]);
+
+        $gedung = ['Gedung TI', 'Gedung Kesehatan'];
+
+        foreach ($gedung as $item) {
+            Gedung::create([
+                'name' => $item,
+            ]);
+        }
 
         $this->call([
             UserSeeder::class,
