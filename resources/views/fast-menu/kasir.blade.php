@@ -425,8 +425,8 @@
             var totalBayarInput = document.getElementById('totalBayar');
             var totalPriceInput = document.getElementById('totalPrice');
             var totalKembalianInput = document.getElementById('totalKembalian');
-            let replacedTtalBayar = totalBayarInput.replace(',', '');
-            let replacedTotalPrice = totalBayarInput.replace(',', '');
+            let replacedTtalBayar = totalBayarInput.replaceAll(',', '');
+            let replacedTotalPrice = totalBayarInput.replaceAll(',', '');
 
             totalBayarInput.addEventListener('input', function() {
                 var totalBayar = parseFloat(replacedTtalBayar.value) || 0;
@@ -498,8 +498,8 @@
                 // nomeja
                 let nomeja = document.getElementById('nomeja').value;
 
-                let replacedTotalPrice = totalPrice.replace(',', '');
-                let replacedTotalPay = totalPay.replace(',', '');
+                let replacedTotalPrice = totalPrice.replaceAll(',', '');
+                let replacedTotalPay = totalPay.replaceAll(',', '');
 
                 let dataRequest = {
                     total_pay: parseInt(replacedTotalPay),
@@ -792,6 +792,10 @@
             // hapus semua item dikeranjang
             listCart = [];
 
+            // reset kembalian
+            let totalKembalian = document.getElementById('total-kembalian');
+            totalKembalian.innerHTML = 'Rp.0';
+
         }
 
 
@@ -911,8 +915,8 @@
                 input.value = 0;
             } else {
                 input.value = numberWithCommas(nilai);
-                let totalHargaInt = totalHarga.replace(',', '');
-                let totalBayarInt = input.value.replace(',', '');
+                let totalHargaInt = totalHarga.replaceAll(',', '');
+                let totalBayarInt = input.value.replaceAll(',', '');
                 let totalKembalian = document.getElementById('total-kembalian');
                 let totalKembalianInt = totalBayarInt - totalHargaInt;
                 totalKembalian.innerHTML = 'Rp.' + numberWithCommas(totalKembalianInt);
@@ -929,10 +933,12 @@
         const pengaturan = @json($pengaturan);
 
         // console.log(pengaturan);
-        
+
 
         const renderDetail = (list) => {
+            
 
+            
             let detailTransactionContainer = document.getElementById('detail-transaction');
             detailTransactionContainer.innerHTML = '';
 
@@ -1007,6 +1013,9 @@
                     }).filter(menu => menu.qty > 0);
 
 
+
+
+
                     renderDetail(listCart);
                 });
                 buttonDiv.appendChild(minusButton);
@@ -1025,6 +1034,8 @@
                         return menu;
                     });
 
+                    
+
                     renderDetail(listCart);
 
                 });
@@ -1037,9 +1048,24 @@
             detailTransactionContainer.appendChild(transactionDetailDiv);
 
             let totalHargaInput = document.getElementById('total-harga');
+
+            if(listCart.length === 0) {
+                document.getElementById('total-kembalian').innerHTML = 'Rp.0';
+                totalHargaInput.value = 0;
+                return
+            }
+
+            
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
             totalHarga += pengaturan.biaya_layanan;
             totalHargaInput.value = numberWithCommas(totalHarga);
+
+            // Hitung kembalian berdasarkan total bayar
+            let totalBayar = document.getElementById('total-bayar').value; 
+            let totalBayarInt = parseInt(totalBayar.replaceAll(',', '')) || 0;
+
+            let kembalian = totalBayarInt - totalHarga;
+            document.getElementById('total-kembalian').innerHTML = 'Rp.' + numberWithCommas(kembalian);
 
 
 
