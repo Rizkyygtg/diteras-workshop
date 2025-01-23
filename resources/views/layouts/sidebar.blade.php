@@ -66,6 +66,12 @@
             <li class="menu-header small text-uppercase">
                 <span class="menu-header-text">Management</span>
             </li>
+            <li class="menu-item {{ Request::is('admin/gedung') ? 'active' : '' }}">
+                <a href="{{ url('/admin/gedung') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-building"></i>
+                    <div data-i18n="Basic">Gedung</div>
+                </a>
+            </li>
             <li class="menu-item {{ Request::is('admin/menus') ? 'active' : '' }}">
                 <a href="{{ url('/admin/menus') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-food-menu"></i>

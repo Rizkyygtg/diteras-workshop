@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GedungController;
 use App\Http\Controllers\KonfirmasiPesananController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PengaturanController;
@@ -66,6 +67,14 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
         Route::get('/setting', [PengaturanController::class, 'index'])->name('setting');
         Route::post('/setting/update', [PengaturanController::class, 'update'])->name('setting.update');
+
+        Route::prefix('gedung')->group(function () {
+            Route::get('/', [GedungController::class, 'index'])->name('gedung.index');
+            Route::get('/edit/{gedung}', [GedungController::class, 'edit'])->name('gedung.edit');
+            Route::post('/create', [GedungController::class, 'store'])->name('gedung.store');
+            Route::post('/update/{gedung}', [GedungController::class, 'update'])->name('gedung.update');
+            Route::delete('/delete/{gedung}', [GedungController::class, 'destroy'])->name('gedung.destroy');
+        });
     });
 });
 
