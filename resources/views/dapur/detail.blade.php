@@ -37,7 +37,7 @@
                             <div class="d-flex flex-wrap gap-2 mt-4">
                                 <a href="{{ route('receipt', ['transactionId' => $transaction->id]) }}" target="_blank"
                                     class="btn btn-sm btn-outline-primary">Cetak Ulang Struk</a>
-                                <form action="{{ route('dapur.proses') }}" method="post">
+                                <form id="selesaikanPesanan" action="{{ route('dapur.proses') }}" method="post">
                                     @csrf
                                     <input type="text" name="id" value="{{ $transaction->id }}" hidden>
                                     <button class="btn btn-sm btn-outline-success">Selesaikan Pesanan</button>
@@ -95,7 +95,8 @@
                                     <td><span class="badge bg-label-info text-black">{{ $item->status }}</span></td>
                                     <td class="">
                                         @if ($item->status == 'diproses')
-                                            <form action="{{ route('dapur.proses.menu') }}" method="post">
+                                            <form id="selesaikanItem" action="{{ route('dapur.proses.menu') }}"
+                                                method="post">
                                                 @csrf
                                                 <input type="text" name="id" value="{{ $item->id }}" hidden>
                                                 <div class="d-flex gap-2">
@@ -125,4 +126,62 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.getElementById('selesaikanItem').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
+
+        document.getElementById('selesaikanPesanan').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
+    </script>
 @endsection

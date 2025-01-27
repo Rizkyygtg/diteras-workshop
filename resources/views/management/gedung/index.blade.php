@@ -73,7 +73,7 @@
                             <h5 class="modal-title" id="exampleModalLabel1">Tambah Gedung</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form action="{{ route('gedung.store') }}" method="post">
+                        <form id="formConfirmation" action="{{ route('gedung.store') }}" method="post">
                             @csrf
                             <div class="modal-body">
                                 <div class="mb-3">
@@ -125,6 +125,34 @@
 
 
     <script>
+        document.getElementById('formConfirmation').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin menambah data ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
+
         $(document).ready(function() {
             $('#delete-gedung').on('show.bs.modal', function(event) {
                 var button = $(event.relatedTarget); // Button that triggered the modal

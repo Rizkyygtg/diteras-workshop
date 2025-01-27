@@ -16,7 +16,7 @@
     <div class="container">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('setting.update') }}" method="POST">
+                <form id="formConfirmation" action="{{ route('setting.update') }}" method="POST">
                     @csrf
                     <div class="row">
                         <h4 class="mb-4">Pengaturan</h4>
@@ -83,6 +83,34 @@
         </div>
 
 
-        <script></script>
+        <script>
+            document.getElementById('formConfirmation').addEventListener('submit', function(event) {
+                event.preventDefault();
+                Swal.fire({
+                    title: 'Konfirmasi Data',
+                    text: "Apakah kamu yakin ingin menyimpan data ini ?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, simpan!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Loading...',
+                            html: 'Please wait...',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            allowEnterKey: false,
+                            showConfirmButton: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+                        this.submit();
+                    }
+                });
+            });
+        </script>
     </div>
 @endsection

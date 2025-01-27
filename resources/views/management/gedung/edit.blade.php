@@ -17,10 +17,10 @@
             </div>
             <div class="card-body">
 
-                <form action="{{ route('gedung.update', ['gedung' => $gedung->id]) }}" method="POST">
+                <form id="formConfirmation" action="{{ route('gedung.update', ['gedung' => $gedung->id]) }}" method="POST">
                     @csrf
                     <!-- Your HTML code -->
-                    
+
                     <div class="mb-3 mt-3">
                         <label class="form-label" for="basic-icon-default-fullname">Nama Gedung</label>
                         <div class="input-group input-group-merge">
@@ -32,7 +32,7 @@
                                 value="{{ old('name', $gedung->name) }}" />
                         </div>
                     </div>
-                    
+
 
                     <button type="submit" class="btn btn-primary">Save</button>
                 </form>
@@ -40,6 +40,32 @@
         </div>
     </div>
     <script>
-    
+        document.getElementById('formConfirmation').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin mengubah data ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
     </script>
 @endsection

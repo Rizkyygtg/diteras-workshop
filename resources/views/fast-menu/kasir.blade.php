@@ -806,8 +806,8 @@
 
             let totalPrice = document.getElementById('total-harga').value;
             let totalPay = document.getElementById('total-bayar').value;
-            let totalPriceInt = totalPrice.replace(",", "");
-            let totalPayInt = totalPay.replace(",", "");
+            let totalPriceInt = totalPrice.replaceAll(",", "");
+            let totalPayInt = totalPay.replaceAll(",", "");
 
             // customer
             let customerName = document.getElementById('nama-customer').value;
@@ -852,58 +852,72 @@
                     };
                 }
 
-
-
-                $.ajax({
-                    type: 'POST',
-                    url: "{{ secure_url(route('transactions.pay')) }}",
-                    data: dataRequest,
-                    beforeSend: function() {
-                        // setting a timeout
-                        Swal.fire({
-                            title: 'Processing...',
-                            onBeforeOpen: () => {
-                                Swal.showLoading();
+                Swal.fire({
+                    title: 'Konfirmasi Pembayaran',
+                    text: `Total Pembayaran: Rp${numberWithCommas(totalPriceInt)}`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, Bayar!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: "{{ secure_url(route('transactions.pay')) }}",
+                            data: dataRequest,
+                            beforeSend: function() {
+                                // setting a timeout
+                                Swal.fire({
+                                    title: 'Processing...',
+                                    onBeforeOpen: () => {
+                                        Swal.showLoading();
+                                    },
+                                    allowOutsideClick: false,
+                                    showConfirmButton: false,
+                                });
                             },
-                            allowOutsideClick: false,
-                            showConfirmButton: false,
-                        });
-                    },
-                    success: function(data) {
-                        Swal.close();
-                        if (data.status) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Transaction Successful!',
-                                text: 'Redirecting to the receipt...',
-                                showConfirmButton: false,
-                                timer: 2000,
-                                allowOutsideClick: false
-                            }).then(function() {
-                                window.open("/admin/struk/" + data.data.id);
-                                location.reload();
-                            });
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Transaction Failed!',
-                                text: data.message,
-                                confirmButtonColor: '#d33',
-                                confirmButtonText: 'OK'
-                            });
-                        }
-                    },
-                    error: function(error) {
-                        Swal.close();
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Transaction Failed!',
-                            text: error.responseJSON.message,
-                            confirmButtonColor: '#d33',
-                            confirmButtonText: 'OK'
+                            success: function(data) {
+                                Swal.close();
+                                if (data.status) {
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Transaction Successful!',
+                                        text: 'Redirecting to the receipt...',
+                                        showConfirmButton: false,
+                                        timer: 2000,
+                                        allowOutsideClick: false
+                                    }).then(function() {
+                                        window.open("/admin/struk/" + data.data.id);
+                                        location.reload();
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Transaction Failed!',
+                                        text: data.message,
+                                        confirmButtonColor: '#d33',
+                                        confirmButtonText: 'OK'
+                                    });
+                                }
+                            },
+                            error: function(error) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Transaction Failed!',
+                                    text: error.responseJSON.message,
+                                    confirmButtonColor: '#d33',
+                                    confirmButtonText: 'OK'
+                                });
+                            }
                         });
                     }
                 });
+
+
+
+
             }
         }
 
@@ -936,9 +950,9 @@
 
 
         const renderDetail = (list) => {
-            
 
-            
+
+
             let detailTransactionContainer = document.getElementById('detail-transaction');
             detailTransactionContainer.innerHTML = '';
 
@@ -1034,7 +1048,7 @@
                         return menu;
                     });
 
-                    
+
 
                     renderDetail(listCart);
 
@@ -1049,19 +1063,19 @@
 
             let totalHargaInput = document.getElementById('total-harga');
 
-            if(listCart.length === 0) {
+            if (listCart.length === 0) {
                 document.getElementById('total-kembalian').innerHTML = 'Rp.0';
                 totalHargaInput.value = 0;
                 return
             }
 
-            
+
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
             totalHarga += pengaturan.biaya_layanan;
             totalHargaInput.value = numberWithCommas(totalHarga);
 
             // Hitung kembalian berdasarkan total bayar
-            let totalBayar = document.getElementById('total-bayar').value; 
+            let totalBayar = document.getElementById('total-bayar').value;
             let totalBayarInt = parseInt(totalBayar.replaceAll(',', '')) || 0;
 
             let kembalian = totalBayarInt - totalHarga;

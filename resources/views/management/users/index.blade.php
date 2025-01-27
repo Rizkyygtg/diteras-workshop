@@ -77,7 +77,7 @@
                             <h5 class="modal-title" id="exampleModalLabel1">Tambah User</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form action="{{ route('users.store') }}" method="post" enctype="multipart/form-data">
+                        <form id="formConfirmation" action="{{ route('users.store') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <div class="modal-body">
                                 <div class="mb-3">
@@ -151,6 +151,34 @@
         </div>
     </div>
     <script>
+        document.getElementById('formConfirmation').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin menambah data ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
+        
         $(document).ready(function() {
 
             $('#delete-user').on('show.bs.modal', function(event) {

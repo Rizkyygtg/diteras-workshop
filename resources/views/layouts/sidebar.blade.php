@@ -3,7 +3,7 @@
         text-decoration: none
     }
 </style>
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+<aside style="z-index: 12;" id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-items: center" href="#" class="app-brand-link d-flex align-items-center justify-content">
             <span style="" class="app-brand-logo demo w-full">
