@@ -47,8 +47,9 @@
                             </div>
                             <div class="form-group mb-3">
                                 <label for="biaya_kurir_10" class="form-label">Biaya Kurir Lebih dari 10 Menu</label>
-                                <input type="number" class="form-control shadow-sm" id="biaya_kurir_10" name="biaya_kurir_10"
-                                    placeholder="Contoh: 5000" value="{{ $pengaturan->biaya_kurir_10 }}">
+                                <input type="number" class="form-control shadow-sm" id="biaya_kurir_10"
+                                    name="biaya_kurir_10" placeholder="Contoh: 5000"
+                                    value="{{ $pengaturan->biaya_kurir_10 }}">
 
                             </div>
                             <div class="col-md-12">
@@ -83,4 +84,5 @@
 
 
         <script></script>
-    @endsection
+    </div>
+@endsection

@@ -9,11 +9,45 @@
     .modal-backdrop.show {
         opacity: 0.3;
     }
+
+    .loadingspinner {
+        pointer-events: none;
+        width: 2.5em;
+        height: 2.5em;
+        border: 0.4em solid transparent;
+        border-color: #eee;
+        border-top-color: #383838;
+        border-radius: 50%;
+        outline: none;
+        animation: loadingspin 1s linear infinite;
+    }
+
+    @keyframes loadingspin {
+        100% {
+            transform: rotate(360deg)
+        }
+    }
+
+    .body-loading {
+        border: none;
+        overflow: hidden;
+
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 </style>
 
 
 <body onload="@yield('onstart')" style="background: rgb(243, 243, 243)">
     <!-- Layout wrapper -->
+    <div id="loading"
+        class="position-fixed w-100 h-100 top-0 start-0 d-flex flex-column justify-content-center align-items-center bg-light"
+        style="z-index: 99999;">
+        <div class="loadingspinner"></div>
+    </div>
 
     <div class="toast-container top-0 end-0 p-3 ">
         <div class="toast fade bg-danger" role="alert" aria-live="assertive" aria-atomic="true">
@@ -58,3 +92,14 @@
     @vite('resources/js/app.js')
 
     @include('layouts.footer')
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const loading = document.getElementById('loading');
+            loading.style.cssText = "display: none !important";
+
+        });
+    </script>
+
+</body>

@@ -54,8 +54,8 @@
             </a>
         </li>
 
-        <li class="menu-item {{ Request::is('admin/penyewaan') ? 'active' : '' }}">
-            <a href="{{ route('dapur') }}" class="menu-link">
+        <li class="menu-item {{ Request::is('admin/peminjaman') ? 'active' : '' }}">
+            <a href="{{ route('peminjaman.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-calendar-event"></i>
                 <div data-i18n="penyewaan">Peminjaman Ruangan</div>
             </a>

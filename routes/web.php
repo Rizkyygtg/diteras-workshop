@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GedungController;
 use App\Http\Controllers\KonfirmasiPesananController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\ReportController;
@@ -55,6 +56,7 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::post("/reports/filter-date", [ReportController::class, "filterByDate"])->name('reports.filter');
 
         Route::get('/dapur', [DapurController::class, 'index'])->name('dapur');
+        Route::get('/peminjaman/dapur', [DapurController::class, 'index_penyewaan'])->name('dapur.penyewaan');
         Route::get('/dapur/{transaction}', [DapurController::class, 'detail'])->name('dapur.show');
         Route::post('/dapur/detail/proses', [DapurController::class, 'prosesMenu'])->name('dapur.proses.menu');
         Route::post('/dapur/proses', [DapurController::class, 'selesaikanPesanan'])->name('dapur.proses');
@@ -75,6 +77,18 @@ Route::prefix("admin")->middleware('auth')->group(function () {
             Route::post('/update/{gedung}', [GedungController::class, 'update'])->name('gedung.update');
             Route::delete('/delete/{gedung}', [GedungController::class, 'destroy'])->name('gedung.destroy');
         });
+
+        Route::prefix('peminjaman')->group(function () {
+            Route::get('/', [PeminjamanController::class, 'index'])->name('peminjaman.index');
+            Route::get('/add', [PeminjamanController::class, 'create'])->name('peminjaman.add');
+            Route::post('/store', [PeminjamanController::class, 'store'])->name('peminjaman.store');
+
+            Route::get('/{transaction}', [PeminjamanController::class, 'detail'])->name('peminjaman.show');
+            Route::get('/pesanan/{transaction}', [PeminjamanController::class, 'pesanan'])->name('peminjaman.pesanan');
+
+            Route::post('/proses', [PeminjamanController::class, 'proses'])->name('peminjaman.proses');
+        });
+
     });
 });
 

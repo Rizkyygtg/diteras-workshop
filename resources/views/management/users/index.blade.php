@@ -98,11 +98,9 @@
                                 <div class="mb-3">
                                     <label for="defaultSelect" class="form-label">Role</label>
                                     <select id="defaultSelect" class="form-select" name="role">
-                                        <option value="">Role</option>
-                                        <option value="waiter">Pelayan</option>
                                         <option value="cashier">Kasir</option>
                                         <option value="admin">Admin</option>
-                                        <option value="chef">Pemasak</option>
+                                        <option value="kurir">Kurir</option>
                                     </select>
                                 </div>
                                 <div class="input-group">

@@ -101,8 +101,8 @@
                                                 <div class="d-flex gap-2">
                                                     <button name="selesaikan"
                                                         class="btn btn-sm btn-outline-success">Selesaikan</button>
-                                                    <button name="cancel"
-                                                        class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                    {{-- <button name="cancel"
+                                                        class="btn btn-sm btn-outline-danger">Cancel</button> --}}
                                                 </div>
                                             </form>
                                         @else
