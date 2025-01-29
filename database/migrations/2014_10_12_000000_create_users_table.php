@@ -15,7 +15,8 @@ return new class extends Migration {
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['admin', 'cashier', 'customer', 'kurir'])->default('admin');
+            $table->tinyInteger('email_verified')->default(0);
+            $table->enum('role', ['admin', 'cashier', 'customer', 'kurir'])->default('customer');
             $table->string('nohp')->nullable();
             $table->text('alamat')->nullable();
             $table->string('token')->nullable();

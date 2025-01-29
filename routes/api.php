@@ -36,8 +36,18 @@ Route::prefix('/v1')->group(function () {
 });
 
 Route::prefix('/v1/validate')->group(function () {
+    // show profile and token
+    Route::get('/profileShow', [MobileTransaction::class, 'tampilProfile']);
+    Route::post('/getTokenCustomer', [ApiAuthController::class, 'getToken']);
+    Route::post('/customerAccount', [ApiAuthController::class, 'editCustomer']);
+
     // Login waiter Chef
-    Route::post('/loginWaiter', [ApiAuthController::class, 'loginUser']);
+    Route::post('/login', [ApiAuthController::class, 'loginUser']);
+    Route::post('/register', [ApiAuthController::class, 'registerUser']);
+    Route::post('/verifKode', [ApiAuthController::class, 'verifKode']);
+    Route::get('/verified/{id}', [ApiAuthController::class, 'verified'])->name('verifiedEmail');
+
+    // get Detail Transaction
     Route::get("/transaction/list", [APITransactionController::class, "findDetailTRansactionByStatus"]);
 });
 
@@ -68,25 +78,33 @@ Route::prefix('/v1/transaction')->group(function () {
     // get biaya kurir 
     Route::get('/customer/biayaKurir', [APITransactionController::class, 'getBiayaKurir']);
 
+    // get Unit Gedung
+    Route::get('/customer/unitGedung', [APITransactionController::class, 'getUnitGedung']);
+
     // Retrieve transactions 
     Route::get('/getWaitingCooking', [ConfirmTransactionController::class, 'pesananMemasak']);
     Route::get('/getCook', [ConfirmTransactionController::class, 'pesananSelesai']);
 
     // Button Confirm 
     Route::post('/confirmToCookAndServed', [ConfirmTransactionController::class, 'prosesPesanan']);
+
+    // cancelled transaction
+    Route::post('/cancelled/transaksi', [ConfirmTransactionController::class, 'cancelledTransaksi']);
 });
 
-// cancelled transaction
-Route::post('/cancelled/transaksi', [MobileTransaction::class, 'cancelledTransaksi']);
 
 Route::prefix('/v1/menu')->group(function () {
     // List Category of Product;
-    Route::get('/productAll', [ApiMenuController::class, 'product']);
+    // Route::get('/productAll/{searchAll?}/', [ApiMenuController::class, 'product'])->where('searchAll', '.*');
+    Route::get('/productAll/{category}/{keyword?}', [ApiMenuController::class, 'product'])->where('category', '.*')->where('keyword', '.*');
+    // Route::get('/searchProduct/{searchAll?}', [ApiMenuController::class, 'searchProduct'])->where('searchAll', '.*');
     Route::get('/food', [ApiMenuController::class, 'product_food']);
     Route::get('/drink', [ApiMenuController::class, 'product_drink']);
 });
 
 Route::get('/v1/noMeja', [ConfirmTransactionController::class, 'getAllNoMeja']);
+
+Route::get("/version", [ApiAuthController::class, "getLastVersion"]);
 
 
 Route::get('test', [TestApiController::class, 'test']);

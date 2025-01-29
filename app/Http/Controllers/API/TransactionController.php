@@ -6,6 +6,7 @@ use App\Exceptions\BadRequestException;
 use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
 use App\Models\DetailTransaction;
+use App\Models\Gedung;
 use App\Models\NoMeja;
 use App\Models\Pengaturan;
 use App\Models\Transaction;
@@ -130,6 +131,16 @@ class TransactionController extends Controller
             return Helper::successResponse($detailTransaction, "success fetch data", 200, true);
         }
         throw new BadRequestException("Ops , please insert status");
+    }
+
+    public function getUnitGedung()
+    {
+        $gedungs = Gedung::all();
+        return response()->json([
+            'data' => $gedungs,
+            'status' => true,
+            'message' => 'success fetch data'
+        ], 200);
     }
 
     public function getBiayaKurir()

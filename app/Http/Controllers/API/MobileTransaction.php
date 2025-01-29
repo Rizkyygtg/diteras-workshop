@@ -37,7 +37,8 @@ class MobileTransaction extends Controller
             $user = User::where('token', $token)->first();
             $customer_id = $user->id;
             $customer_name = $user->name;
-            $alamat = $user->alamat;
+            $gedung = $dataDetailOrderan['gedung_id'];
+            // $alamat = $user->alamat;
 
             // $totalOngkir = Kurir::select('total_biaya_kurir')->where('id_kurir', 3219)->first();
 
@@ -50,10 +51,12 @@ class MobileTransaction extends Controller
             $Transaksi->customer_id = $customer_id;
             $Transaksi->kurir_id = "2";
             $Transaksi->customer_name = $customer_name;
-            $Transaksi->alamat = $alamat;
+            $Transaksi->gedung_id = $gedung;
             $Transaksi->total_pay = $dataDetailOrderan['total_bayar'];
             $Transaksi->total_price = $dataDetailOrderan['total_harga'];
             $Transaksi->total_return = $dataDetailOrderan['kembalian'];
+            $Transaksi->biaya_kurir = $dataDetailOrderan['biaya_kurir'];
+            $Transaksi->biaya_layanan = $dataDetailOrderan['biaya_layanan'];
             $Transaksi->tipe_pesanan = 'diluar';
             $Transaksi->status = 'menunggu';
             $Transaksi->payment_type = $dataDetailOrderan['model_pembayaran'];
@@ -130,7 +133,7 @@ class MobileTransaction extends Controller
             $Transaksi->id = $idTr;
             $Transaksi->customer_id = $customer_id;
             $Transaksi->customer_name = $customer_name;
-            $Transaksi->alamat = $alamat;
+            $Transaksi->gedung_id = null;
             $Transaksi->total_pay = 0;
             $Transaksi->total_price = $dataDetailOrderan['total_harga'];
             $Transaksi->total_return = 0;
@@ -254,6 +257,8 @@ class MobileTransaction extends Controller
                 'total_price' => $transaction->total_price,
                 'total_pay' => $transaction->total_pay,
                 'total_return' => $transaction->total_return,
+                'biaya_kurir' => $transaction->biaya_kurir,
+                'biaya_layanan' => $transaction->biaya_layanan,
                 'customer_name' => $transaction->customer_name,
                 'customer_id' => $transaction->customer_id,
                 'payment_type' => $transaction->payment_type,
@@ -329,10 +334,12 @@ class MobileTransaction extends Controller
                 'total_price' => $transaction->total_price,
                 'total_pay' => $transaction->total_pay,
                 'total_return' => $transaction->total_return,
+                'biaya_kurir' => $transaction->biaya_kurir,
+                'biaya_layanan' => $transaction->biaya_layanan,
                 'customer_name' => $transaction->customer_name,
                 'customer_id' => $transaction->customer_id,
                 'payment_type' => $transaction->payment_type,
-                'alamat' => $transaction->alamat,
+                'alamat' => $transaction->gedung,
                 'nomeja' => $transaction->nomeja,
                 'tipe_pesanan' => $transaction->tipe_pesanan,
                 'status' => $transaction->status,
@@ -404,10 +411,12 @@ class MobileTransaction extends Controller
                 'total_price' => $transaction->total_price,
                 'total_pay' => $transaction->total_pay,
                 'total_return' => $transaction->total_return,
+                'biaya_kurir' => $transaction->biaya_kurir,
+                'biaya_layanan' => $transaction->biaya_layanan,
                 'customer_name' => $transaction->customer_name,
                 'customer_id' => $transaction->customer_id,
                 'payment_type' => $transaction->payment_type,
-                'alamat' => $transaction->alamat,
+                'alamat' => $transaction->gedung,
                 'nomeja' => $transaction->nomeja,
                 'tipe_pesanan' => $transaction->tipe_pesanan,
                 'status' => $transaction->status,
@@ -533,8 +542,7 @@ class MobileTransaction extends Controller
             ]);
         }
 
-        // return $user;
-        $transactions = Transaction::with(['detailTransaction.menu', 'customer'])
+        $transactions = Transaction::with(['detailTransaction.menu', 'customer', 'gedung'])
             ->where('kurir_id', $user->id)
             ->where('status', 'dikirim')
             ->orderBy('created_at', 'desc')
@@ -548,12 +556,68 @@ class MobileTransaction extends Controller
             ]);
         }
 
-        // 
+        $formattedTransactions = $transactions->map(function ($transaction) {
+            return [
+                'id' => $transaction->id,
+                'total_price' => $transaction->total_price,
+                'total_pay' => $transaction->total_pay,
+                'total_return' => $transaction->total_return,
+                'biaya_kurir' => $transaction->biaya_kurir,
+                'biaya_layanan' => $transaction->biaya_layanan,
+                'customer_name' => $transaction->customer_name,
+                'nohp' => $transaction->customer->nohp,
+                'customer_id' => $transaction->customer_id,
+                'payment_type' => $transaction->payment_type,
+                'alamat' => $transaction->alamat,
+                'nomeja' => $transaction->nomeja,
+                'tipe_pesanan' => $transaction->tipe_pesanan,
+                'status' => $transaction->status,
+                'gedung' => $transaction->gedung ? $transaction->gedung->name : null,
+                'created_at' => $transaction->created_at,
+                'updated_at' => $transaction->updated_at,
+                'detail_transaction' => $transaction->detailTransaction->map(function ($detail) {
+                    return [
+                        'id' => $detail->id,
+                        'menu_id' => $detail->menu_id,
+                        'transaction_id' => $detail->transaction_id,
+                        'qty' => $detail->qty,
+                        'sub_total' => $detail->sub_total,
+                        'status' => $detail->status,
+                        'created_at' => $detail->created_at,
+                        'updated_at' => $detail->updated_at,
+                        'menu' => [
+                            'id' => $detail->menu->id,
+                            'name' => $detail->menu->name,
+                            'category' => $detail->menu->category,
+                            'status' => $detail->menu->status,
+                            'harga_jual' => $detail->menu->harga_jual,
+                            'harga_beli' => $detail->menu->harga_beli,
+                            'picture' => $detail->menu->picture,
+                            'created_at' => $detail->menu->created_at,
+                            'updated_at' => $detail->menu->updated_at,
+                        ]
+                    ];
+                })
+            ];
+        });
+
         return response()->json([
-            'data' => $transactions,
+            'data' => $formattedTransactions,
             'code' => 200,
             'status' => true
         ]);
+    }
+
+    public function tampilProfile(Request $request)
+    {
+
+        $token = $request->bearerToken();
+        $customer = User::where('token', $token)->first();
+
+        if (!$token) {
+            return $this->sendMassage('Customer tidak ditemukan', 400, false);
+        }
+        return $this->sendMassage($customer, 200, true);
     }
 
     public function sendMassage($text, $kode, $status)

@@ -28,6 +28,11 @@ class Transaction extends Model
 
     public $incrementing = false;
 
+    public function gedung()
+    {
+        return $this->belongsTo(Gedung::class, 'gedung_id');
+    }
+
     public function table()
     {
         return $this->belongsTo(Table::class, 'table_id');

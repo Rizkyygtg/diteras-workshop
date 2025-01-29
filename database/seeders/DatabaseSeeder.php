@@ -8,6 +8,7 @@ use App\Models\Gedung;
 use App\Models\Menu;
 use App\Models\Pengaturan;
 use App\Models\User;
+use App\Models\VersionMobile;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -37,6 +38,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Customer',
             'email' => 'customer@gmail.com',
+            'email_verified' => 1,
             'password' => bcrypt('rahasia'),
             'role' => 'customer',
             'nohp' => '081234567890',
@@ -44,6 +46,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Kurir',
             'email' => 'kurir@gmail.com',
+            'email_verified' => 1,
             'password' => bcrypt('rahasia'),
             'role' => 'kurir',
             'nohp' => '081234567890',
@@ -57,6 +60,11 @@ class DatabaseSeeder extends Seeder
             'category' => 'rice',
             'status' => 'available',
 
+        ]);
+
+        VersionMobile::create([
+            'version_number' => '1',
+            'keterangan' => 'Initial Release',
         ]);
 
         $gedung = ['Gedung TI', 'Gedung Kesehatan'];
