@@ -20,16 +20,27 @@
 
 @section('content')
     <div class="container">
-        <div class="card px-2 py-2 mb-4">
+        {{-- <div class="card px-2 py-2 mb-4">
             <div class="d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Data Transaksi</h5>
 
             </div>
             <!-- Additional content related to "Data Menu" goes here -->
-        </div>
+
+            
+        </div> --}}
+
+        <ul class="nav nav-underline">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/admin/dapur">Transaksi</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/admin/peminjaman/dapur">Peminjaman Ruangan</a>
+            </li>
+        </ul>
 
 
-        <div class="card">
+        <div class="card mt-4">
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="example" class="display">
@@ -74,8 +85,7 @@
                                             </div> --}}
                                             <div class="col-4">
                                                 <button class="btn">
-                                                    <a
-                                                        href="{{ route('dapur.show', ['transaction' => $item->id]) }}">
+                                                    <a href="{{ route('dapur.show', ['transaction' => $item->id]) }}">
                                                         <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
                                                     </a>
                                                 </button>

@@ -6,7 +6,9 @@ use App\Http\Controllers\API\ApiTransaksiController;
 use App\Http\Controllers\API\ConfirmTransactionController;
 use App\Http\Controllers\API\MobileTransaction;
 use App\Http\Controllers\API\TransactionController as APITransactionController;
+use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\TestApiController;
+use App\Models\Peminjaman;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +35,7 @@ Route::prefix('/v1')->group(function () {
     Route::post("/kasir/search", [APITransactionController::class, "searchByCustomerName"])->name('search-transactions');
     Route::post("/transaction/pay", [APITransactionController::class, 'transactionPay'])->name('transactions.pay');
     Route::get("/transaction/list", [APITransactionController::class, "findDetailTRansactionByStatus"]);
+    Route::post("/peminjaman/pesanan/pay", [PeminjamanController::class, 'proses_pesanan'])->name('peminjaman.pesanan.pay');
 });
 
 Route::prefix('/v1/validate')->group(function () {

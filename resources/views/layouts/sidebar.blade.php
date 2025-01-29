@@ -3,7 +3,7 @@
         text-decoration: none
     }
 </style>
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+<aside style="z-index: 12;" id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-items: center" href="#" class="app-brand-link d-flex align-items-center justify-content">
             <span style="" class="app-brand-logo demo w-full">
@@ -54,8 +54,8 @@
             </a>
         </li>
 
-        <li class="menu-item {{ Request::is('admin/penyewaan') ? 'active' : '' }}">
-            <a href="{{ route('dapur') }}" class="menu-link">
+        <li class="menu-item {{ Request::is('admin/peminjaman') ? 'active' : '' }}">
+            <a href="{{ route('peminjaman.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-calendar-event"></i>
                 <div data-i18n="penyewaan">Peminjaman Ruangan</div>
             </a>
@@ -65,6 +65,12 @@
         @if (auth()->user()->role == 'admin')
             <li class="menu-header small text-uppercase">
                 <span class="menu-header-text">Management</span>
+            </li>
+            <li class="menu-item {{ Request::is('admin/gedung') ? 'active' : '' }}">
+                <a href="{{ url('/admin/gedung') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-building"></i>
+                    <div data-i18n="Basic">Gedung</div>
+                </a>
             </li>
             <li class="menu-item {{ Request::is('admin/menus') ? 'active' : '' }}">
                 <a href="{{ url('/admin/menus') }}" class="menu-link">

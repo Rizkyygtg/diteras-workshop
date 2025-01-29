@@ -213,14 +213,8 @@
             var dataKeuntungan = {
                 labels: ['Total Keuntungan'],
                 datasets: [{
-                    label: 'JTI Merch',
-                    data: [chartKeuntungan * ({{ $pengaturan->keuntungan_diteras * 0.1 }})],
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    borderWidth: 1
-                }, {
                     label: 'JTI Nova',
-                    data: [chartKeuntungan * ({{ $pengaturan->keuntungan_jtinova * 0.1 }})],
+                    data: [chartKeuntungan],
                     backgroundColor: 'rgba(255, 99, 132, 0.2)',
                     borderColor: 'rgba(255, 99, 132, 1)',
                     borderWidth: 1

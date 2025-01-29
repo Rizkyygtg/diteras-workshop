@@ -14,10 +14,23 @@ class DapurController extends Controller
         $transactions = Transaction::where('status', 'diproses')
             ->with('detailTransaction.menu')
             ->orderBy('created_at', 'desc')
+            ->where('kategori', 'biasa')
             ->get();
 
 
         return view('dapur.dapur', [
+            'transactions' => $transactions
+        ]);
+    }
+    public function index_penyewaan()
+    {
+        $transactions = Transaction::where('status', 'diproses')
+            ->with('detailTransaction.menu')
+            ->orderBy('created_at', 'desc')
+            ->where('kategori', 'penyewaan')
+            ->get();
+
+        return view('dapur.penyewaan', [
             'transactions' => $transactions
         ]);
     }

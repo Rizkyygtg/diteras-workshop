@@ -13,11 +13,11 @@
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Edit User</h5>
-                <small class="text-muted float-end">JTI-Merch</small>
+                <small class="text-muted float-end">Diteras</small>
             </div>
             <div class="card-body">
 
-                <form action="{{ route('users.update', ['user' => $user->id]) }}" method="POST" enctype="multipart/form-data">
+                <form id="formConfirmation" action="{{ route('users.update', ['user' => $user->id]) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('put')
                     <div class="d-flex align-items-start align-items-sm-center gap-4 mt-2">
@@ -58,12 +58,10 @@
                     <div class="mb-3">
                         <label for="defaultSelect" class="form-label">Role</label>
                         <select id="defaultSelect" class="form-select" name="role">
-                            <option value="">Pilih Role User</option>
-                            <option value="waiter" @if ($user->role == 'waiter') selected @endif>Pelayan</option>
                             <option value="cashier" @if ($user->role == 'cashier') selected @endif> Kasir
                             </option>
                             <option value="admin" @if ($user->role == 'admin') selected @endif>Admin</option>
-                            <option value="chef" @if ($user->role == 'chef') selected @endif> Pemasak
+                            <option value="kurir" @if ($user->role == 'kurir') selected @endif> Kurir
                             </option>
                         </select>
                     </div>
@@ -74,6 +72,34 @@
         </div>
     </div>
     <script>
+        document.getElementById('formConfirmation').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin mengubah data ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
+
         $(document).ready(function() {
             // Listen for the change event on the file input
             $('#upload').change(function() {

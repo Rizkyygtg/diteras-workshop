@@ -17,7 +17,7 @@
             </div>
             <div class="card-body">
 
-                <form action="{{ route('menus.update', ['menu' => $menu->id]) }}" method="POST"
+                <form id="formConfirmation" action="{{ route('menus.update', ['menu' => $menu->id]) }}" method="POST"
                     enctype="multipart/form-data">
                     @csrf
                     @method('put')
@@ -106,6 +106,34 @@
         </div>
     </div>
     <script>
+        document.getElementById('formConfirmation').addEventListener('submit', function(event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Data',
+                text: "Apakah kamu yakin ingin mengubah data ini ?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, simpan!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        html: 'Please wait...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        allowEnterKey: false,
+                        showConfirmButton: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    this.submit();
+                }
+            });
+        });
+
         $(document).ready(function() {
             // Listen for the change event on the file input
             $('#upload').change(function() {

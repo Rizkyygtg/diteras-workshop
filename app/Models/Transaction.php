@@ -68,4 +68,8 @@ class Transaction extends Model
         return Carbon::parse($value)->format('Y-m-d H:i:s');
     }
 
+    public function peminjaman(){
+        return $this->hasOne(Peminjaman::class, 'transaction_id', 'id');
+    }
+
 }

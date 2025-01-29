@@ -74,8 +74,9 @@
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
+                                <th>Kategori</th>
                                 <th>Metode Pembayaran</th>
-                                <th>Status</th>
+                                <th>Tanggal</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
@@ -96,15 +97,9 @@
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
+                                    <td><span class="badge bg-label-secondary">{{ $item->kategori == 'biasa' ? 'Biasa' : 'Peminjaman' }}</span></td>
                                     <td><span class="badge bg-label-danger">{{ $item->payment_type }}</span></td>
-
-                                    <td>
-                                        @if ($item->status == 'wait')
-                                            <span class="badge bg-label-warning">Menunggu Pembayaran</span>
-                                        @else
-                                            <span class="badge bg-label-success">Sudah Pembayaran</span>
-                                        @endif
-                                    </td>
+                                    <td>{{ $item->created_at }}</td>
                                     <td>
                                         <div class="row gap-1">
                                             {{-- <div class="col-4">
@@ -133,22 +128,15 @@
                                 <td>Rp.{{ number_format($keuntungan) }}</td>
                             </tr>
                             <tr>
-                                <td colspan="8" style="text-align: right;">D-Teras : </td>
-                                <td>Rp.{{ number_format($keuntungan * ($pengaturan->keuntungan_diteras * 0.1)) }}</td>
-                            </tr>
-                            <tr>
-                                <td colspan="8" style="text-align: right;">JTI Nova : </td>
-                                <td>Rp.{{ number_format($keuntungan * ($pengaturan->keuntungan_jtinova * 0.1)) }}</td>
-                            </tr>
-                            <tr>
                                 <th>No</th>
                                 <th>Kode TR</th>
                                 <th>Total Harga</th>
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
-                                <th>Status</th>
+                                <th>Kategori</th>
                                 <th>Metode Pembayaran</th>
+                                <th>Tanggal</th>
                                 <th>Aksi</th>
                             </tr>
                         </tfoot>
