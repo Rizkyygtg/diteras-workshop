@@ -85,7 +85,7 @@
                                             </div> --}}
                                             <div class="col-4">
                                                 <button class="btn">
-                                                    <a href="{{ route('dapur.show', ['transaction' => $item->id]) }}">
+                                                    <a href="{{ route('peminjaman.show', ['transaction' => $item->id]) }}">
                                                         <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
                                                     </a>
                                                 </button>

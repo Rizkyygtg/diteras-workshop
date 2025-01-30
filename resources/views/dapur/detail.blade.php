@@ -16,7 +16,7 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-12">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price) }} 💸
+                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan) }} 💸
                             </h5>
                             <div class="d-flex gap-md-5 flex-wrap">
                                 <p class="card-title">Total Bayar : Rp. {{ number_format($transaction->total_pay) }}</p>
@@ -116,7 +116,7 @@
                         <tfoot>
                             <tr>
                                 <th colspan="7" style="text-align: right">Total :</th>
-                                <th>Rp. {{ number_format($transaction->total_price) }}</th>
+                                <th>Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan) }}</th>
 
                             </tr>
 

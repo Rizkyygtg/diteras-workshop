@@ -183,7 +183,7 @@ class TransactionController extends Controller
     public function show(string $id)
     {
         //
-        $transaction = Transaction::where('id', $id)->where('status', 'selesai')->with('detailTransaction', 'detailTransaction.menu')->first();
+        $transaction = Transaction::where('id', $id)->where('status', 'selesai')->with('detailTransaction', 'detailTransaction.menu', 'peminjaman')->first();
 
         return view('financials.transaction.detail', ['transaction' => $transaction]);
     }

@@ -125,7 +125,7 @@
                             </tr>
                             <tr>
                                 <th colspan="7" style="text-align: right">Total Harga :</th>
-                                <th>Rp. {{ number_format($pengaturan->biaya_layanan + $transaction->total_price) }}</th>
+                                <th>Rp. {{ number_format($pengaturan->biaya_layanan + $transaction->total_price + $transaction->peminjaman->biaya_sewa) }}</th>
                             </tr>
 
                         </tfoot>
@@ -155,7 +155,7 @@
                                     <div class="col-12 mb-3">
                                         <label for="total_harga" class="form-label">Total Harga</label>
                                         <input id="total_harga" readonly name="total_harga"
-                                            value="{{ number_format($transaction->total_price) }}" class="form-control" />
+                                            value="{{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->peminjaman->biaya_sewa) }}" class="form-control" />
                                     </div>
                                     <div class="col-12 mb-3">
                                         <label for="total_bayar" class="form-label">Total Bayar</label>

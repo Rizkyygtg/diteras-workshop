@@ -22,12 +22,15 @@ class PeminjamanController extends Controller
             'metode_pembayaran' => 'required',
         ]);
 
+        $transaction = Transaction::find($request->transaction_id);
+
         $total_price = str_replace(',', '', $request->total_harga);
+
         $total_pay = str_replace(',', '', $request->total_bayar);
         $total_return = $total_pay - $total_price;
 
-        $transaction = Transaction::find($request->transaction_id);
-        $transaction->total_price = $total_price;
+
+        $transaction->total_price = $total_price - $transaction->biaya_layanan;
         $transaction->total_pay = $total_pay;
         $transaction->total_return = $total_return;
         $transaction->payment_type = $request->metode_pembayaran;
@@ -105,9 +108,9 @@ class PeminjamanController extends Controller
 
                 $transaction = new Transaction;
                 $transaction->id = $idTr;
-                $transaction->total_price = $price;
-                $transaction->total_pay = $price;
-                $transaction->total_return = $price;
+                $transaction->total_price = 0;
+                $transaction->total_pay = 0;
+                $transaction->total_return = 0;
                 $transaction->customer_name = $request->customer_name;
                 $transaction->tipe_pesanan = 'ditempat';
                 $transaction->kategori = 'penyewaan';
@@ -186,6 +189,8 @@ class PeminjamanController extends Controller
         $transaction = Transaction::find($request->transaction['id']);
         $transaction->biaya_layanan = $request->biaya_layanan;
 
+
+
         $update_price = $transaction->total_price;
 
         foreach ($request->input('cart') as $key => $value) {
@@ -201,6 +206,7 @@ class PeminjamanController extends Controller
         }
 
         $transaction->total_price = $update_price;
+
         $transaction->save();
 
         return response()->json([

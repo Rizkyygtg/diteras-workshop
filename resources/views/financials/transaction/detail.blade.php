@@ -5,8 +5,8 @@
 @endsection
 
 @section('search')
-    <a href="{{ route('transactions.index') }}" style="text-decoration: none; margin-right: 5px">Data Pengeluaran /
-    </a><span>Detail Pengeluaran</span>
+    <a href="{{ route('transactions.index') }}" style="text-decoration: none; margin-right: 5px">Transaksi /
+    </a><span>Detail Transaksi</span>
 @endsection
 
 @section('content')
@@ -16,7 +16,7 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-7">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price) }} 💸
+                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir) }} 💸
                             </h5>
                             <p class="mb-4">
                                 Status Transaksi : <span class="badge bg-label-danger">Selesai</span>
@@ -74,6 +74,46 @@
                                 <th>Rp. {{ number_format($transaction->total_price) }}</th>
                                 
                             </tr>
+                            
+                            
+
+                            @php
+                                $pesanan = 0;
+
+                                foreach ($transaction->detailTransaction as $key => $value) {
+                                    # code...
+                                    $pesanan += $value->sub_total;
+                                }
+                            @endphp
+
+
+                            <tr>
+                                <th colspan="6" style="text-align: right">Biaya Pesanan :</th>
+                                <th>Rp. {{ number_format($pesanan) }}</th>
+                                
+                            </tr>
+                            
+                            <tr>
+                                <th colspan="6" style="text-align: right">Biaya Layanan :</th>
+                                <th>Rp. {{ number_format($transaction->biaya_layanan) }}</th>
+                                
+                            </tr>
+                            
+                            <tr>
+                                <th colspan="6" style="text-align: right">Biaya Kurir :</th>
+                                <th>Rp. {{ number_format($transaction->biaya_kurir) }}</th>
+                                
+                            </tr>
+                            @if ($transaction->peminjaman)
+                            <tr>
+                                <th colspan="6" style="text-align: right">Biaya Sewa :</th>
+                                <th>Rp. {{ number_format($transaction->peminjaman->biaya_sewa) }}</th>
+                                
+                            </tr>
+                                
+                            @endif
+                            
+
                         </tfoot>
                     </table>
                 </div>
