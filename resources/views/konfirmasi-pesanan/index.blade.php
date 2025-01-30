@@ -155,7 +155,8 @@
                                     <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
                                         Close
                                     </button>
-                                    <button disabled id="submitProses" type="submit" class="btn btn-primary">Proses Pesanan</button>
+                                    <button disabled id="submitProses" type="submit" class="btn btn-primary">Proses
+                                        Pesanan</button>
                                 </div>
                             </form>
                         </div>
@@ -240,7 +241,7 @@
                     </div>
                     <div class="col">
                         <label for="">Alamat</label>
-                        <input disabled type="text" name="alamat" value="${item.alamat ?? "-"}" class="form-control">
+                        <input disabled type="text" name="alamat" value="${item.gedung.name ?? "-"}" class="form-control">
                     </div>
                     <div class="col">
                         <label for="">No HP</label>

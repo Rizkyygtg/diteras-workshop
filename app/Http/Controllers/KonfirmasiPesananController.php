@@ -10,7 +10,7 @@ class KonfirmasiPesananController extends Controller
     public function index()
     {
 
-        $transactions = Transaction::with('customer')->where('status', 'menunggu')
+        $transactions = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
             ->with('detailTransaction.menu')
             ->orderBy('created_at', 'desc')
             ->get();

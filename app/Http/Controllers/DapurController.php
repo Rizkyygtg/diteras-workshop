@@ -50,11 +50,8 @@ class DapurController extends Controller
     {
         $detail = DetailTransaction::findOrFail($request->id);
         // return $detail;
-        if ($request->has('selesaikan')) {
-            $detail->status = 'selesai';
-        } else {
-            $detail->status = 'dibatalkan';
-        }
+        $detail->status = 'selesai';
+    
         $detail->save();
 
         return redirect()->back();
