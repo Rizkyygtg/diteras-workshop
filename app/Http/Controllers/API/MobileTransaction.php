@@ -137,6 +137,7 @@ class MobileTransaction extends Controller
             $Transaksi->total_pay = 0;
             $Transaksi->total_price = $dataDetailOrderan['total_harga'];
             $Transaksi->total_return = 0;
+            $Transaksi->biaya_layanan = $dataDetailOrderan['biaya_layanan'];
             $Transaksi->tipe_pesanan = 'ditempat';
             $Transaksi->status = 'menunggu';
             $Transaksi->payment_type = $dataDetailOrderan['model_pembayaran'];

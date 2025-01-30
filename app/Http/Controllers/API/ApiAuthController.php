@@ -38,18 +38,21 @@ class ApiAuthController extends Controller
         if ($validadte->fails()) {
             return $this->sendMassage($validadte->errors()->first(), 400, false);
         } else {
-            $Waiter = User::where('email', $dataEmail)->first();
-            if ($Waiter) {
-                if (Hash::check($request->password, $Waiter->password)) {
-                    $token = Str::random(200);
-                    User::where('email', $dataEmail)->update([
-                        'token' => $token,
-                        'fcm_token' => $dataTokenFcm,
-                    ]);
-                    $dataWaiter = User::where('email', $dataEmail)->first();
-                    return $this->sendMassage($dataWaiter, 200, true);
+            $User = User::where('email', $dataEmail)->first();
+            if ($User) {
+                if ($User->email_verified == true) {
+                    if (Hash::check($request->password, $User->password)) {
+                        $token = Str::random(200);
+                        User::where('email', $dataEmail)->update([
+                            'token' => $token,
+                            'fcm_token' => $dataTokenFcm,
+                        ]);
+                        $dataWaiter = User::where('email', $dataEmail)->first();
+                        return $this->sendMassage($dataWaiter, 200, true);
+                    }
+                    return $this->sendMassage('Password salah', 400, false);
                 }
-                return $this->sendMassage('Password salah', 400, false);
+                return $this->sendMassage('Akun anda belum terverifikasi', 400, false);
             }
             return $this->sendMassage('Username tidak ditemukan', 400, false);
         }
