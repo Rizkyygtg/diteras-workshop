@@ -127,7 +127,7 @@ class PeminjamanController extends Controller
             return back()->with('error', 'Failed to submit booking request');
         } catch (\Exception $e) {
 
-            dd($e->getMessage());
+            // dd($e->getMessage());
             return back()->with('error', 'Error: ' . $e->getMessage());
         }
     }
@@ -184,6 +184,7 @@ class PeminjamanController extends Controller
         }
 
         $transaction = Transaction::find($request->transaction['id']);
+        $transaction->biaya_layanan = $request->biaya_layanan;
 
         $update_price = $transaction->total_price;
 

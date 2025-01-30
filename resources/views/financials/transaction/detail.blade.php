@@ -49,13 +49,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @php
-                                $keuntungan = 0;
-                            @endphp
                             @foreach ($transaction->detailTransaction as $item)
-                                @php
-                                    $keuntungan += ($item->menu->harga_jual - $item->menu->harga_beli) * $item->qty;
-                                @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->menu->name }}</td>
@@ -78,11 +72,6 @@
                             <tr>
                                 <th colspan="6" style="text-align: right">Total :</th>
                                 <th>Rp. {{ number_format($transaction->total_price) }}</th>
-                                
-                            </tr>
-                            <tr>
-                                <th colspan="6" style="text-align: right">Keuntungan :</th>
-                                <th>Rp. {{ number_format($keuntungan) }}</th>
                                 
                             </tr>
                         </tfoot>
