@@ -5,7 +5,8 @@
 </style>
 <aside style="z-index: 12;" id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
-        <a style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-items: center" href="#" class="app-brand-link d-flex align-items-center justify-content">
+        <a style="width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; justify-items: center"
+            href="#" class="app-brand-link d-flex align-items-center justify-content">
             <span style="" class="app-brand-logo demo w-full">
                 <img src="{{ asset('assets/img/logoo.png') }}" height="70px" alt="">
 
@@ -42,8 +43,10 @@
         <li class="menu-item {{ Request::is('admin/konfirmasi-pesanan') ? 'active' : '' }}">
             <a href="{{ route('konfirmasi-pesanan') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-transfer"></i>
-
                 <div data-i18n="konfirmasi-pesanan">Konfirmasi Pesanan</div>
+                @if ($count_konfirmasi_pesanan > 0)
+                    <span class="badge bg-danger rounded-pill ms-auto">{{ $count_konfirmasi_pesanan }}</span>
+                @endif
             </a>
         </li>
 
@@ -51,6 +54,9 @@
             <a href="{{ route('dapur') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-restaurant"></i>
                 <div data-i18n="dapur">Dapur</div>
+                @if ($count_dapur > 0)
+                    <span class="badge bg-danger rounded-pill ms-auto">{{ $count_dapur }}</span>
+                @endif
             </a>
         </li>
 
@@ -128,7 +134,7 @@
                 <div data-i18n="Basic">Pengaturan</div>
             </a>
         </li>
-        
+
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Authentikasi</span>
         </li>

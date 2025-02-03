@@ -7,6 +7,7 @@ use App\Models\Spending;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class DashboardController extends Controller
 {
@@ -22,6 +23,14 @@ class DashboardController extends Controller
         $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
         $totalProfitToday = $totalPriceToday - $totalSpend;
         $allMonths = range(1, 12);
+
+        try {
+            $response = Http::get('https://jtinova.com/api/calender');
+            $calender = $response->json();
+
+        } catch (\Exception $e) {
+            $calender = [];
+        }
 
         // Ambil pendapatan per bulan
         $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price), 0) as total_income, MONTH(created_at) as month')
@@ -106,7 +115,8 @@ class DashboardController extends Controller
             'totalSpend' => $totalSpend,  
             'chartKeuntungan' => $keuntungan, 
             'pengaturan' => $pengaturan,
-            'total_peminjaman' => $totalPeminjaman
+            'total_peminjaman' => $totalPeminjaman,
+            'calender' => $calender
         ]);
     }
 }

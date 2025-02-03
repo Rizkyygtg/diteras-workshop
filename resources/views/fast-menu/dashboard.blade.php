@@ -21,7 +21,8 @@
                                 <div class="card-body">
                                     <h5 class="card-title text-primary">Pendapatan Hari ini 🎉</h5>
                                     <p class="mb-4">
-                                        Kamu memiliki pendapatan <span class="fw-bold">Rp.{{ number_format($total_price_today) }}</span>
+                                        Kamu memiliki pendapatan <span
+                                            class="fw-bold">Rp.{{ number_format($total_price_today) }}</span>
                                         untuk melihat detail pendapatan silahkan klik tombol dibawah
                                     </p>
                                     <a href="{{ route('transactions.index') }}" class="btn btn-sm btn-outline-primary">Lihat
@@ -101,6 +102,7 @@
                         </div>
                     </div>
                 </div>
+
                 <!--/ Total Revenue -->
                 <div class="col-12 col-md-8 col-lg-4 order-3 order-md-2">
                     <div class="row">
@@ -161,8 +163,8 @@
                                                 class="rounded" />
                                         </div>
                                         <div class="dropdown">
-                                            <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false">
+                                            <button class="btn p-0" type="button" id="cardOpt1"
+                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="bx bx-dots-vertical-rounded"></i>
                                             </button>
                                             <div class="dropdown-menu" aria-labelledby="cardOpt1">
@@ -188,6 +190,18 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-12 col-lg-8 order-2 order-md-3 order-lg-2 mb-4">
+                    <div class="card">
+                        <div class="row row-bordered g-0">
+                            <div class="col-md-12">
+                                <h5 class="card-header m-0 me-2 pb-3">Peminjaman Ruangan</h5>
+                                <div class="p-4">
+                                    <div id="calendar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="row">
                 <!-- Order Statistics -->
@@ -204,6 +218,7 @@
         </div>
         <!-- / Content -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
 
         @php
             $data = json_decode($chartDataJson);
@@ -213,6 +228,60 @@
 
         @endphp
         <script>
+            const listEvent = @json($calender);
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var calendarEl = document.getElementById('calendar');
+
+                var calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: 'dayGridMonth',
+                    headerToolbar: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                    },
+                    slotMinTime: '07:00:00',
+                    slotMaxTime: '18:00:00',
+                    eventTimeFormat: {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    },
+                    eventDisplay: 'block',
+                    displayEventTime: true,
+                    eventColor: '#378006',
+                    eventDidMount: function(info) {
+                        // Add tooltip showing event title and time
+                        const startTime = info.event.start.toLocaleTimeString('en-US', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                        });
+                        const endTime = info.event.end.toLocaleTimeString('en-US', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                        });
+                        $(info.el).tooltip({
+                            title: `${info.event.title}\nTime: ${startTime} - ${endTime}`,
+                            placement: 'top',
+                            trigger: 'hover',
+                            container: 'body'
+                        });
+                    },
+                    events: listEvent.map(item => {
+                        return {
+                            title: `${item["nama Ruangan"]} (${item['Tipe ruangan']})`,
+                            start: item.start_time,
+                            end: item.end_time,
+                            backgroundColor: '#0d6efd',
+                            borderColor: '#0d6efd'
+                        }
+                    })
+                });
+
+                calendar.render();
+            });
             // Data contoh untuk grafik
             var chartKeuntungan = @json($chartKeuntungan);
 
