@@ -32,7 +32,7 @@
                                 <input type="file" id="upload" class="account-file-input"
                                     accept="image/png, image/jpeg" hidden name="picture" />
                             </label>
-                            <p class="text-muted mb-0">Allowed JPG or PNG. Max size of 2 MB</p>
+                            <p class="text-muted mb-0">Allowed JPG or PNG. Max size of 8 MB</p>
                         </div>
                     </div>
                     <div class="mb-3 mt-3">

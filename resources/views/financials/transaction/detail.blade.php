@@ -71,7 +71,7 @@
                         <tfoot>
                             <tr>
                                 <th colspan="6" style="text-align: right">Total :</th>
-                                <th>Rp. {{ number_format($transaction->total_price) }}</th>
+                                <th>Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir) }}</th>
                                 
                             </tr>
                             

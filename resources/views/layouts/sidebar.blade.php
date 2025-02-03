@@ -47,7 +47,7 @@
             </a>
         </li>
 
-        <li class="menu-item {{ Request::is('admin/dapur') ? 'active' : '' }}">
+        <li class="menu-item {{ Request::is('admin/dapur') || Request::is('admin/peminjaman/dapur') ? 'active' : '' }}">
             <a href="{{ route('dapur') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-restaurant"></i>
                 <div data-i18n="dapur">Dapur</div>

@@ -2,6 +2,12 @@
 @section('title')
     Dashboard
 @endsection
+
+
+@section('search')
+    <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Dashboard</span>
+@endsection
+
 @section('content')
     <div class="content-wrapper">
         <!-- Content -->
@@ -15,7 +21,7 @@
                                 <div class="card-body">
                                     <h5 class="card-title text-primary">Pendapatan Hari ini 🎉</h5>
                                     <p class="mb-4">
-                                        Kamu memiliki pendapatan<span class="fw-bold">Rp.{{ $total_price_today }}</span>
+                                        Kamu memiliki pendapatan <span class="fw-bold">Rp.{{ number_format($total_price_today) }}</span>
                                         untuk melihat detail pendapatan silahkan klik tombol dibawah
                                     </p>
                                     <a href="{{ route('transactions.index') }}" class="btn btn-sm btn-outline-primary">Lihat
@@ -166,7 +172,7 @@
                                         </div>
                                     </div>
                                     <span class="fw-semibold d-block mb-1">Peminjaman Hari Ini</span>
-                                    <h3 class="card-title mb-2">Rp.{{ number_format(30000) }}</h3>
+                                    <h3 class="card-title mb-2">Rp.{{ number_format($total_peminjaman) }}</h3>
                                 </div>
                             </div>
                         </div>
@@ -176,7 +182,7 @@
                     <div class="card">
                         <div class="row row-bordered g-0">
                             <div class="col-md-12">
-                                <h5 class="card-header m-0 me-2 pb-3">Total Keuntungan Perbulan</h5>
+                                <h5 class="card-header m-0 me-2 pb-3">Total Biaya Layanan Perbulan</h5>
                                 <canvas id="chartKeuntungan"></canvas>
                             </div>
                         </div>

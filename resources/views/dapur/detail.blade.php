@@ -31,7 +31,7 @@
                                 </p>
                                 <p class="">
                                     {{ $transaction->tipe_pesanan == 'ditempat' ? 'No Meja' : 'Alamat' }} : <span
-                                        class="badge bg-label-danger">{{ $transaction->tipe_pesanan == 'ditempat' ? '7' : 'Gedung TI' }}</span>
+                                        class="badge bg-label-danger">{{ $transaction->tipe_pesanan == 'ditempat' ? $transaction->nomeja : $transaction->gedung->name }}</span>
                                 </p>
                             </div>
                             <div class="d-flex flex-wrap gap-2 mt-4">

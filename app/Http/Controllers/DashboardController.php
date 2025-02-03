@@ -16,8 +16,8 @@ class DashboardController extends Controller
 
         $pengaturan = Pengaturan::first();
         $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->sum('total_price');
-        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'cash')->sum('total_price');
-        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'qris')->sum('total_price');
+        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('kategori', 'biasa')->where('payment_type', 'cash')->sum('total_price');
+        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('kategori', 'biasa')->where('payment_type', 'qris')->sum('total_price');
         $totalPrice = Transaction::sum('total_price');
         $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
         $totalProfitToday = $totalPriceToday - $totalSpend;
@@ -37,6 +37,19 @@ class DashboardController extends Controller
 
         // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
         $totalIncomePermonthResult = [];
+
+        $totalPeminjamanThisDay = Transaction::with('peminjaman')
+            ->where('kategori', 'penyewaan')
+            ->whereMonth('created_at', Carbon::now())
+            ->where('status', 'selesai')
+            ->get();
+
+        $totalPeminjaman = 0;
+
+        foreach ($totalPeminjamanThisDay as $key => $value) {
+            $totalPeminjaman += $value->peminjaman->biaya_sewa;
+        }
+
 
         // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
         foreach ($allMonths as $month) {
@@ -83,6 +96,17 @@ class DashboardController extends Controller
         // ];
 
         // return view("fast-menu.dashboard", $data);
-        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON, 'totalSpend' => $totalSpend,  'chartKeuntungan' => $keuntungan, 'pengaturan' => $pengaturan]);
+        return view("fast-menu.dashboard", [
+            'total_price_today' => $totalPriceToday, 
+            'totalPrice' => $totalPrice, 
+            'totalProfitToday' => $totalProfitToday, 
+            'totalCash' => $totalCash, 
+            'totalQris' => $totalQris, 
+            'chartDataJson' => $chartDataJSON, 
+            'totalSpend' => $totalSpend,  
+            'chartKeuntungan' => $keuntungan, 
+            'pengaturan' => $pengaturan,
+            'total_peminjaman' => $totalPeminjaman
+        ]);
     }
 }
