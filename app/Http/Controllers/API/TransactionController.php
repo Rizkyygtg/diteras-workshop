@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Events\DapurEvent;
 use App\Exceptions\BadRequestException;
 use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
@@ -95,6 +96,19 @@ class TransactionController extends Controller
                 $detailTransaction->status = 'diproses';
                 // $detailTransaction->is_canceled = false;
                 $detailTransaction->save();
+            }
+
+            $updateData = Transaction::where('status', 'diproses')
+            ->with('detailTransaction.menu')
+            ->orderBy('created_at', 'desc')
+            ->where('kategori', 'biasa')
+            ->get();
+            
+
+            try {
+                event(new DapurEvent($updateData));
+            } catch (\Throwable $th) {
+                //throw $th;
             }
 
             return Helper::successResponse($transaction, 'success pay', 200, true);

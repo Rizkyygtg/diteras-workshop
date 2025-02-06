@@ -50,7 +50,7 @@
                         @php
                             $totalPriceAll = 0;
                         @endphp
-                        <tbody>
+                        <tbody id="kontenTable">
                             @foreach ($transactions as $item)
                                 @php
                                     $totalPriceAll += $item->total_price;
@@ -168,6 +168,51 @@
 
 
     <script>
+        const kontenTable = document.getElementById('kontenTable');
+        const badgeKonfirmasiPesanan = document.getElementById('badgeKonfirmasiPesanan');
+
+        var pusher = new Pusher('df67d433807c9cfc3275', {
+                cluster: 'ap1'
+            });
+
+            var channel = pusher.subscribe('transaction');
+            channel.bind('konfirmasi-pesanan', function(data) {
+
+                let kontenHtml = '';
+                data.data.forEach((item, index) => {
+                    kontenHtml += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${item.id}</td>
+                            <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_price)}</td>
+                            <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_pay)}</td>
+                            <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_return)}</td>
+                            <td>${item.tipe_pesanan == 'ditempat' ? 'Ditempat' : 'Diluar'}</td>
+                            <td><span class="badge bg-label-primary">${item.customer_name}</span></td>
+                            <td><span class="badge bg-label-danger">${item.payment_type}</span></td>
+                            <td>
+                                <span class="badge bg-label-warning">Menunggu</span>
+                            </td>
+                            <td>
+                                <div class="row gap-1">
+                                    <div class="col-4">
+                                        <button onclick="showModal(${JSON.stringify(item)})" class="btn">
+                                            <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+
+                kontenTable.innerHTML = kontenHtml;
+
+                badgeKonfirmasiPesanan.innerHTML = badgeKonfirmasiPesanan.innerHTML == "" ? "1" : parseInt(badgeKonfirmasiPesanan.innerHTML) + 1;
+                
+            });
+
         const contentInformasiPesanan = document.getElementById('contentInformasiPesanan');
 
         const tableDetailPesanan = document.getElementById('tableDetailPesanan');

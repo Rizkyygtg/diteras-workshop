@@ -44,9 +44,7 @@
             <a href="{{ route('konfirmasi-pesanan') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-transfer"></i>
                 <div data-i18n="konfirmasi-pesanan">Konfirmasi Pesanan</div>
-                @if ($count_konfirmasi_pesanan > 0)
-                    <span class="badge bg-danger rounded-pill ms-auto">{{ $count_konfirmasi_pesanan }}</span>
-                @endif
+                <span id="badgeKonfirmasiPesanan" class="badge bg-danger rounded-pill ms-auto">{{ $count_konfirmasi_pesanan == 0 ? "" : $count_konfirmasi_pesanan }}</span>
             </a>
         </li>
 
@@ -54,9 +52,8 @@
             <a href="{{ route('dapur') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-restaurant"></i>
                 <div data-i18n="dapur">Dapur</div>
-                @if ($count_dapur > 0)
-                    <span class="badge bg-danger rounded-pill ms-auto">{{ $count_dapur }}</span>
-                @endif
+                
+                <span id="badgeDapur" class="badge bg-danger rounded-pill ms-auto">{{ $count_dapur == 0 ? "" : $count_dapur  }}</span>
             </a>
         </li>
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\TestBroadcast;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
@@ -90,6 +91,11 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         });
 
     });
+});
+
+Route::get('/tes-broadcast', function () {
+    $transaction = Transaction::get();
+    event(new TestBroadcast($transaction));
 });
 
 Route::get('login', [AuthController::class, 'index'])->name('login.get');

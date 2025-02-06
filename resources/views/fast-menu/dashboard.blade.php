@@ -289,9 +289,15 @@
                 labels: ['Total Keuntungan'],
                 datasets: [{
                     label: 'JTI Nova',
-                    data: [chartKeuntungan],
+                    data: [chartKeuntungan * 0.5],
                     backgroundColor: 'rgba(255, 99, 132, 0.2)',
                     borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Teras',
+                    data: [chartKeuntungan * 0.5],
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
                     borderWidth: 1
                 }]
             };

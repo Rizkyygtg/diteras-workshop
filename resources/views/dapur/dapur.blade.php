@@ -60,7 +60,7 @@
                         @php
                             $totalPriceAll = 0;
                         @endphp
-                        <tbody>
+                        <tbody id="kontenTable">
                             @foreach ($transactions as $item)
                                 @php
                                     $totalPriceAll += $item->total_price;
@@ -220,8 +220,55 @@
             </div>
         </div>
     </div>
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
     <script>
         $(document).ready(function() {
+            // Pusher.logToConsole = true;
+            const kontenTable = document.getElementById('kontenTable');
+            const badgeDapur = document.getElementById('badgeDapur');            
+
+            var pusher = new Pusher('df67d433807c9cfc3275', {
+                cluster: 'ap1'
+            });
+
+            var channel = pusher.subscribe('transaction');
+            channel.bind('dapur', function(data) {
+
+                let kontenHtml = '';
+                data.data.forEach((item, index) => {
+                    kontenHtml += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${item.id}</td>
+                            <td>Rp.${item.total_price}</td>
+                            <td>Rp.${item.total_pay}</td>
+                            <td>Rp.${item.total_return}</td>
+                            <td><span class="badge bg-label-primary">${item.customer_name}</span></td>
+                            <td><span class="badge bg-label-danger">${item.payment_type}</span></td>
+                            <td>
+                                <span class="badge bg-label-warning">Sedang diproses</span>
+                            </td>
+                            <td>
+                                <div class="row gap-1">
+                                    <div class="col-4">
+                                        <button class="btn">
+                                            <a href="/admin/dapur/${item.id}">
+                                                <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
+                                            </a>
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+
+                kontenTable.innerHTML = kontenHtml;
+
+                badgeDapur.innerHTML = badgeDapur.innerHTML == "" ? "1" : parseInt(badgeDapur.innerHTML) + 1;
+                
+            });
 
             $('#delete-spending').on('show.bs.modal', function(event) {
                 var button = $(event.relatedTarget); // Button that triggered the modal

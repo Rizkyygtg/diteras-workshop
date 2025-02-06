@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Events\KonfirmasiPesananEvent;
 use App\Models\DetailTransaction;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -96,6 +97,20 @@ class MobileTransaction extends Controller
                 //     ]
                 // );
             }
+
+            $updateData = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+            ->with('detailTransaction.menu')
+            ->orderBy('created_at', 'desc')
+            ->get();
+            
+
+            try {
+                event(new KonfirmasiPesananEvent($updateData));
+            } catch (\Throwable $th) {
+                //throw $th;
+            }
+
+
             // send message to customer
             return $this->sendMassage("Data berhasil di tambahkan", 200, true);
         } catch (\Throwable $th) {
@@ -177,6 +192,19 @@ class MobileTransaction extends Controller
                 //     ]
                 // );
             }
+
+            $updateData = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+            ->with('detailTransaction.menu')
+            ->orderBy('created_at', 'desc')
+            ->get();
+            
+
+            try {
+                event(new KonfirmasiPesananEvent($updateData));
+            } catch (\Throwable $th) {
+                //throw $th;
+            }
+
             // send message to customer
             return $this->sendMassage("Data berhasil di tambahkan", 200, true);
         } catch (\Throwable $th) {
