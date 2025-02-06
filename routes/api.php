@@ -33,10 +33,10 @@ Route::prefix('/v1')->group(function () {
 });
 
 Route::get('/tes-broadcast', function () {
-    $transaction = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+    $transaction = Transaction::with(['customer', 'gedung'])->where('id', 'TRK97223805')->where('status', 'menunggu')
     ->with('detailTransaction.menu')
     ->orderBy('created_at', 'desc')
-    ->get();
+    ->first();
 
     event(new KonfirmasiPesananEvent(json_encode($transaction)));
 

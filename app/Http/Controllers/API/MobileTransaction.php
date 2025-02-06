@@ -98,14 +98,17 @@ class MobileTransaction extends Controller
                 // );
             }
 
-            $updateData = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+            $updateData = Transaction::with(['customer', 'gedung'])->where('id', $Transaksi->id)
             ->with('detailTransaction.menu')
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->first();
             
 
-            event(new KonfirmasiPesananEvent(json_encode($updateData)));
-    
+            try {
+                event(new KonfirmasiPesananEvent(json_encode($updateData)));
+            } catch (\Throwable $th) {
+                //throw $th;
+            }
             // send message to customer
             return $this->sendMassage("Data berhasil di tambahkan", 200, true);
         } catch (\Throwable $th) {
@@ -188,13 +191,17 @@ class MobileTransaction extends Controller
                 // );
             }
 
-            $updateData = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+            $updateData = Transaction::with(['customer', 'gedung'])->where('id', $Transaksi->id)
             ->with('detailTransaction.menu')
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->first();
             
 
-            event(new KonfirmasiPesananEvent(json_encode($updateData)));
+            try {
+                event(new KonfirmasiPesananEvent(json_encode($updateData)));
+            } catch (\Throwable $th) {
+                //throw $th;
+            }
 
             // send message to customer
             return $this->sendMassage("Data berhasil di tambahkan", 200, true);

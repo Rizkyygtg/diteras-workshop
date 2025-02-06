@@ -98,11 +98,11 @@ class TransactionController extends Controller
                 $detailTransaction->save();
             }
 
-            $updateData = Transaction::where('status', 'diproses')
+            $updateData = Transaction::where('id', $transaction->id)
             ->with('detailTransaction.menu')
             ->orderBy('created_at', 'desc')
             ->where('kategori', 'biasa')
-            ->get();
+            ->first();
             
 
             try {
