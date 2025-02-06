@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\KonfirmasiPesananEvent;
 use App\Http\Controllers\API\ApiAuthController;
 use App\Http\Controllers\API\ApiMenuController;
 use App\Http\Controllers\API\ApiTransaksiController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\API\TransactionController as APITransactionController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\TestApiController;
 use App\Models\Peminjaman;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +30,19 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::prefix('/v1')->group(function () {
+});
+
+Route::get('/tes-broadcast', function () {
+    $transaction = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+    ->with('detailTransaction.menu')
+    ->orderBy('created_at', 'desc')
+    ->get();
+
+    event(new KonfirmasiPesananEvent(json_encode($transaction)));
+
+    return response()->json([
+        'message' => 'Event has been sent!'
+    ]);
 });
 
 // admin web

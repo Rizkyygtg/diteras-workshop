@@ -104,13 +104,8 @@ class MobileTransaction extends Controller
             ->get();
             
 
-            try {
-                event(new KonfirmasiPesananEvent(json_encode($updateData)));
-            } catch (\Throwable $th) {
-                //throw $th;
-            }
-
-
+            event(new KonfirmasiPesananEvent(json_encode($updateData)));
+    
             // send message to customer
             return $this->sendMassage("Data berhasil di tambahkan", 200, true);
         } catch (\Throwable $th) {
@@ -199,11 +194,7 @@ class MobileTransaction extends Controller
             ->get();
             
 
-            try {
-                event(new KonfirmasiPesananEvent(json_encode($updateData)));
-            } catch (\Throwable $th) {
-                //throw $th;
-            }
+            event(new KonfirmasiPesananEvent(json_encode($updateData)));
 
             // send message to customer
             return $this->sendMassage("Data berhasil di tambahkan", 200, true);
