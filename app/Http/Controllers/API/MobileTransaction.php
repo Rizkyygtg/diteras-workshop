@@ -105,7 +105,7 @@ class MobileTransaction extends Controller
             
 
             try {
-                event(new KonfirmasiPesananEvent($updateData));
+                event(new KonfirmasiPesananEvent(json_encode($updateData)));
             } catch (\Throwable $th) {
                 //throw $th;
             }
@@ -200,7 +200,7 @@ class MobileTransaction extends Controller
             
 
             try {
-                event(new KonfirmasiPesananEvent($updateData));
+                event(new KonfirmasiPesananEvent(json_encode($updateData)));
             } catch (\Throwable $th) {
                 //throw $th;
             }

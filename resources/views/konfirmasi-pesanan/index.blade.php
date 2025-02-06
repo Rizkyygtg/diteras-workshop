@@ -58,7 +58,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price) }}</td>
+                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->biaya_kurir) }}</td>
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td>{{ $item->tipe_pesanan == 'ditempat' ? 'Ditempat' : 'Diluar' }}</td>
@@ -178,13 +178,17 @@
         var channel = pusher.subscribe('transaction');
         channel.bind('konfirmasi-pesanan', function(data) {
 
+            const it = JSON.parse(data.data)
+
             let kontenHtml = '';
-            data.data.forEach((item, index) => {
+            it.forEach((item, index) => {
+
+                const it = JSON.stringify(item)
                 kontenHtml += `
                         <tr>
                             <td>${index + 1}</td>
                             <td>${item.id}</td>
-                            <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_price)}</td>
+                            <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_price + item.biaya_layanan + item.biaya_kurir)}</td>
                             <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_pay)}</td>
                             <td>Rp. ${new Intl.NumberFormat('id-ID').format(item.total_return)}</td>
                             <td>${item.tipe_pesanan == 'ditempat' ? 'Ditempat' : 'Diluar'}</td>
@@ -196,7 +200,7 @@
                             <td>
                                 <div class="row gap-1">
                                     <div class="col-4">
-                                        <button onclick="showModal(${JSON.stringify(item)})" class="btn">
+                                        <button onclick="showModal(${JSON.stringify(item).replace(/"/g, '&quot;')})" class="btn">
                                             <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
                                         </button>
                                     </div>
@@ -219,6 +223,13 @@
         const tableDetailPesanan = document.getElementById('tableDetailPesanan');
 
         const showModal = (item) => {
+
+            
+            
+            if (typeof item === 'string') {
+                item = JSON.parse(item);
+            }
+            console.log(item);
 
             let detailPesanan = item.detail_transaction;
 
