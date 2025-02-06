@@ -166,21 +166,21 @@
         </div>
     </form>
 
-
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
     <script>
         const kontenTable = document.getElementById('kontenTable');
         const badgeKonfirmasiPesanan = document.getElementById('badgeKonfirmasiPesanan');
 
         var pusher = new Pusher('df67d433807c9cfc3275', {
-                cluster: 'ap1'
-            });
+            cluster: 'ap1'
+        });
 
-            var channel = pusher.subscribe('transaction');
-            channel.bind('konfirmasi-pesanan', function(data) {
+        var channel = pusher.subscribe('transaction');
+        channel.bind('konfirmasi-pesanan', function(data) {
 
-                let kontenHtml = '';
-                data.data.forEach((item, index) => {
-                    kontenHtml += `
+            let kontenHtml = '';
+            data.data.forEach((item, index) => {
+                kontenHtml += `
                         <tr>
                             <td>${index + 1}</td>
                             <td>${item.id}</td>
@@ -204,14 +204,15 @@
                             </td>
                         </tr>
                     `;
-                });
-                
-
-                kontenTable.innerHTML = kontenHtml;
-
-                badgeKonfirmasiPesanan.innerHTML = badgeKonfirmasiPesanan.innerHTML == "" ? "1" : parseInt(badgeKonfirmasiPesanan.innerHTML) + 1;
-                
             });
+
+
+            kontenTable.innerHTML = kontenHtml;
+
+            badgeKonfirmasiPesanan.innerHTML = badgeKonfirmasiPesanan.innerHTML == "" ? "1" : parseInt(
+                badgeKonfirmasiPesanan.innerHTML) + 1;
+
+        });
 
         const contentInformasiPesanan = document.getElementById('contentInformasiPesanan');
 
