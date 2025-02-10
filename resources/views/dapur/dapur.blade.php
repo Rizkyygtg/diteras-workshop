@@ -52,6 +52,7 @@
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
+                                <th>No Meja / Alamat</th>
                                 <th>Metode Pembayaran</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -68,10 +69,12 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->biaya_kurir) }}</td>
+                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->biaya_kurir) }}
+                                    </td>
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
+                                    <td>{{ $item->nomeja ?? $item->gedung->name }}</td>
                                     <td><span class="badge bg-label-danger">{{ $item->payment_type }}</span></td>
 
                                     <td>
@@ -107,6 +110,7 @@
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
+                                <th>No Meja / Alamat</th>
                                 <th>Status</th>
                                 <th>Metode Pembayaran</th>
                                 <th>Aksi</th>
@@ -246,6 +250,7 @@
                         <td>Rp.${new Intl.NumberFormat('id-ID').format(data.data.total_pay)}</td>
                         <td>Rp.${new Intl.NumberFormat('id-ID').format(data.data.total_return)}</td>
                         <td><span class="badge bg-label-primary">${data.data.customer_name}</span></td>
+                        <td>${data.data.nomeja ?? data.data.gedung.name}</td>
                         <td><span class="badge bg-label-danger">${data.data.payment_type}</span></td>
                         <td>
                             <span class="badge bg-label-warning">Sedang diproses</span>
