@@ -120,11 +120,11 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="8" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
                             </tr>
                             <tr>
-                                <td colspan="8" style="text-align: right;">Keuntungan : </td>
+                                <td colspan="9" style="text-align: right;">Biaya Layanan : </td>
                                 <td>Rp.{{ number_format($keuntungan) }}</td>
                             </tr>
                             <tr>

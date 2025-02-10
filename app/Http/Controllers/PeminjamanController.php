@@ -64,11 +64,16 @@ class PeminjamanController extends Controller
         try {
             $response = Http::get('https://jtinova.com/api/ruangan');
             $ruangan = $response->json();
+
+            $response = Http::get('https://jtinova.com/api/calender');
+            $calender = $response->json();
+
+
         } catch (\Exception $e) {
             return back()->with('error', 'Failed to fetch rooms: ' . $e->getMessage());
         }
 
-        return view('peminjaman.create', compact('ruangan'));
+        return view('peminjaman.create', compact('ruangan', 'calender'));
     }
 
     public function store(Request $request)

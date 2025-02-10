@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    Setting
+    Create Peminjaman
 @endsection
 
 
@@ -9,11 +9,29 @@
 
 
 @section('search')
-    <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Setting</span>
+    <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Peminjaman</span>
 @endsection
 
 @section('content')
     <div class="container">
+        <!-- Modal -->
+        <div class="modal fade" id="calendarModal" tabindex="-1" aria-labelledby="calendarModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="calendarModalLabel">Calendar</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="" id='calendar'></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#calendarModal">
+            Lihat Jadwal
+        </button>
         <form action="{{ route('peminjaman.store') }}" method="POST">
             @csrf
             <div class="card">
@@ -47,14 +65,14 @@
                             </div>
                             <div class="form-group mb-3">
                                 <label for="price" class="form-label">Harga</label>
-                                <input readonly type="text" class="form-control shadow-sm" name="price"
-                                    id="harga" placeholder="">
+                                <input readonly type="text" class="form-control shadow-sm" name="price" id="harga"
+                                    placeholder="">
                             </div>
 
                             <div class="form-group mb-3">
                                 <label for="customer_name" class="form-label">Nama Customer</label>
-                                <input type="text"
-                                    class="form-control shadow-sm" name="customer_name" id="customer_name">
+                                <input type="text" class="form-control shadow-sm" name="customer_name"
+                                    id="customer_name">
                             </div>
 
                             <div class="form-group mb-3">
@@ -64,8 +82,8 @@
                             </div>
                             <div class="form-group mb-3">
                                 <label for="waktu_selesai" class="form-label">Waktu Selesai</label>
-                                <input required readonly type="datetime-local" class="form-control shadow-sm" name="waktu_selesai"
-                                    id="waktu_selesai">
+                                <input required readonly type="datetime-local" class="form-control shadow-sm"
+                                    name="waktu_selesai" id="waktu_selesai">
                             </div>
 
 
@@ -78,7 +96,68 @@
         </form>
 
 
+        <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
         <script>
+            const listEvent = @json($calender); 
+            document.addEventListener('DOMContentLoaded', function() {
+                var calendarEl = document.getElementById('calendar');
+
+                var calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: 'dayGridMonth',
+                    headerToolbar: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                    },
+                    slotMinTime: '07:00:00',
+                    slotMaxTime: '18:00:00',
+                    eventTimeFormat: {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    },
+                    eventDisplay: 'block',
+                    displayEventTime: true,
+                    eventColor: '#378006',
+                    eventDidMount: function(info) {
+                        // Add tooltip showing event title and time
+                        const startTime = info.event.start.toLocaleTimeString('en-US', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                        });
+                        const endTime = info.event.end.toLocaleTimeString('en-US', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                        });
+                        $(info.el).tooltip({
+                            title: `${info.event.title}\nTime: ${startTime} - ${endTime}`,
+                            placement: 'top',
+                            trigger: 'hover',
+                            container: 'body'
+                        });
+                    },
+                    events: listEvent.map(item => {
+                        return {
+                            title: `${item["nama Ruangan"]} (${item['Tipe ruangan']})`,
+                            start: item.start_time,
+                            end: item.end_time,
+                            backgroundColor: '#0d6efd',
+                            borderColor: '#0d6efd'
+                        }
+                    })
+
+                });
+
+                // Render the calendar when the modal is shown
+                var calendarModal = document.getElementById('calendarModal');
+                calendarModal.addEventListener('shown.bs.modal', function() {
+                    calendar.render();
+                });
+            });
+
+
             function numberWithCommas(x) {
                 return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
             }
@@ -132,16 +211,16 @@
             const onChangeWaktuMulai = (e) => {
                 if (selectedRoomType) {
                     const duration = selectedRoomType.max_time;
-                    
+
                     // max time is hours
                     const date = new Date(e.value);
                     const localOffset = date.getTimezoneOffset() * 60000;
                     const localDate = new Date(date.getTime() - localOffset);
                     localDate.setHours(localDate.getHours() + duration);
-                    
+
                     const formattedDate = localDate.toISOString().slice(0, 16);
                     waktuSelesai.value = formattedDate;
-                    
+
                 }
             }
         </script>

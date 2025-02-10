@@ -1,5 +1,7 @@
 <?php
 
+use App\Events\KonfirmasiPesananEvent;
+use App\Events\TestBroadcast;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
@@ -91,6 +93,15 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
     });
 });
+
+// Route::get('/tes-broadcast', function () {
+//     $transaction = Transaction::with(['customer', 'gedung'])->where('status', 'menunggu')
+//     ->with('detailTransaction.menu')
+//     ->orderBy('created_at', 'desc')
+//     ->get();
+
+//     event(new KonfirmasiPesananEvent(json_encode($transaction)));
+// });
 
 Route::get('login', [AuthController::class, 'index'])->name('login.get');
 

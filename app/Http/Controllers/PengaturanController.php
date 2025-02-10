@@ -17,8 +17,8 @@ class PengaturanController extends Controller
     {
         $this->validate($request, [
             'biaya_layanan' => 'required|numeric',
-            'keuntungan_diteras' => 'required|numeric',
-            'keuntungan_jtinova' => 'required|numeric',
+            // 'keuntungan_diteras' => 'required|numeric',
+            // 'keuntungan_jtinova' => 'required|numeric',
             'biaya_kurir_1' => 'required|numeric',
             'biaya_kurir_3' => 'required|numeric',
             'biaya_kurir_5' => 'required|numeric',
