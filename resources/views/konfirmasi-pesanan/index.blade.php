@@ -86,10 +86,10 @@
                             @endforeach
                         </tbody>
                         <tfoot>
-                            <tr>
+                            {{-- <tr>
                                 <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
-                            </tr>
+                            </tr> --}}
                             <tr>
                                 <th>No</th>
                                 <th>Kode TR</th>
