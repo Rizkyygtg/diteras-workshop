@@ -23,14 +23,14 @@
 
 
 
-<body style="width: 250px">
+<body style="width: 350px">
     <div class="container">
         <div class="identitas">
             <img src="{{ url(asset('/assets/img/logoo.png')) }}" alt="Logo Dikasir" class="mx-auto d-block"
                 width="80">
         </div>
         <hr style="border-top: 2px dotted rgb(0, 0, 0)" class="mb-0">
-        <div class="d-flex justify-content-between" style="font-size: 11px;">
+        <div class="d-flex justify-content-between" style="font-size: 14px;">
             <div class="order">
                 <p style="margin-bottom: 1px;">{{ $transaction->id }}</p>
             </div>
@@ -40,7 +40,7 @@
                 {{-- <p style="margin-bottom: 1px; text-align: right;">Pelayan : Pelayan</p> --}}
             </div>
         </div>
-        <div class="d-flex justify-content-between" style="font-size: 11px;">
+        <div class="d-flex justify-content-between" style="font-size: 14px;">
             <div class="order">
                 <p style="margin-bottom: 1px;">Customer : {{ $transaction->customer_name }}</p>
             </div>
@@ -50,9 +50,9 @@
         </div>
         <hr class="mb-1 mt-0" style="border-top: 2px dotted rgb(0, 0, 0)">
 
-        <table style="width: 230px">
+        <table style="width: 320px">
             <thead>
-                <tr style="font-size: 11px">
+                <tr style="font-size: 14px">
                     <th>Menu</th>
                     <th>Qty</th>
                     {{-- <th>Keterangan</th> --}}
@@ -63,12 +63,12 @@
             <tbody>
                 @foreach ($transaction->detailTransaction as $item)
                     <tr>
-                        <td style="font-size: 11px; max-width: 150px; width : 100px; word-break: break-all">
+                        <td style="font-size: 14px; max-width: 150px; width : 100px; word-break: break-all">
                             {{ $item->menu->name }}</td>
-                        <td style="font-size: 11px; ">{{ $item->qty }}</td>
+                        <td style="font-size: 14px; ">{{ $item->qty }}</td>
                         {{-- <td style="font-size: 11px">{{ $item->catatan }}</td> --}}
-                        <td style="font-size: 11px">{{ number_format($item->menu->harga_jual) }}</td>
-                        <td style="font-size: 11px">{{ number_format($item->sub_total) }}</td>
+                        <td style="font-size: 14px">{{ number_format($item->menu->harga_jual) }}</td>
+                        <td style="font-size: 14px">{{ number_format($item->sub_total) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -78,7 +78,7 @@
 
         <hr style="border-top: 2px dotted rgb(0, 0, 0)" class="mb-2 mt-2">
         <div class="d-flex justify-content-between">
-            <div class="bayar" style="font-size: 11px;">
+            <div class="bayar" style="font-size: 14px;">
                 <p class="fw-bold mb-2" style="line-height: 1;">Model Pembayaran</p>
                 {{-- <p class="mb-2" style="line-height: 1;">Subtotal</p>
                 <p class="mb-2" style="line-height: 1;">Diskon</p> --}}
@@ -88,7 +88,7 @@
                 <p class="fw-bold mb-2" style="line-height: 1;">Bayar</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Kembali</p>
             </div>
-            <div class="value-bayar mb-1" style="font-size: 11px;">
+            <div class="value-bayar mb-1" style="font-size: 14px;">
                 <p class="mb-2" style="line-height: 1; text-align: right;">{{$transaction->payment_type}}</p>
                 </p>
                 {{-- @if ($penjualan->diskon == null)
@@ -111,10 +111,10 @@
         </div>
 
         <hr style="border-top: 2px dotted rgb(0, 0, 0)" class="mt-1 mb-2">
-        <p style="font-size:11px">Note : <strong><i>Jangan buang struk pembayaran !</i></strong></p>
-        <p class="text-center fw-bold mb-0 mt-1" style="font-size: 11px;">Terima Kasih</p>
-        <p class="text-center fw-bold mb-1" style="font-size: 11px;">Atas Kunjungan Anda</p>
-        <p class="text-center fw-bold mt-1" style="font-size: 11px;">Created By:TEFA JTI</p>
+        <p style="font-size:14px">Note : <strong><i>Jangan buang struk pembayaran !</i></strong></p>
+        <p class="text-center fw-bold mb-0 mt-1" style="font-size: 14px;">Terima Kasih</p>
+        <p class="text-center fw-bold mb-1" style="font-size: 14px;">Atas Kunjungan Anda</p>
+        <p class="text-center fw-bold mt-1" style="font-size: 14px;">Created By:TEFA JTI</p>
     </div>
 
     <script>
