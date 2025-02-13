@@ -100,7 +100,7 @@ class TransactionController extends Controller
             }
 
             $updateData = Transaction::where('id', $transaction->id)
-            ->with('detailTransaction.menu')
+            ->with(['detailTransaction.menu', 'gedung'])
             ->orderBy('created_at', 'desc')
             ->where('kategori', 'biasa')
             ->first();

@@ -12,7 +12,7 @@ class DapurController extends Controller
     {
 
         $transactions = Transaction::where('status', 'diproses')
-            ->with('detailTransaction.menu')
+            ->with(['detailTransaction.menu', 'gedung'])
             ->orderBy('created_at', 'desc')
             ->where('kategori', 'biasa')
             ->get();

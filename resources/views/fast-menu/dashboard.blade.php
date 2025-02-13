@@ -159,6 +159,54 @@
                                 <div class="card-body">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
+                                            <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
+                                                class="rounded" />
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0" type="button" id="cardOpt4" data-bs-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false">
+                                                <i class="bx bx-dots-vertical-rounded"></i>
+                                            </button>
+                                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt4">
+                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="d-block mb-1">Keuntungan Tefa Hari ini</span>
+                                    <h3 class="card-title text-nowrap mb-2">Rp{{ number_format($keuntungan_tefa_today) }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="card-title d-flex align-items-start justify-content-between">
+                                        <div class="avatar flex-shrink-0">
+                                            <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
+                                                class="rounded" />
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false">
+                                                <i class="bx bx-dots-vertical-rounded"></i>
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="cardOpt1">
+                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="fw-semibold d-block mb-1">Keuntungan Teras Hari Ini</span>
+                                    <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today) }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="card-title d-flex align-items-start justify-content-between">
+                                        <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card"
                                                 class="rounded" />
                                         </div>
@@ -283,19 +331,21 @@
                 calendar.render();
             });
             // Data contoh untuk grafik
-            var chartKeuntungan = @json($chartKeuntungan);
+            var keuntunganTefaMontly = @json($keuntungan_tefa_monthly);
+            var keuntunganTerasMontly = @json($keuntungan_teras_monthly);
+
 
             var dataKeuntungan = {
                 labels: ['Total Keuntungan'],
                 datasets: [{
                     label: 'JTI Nova',
-                    data: [chartKeuntungan * 0.5],
+                    data: [keuntunganTefaMontly],
                     backgroundColor: 'rgba(255, 99, 132, 0.2)',
                     borderColor: 'rgba(255, 99, 132, 1)',
                     borderWidth: 1
                 }, {
                     label: 'Teras',
-                    data: [chartKeuntungan * 0.5],
+                    data: [keuntunganTerasMontly],
                     backgroundColor: 'rgba(54, 162, 235, 0.2)',
                     borderColor: 'rgba(54, 162, 235, 1)',
                     borderWidth: 1
