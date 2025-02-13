@@ -50,7 +50,7 @@
         </div>
         <hr class="mb-1 mt-0" style="border-top: 2px dotted rgb(0, 0, 0)">
 
-        <table style="width: 420px">
+        <table style="width: 320px">
             <thead>
                 <tr style="font-size: 14px">
                     <th>Menu</th>
