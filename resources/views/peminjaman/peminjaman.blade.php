@@ -44,8 +44,6 @@
                                 <th>No</th>
                                 <th>Kode TR</th>
                                 <th>Total Harga</th>
-                                <th>Total Bayar</th>
-                                <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -62,9 +60,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price) }}</td>
-                                    <td>Rp.{{ number_format($item->total_pay) }}</td>
-                                    <td>Rp.{{ number_format($item->total_return) }}</td>
+                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->peminjaman->biaya_sewa) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
 
                                     <td>
@@ -90,15 +86,13 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="7" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td colspan="5" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
                             </tr>
                             <tr>
                                 <th>No</th>
                                 <th>Kode TR</th>
                                 <th>Total Harga</th>
-                                <th>Total Bayar</th>
-                                <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>Status</th>
                                 <th>Aksi</th>

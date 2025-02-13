@@ -738,7 +738,7 @@
 
 
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
-            totalHarga += pengaturan.biaya_layanan;
+            // totalHarga += pengaturan.biaya_layanan;
             totalHargaInput.value = numberWithCommas(totalHarga);
 
         }

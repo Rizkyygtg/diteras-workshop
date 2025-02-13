@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\KonfirmasiPesananEvent;
 use App\Http\Controllers\API\ApiAuthController;
 use App\Http\Controllers\API\ApiMenuController;
 use App\Http\Controllers\API\ApiTransaksiController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\API\TransactionController as APITransactionController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\TestApiController;
 use App\Models\Peminjaman;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +32,19 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::prefix('/v1')->group(function () {
 });
 
+Route::get('/tes-broadcast', function () {
+    $transaction = Transaction::with(['customer', 'gedung'])->where('id', 'TRK97223805')->where('status', 'menunggu')
+    ->with('detailTransaction.menu')
+    ->orderBy('created_at', 'desc')
+    ->first();
+
+    event(new KonfirmasiPesananEvent(json_encode($transaction)));
+
+    return response()->json([
+        'message' => 'Event has been sent!'
+    ]);
+});
+
 // admin web
 Route::prefix('/v1')->group(function () {
     Route::post("/kasir/search", [APITransactionController::class, "searchByCustomerName"])->name('search-transactions');
@@ -38,7 +53,7 @@ Route::prefix('/v1')->group(function () {
     Route::post("/peminjaman/pesanan/pay", [PeminjamanController::class, 'proses_pesanan'])->name('peminjaman.pesanan.pay');
 });
 
-Route::prefix('/v1/validate')->group(function () {
+Route::prefix('/v2/validate')->group(function () {
     // show profile and token
     Route::get('/profileShow', [MobileTransaction::class, 'tampilProfile']);
     Route::post('/getTokenCustomer', [ApiAuthController::class, 'getToken']);
@@ -54,7 +69,7 @@ Route::prefix('/v1/validate')->group(function () {
     Route::get("/transaction/list", [APITransactionController::class, "findDetailTRansactionByStatus"]);
 });
 
-Route::prefix('/v1/transaction')->group(function () {
+Route::prefix('/v2/transaction')->group(function () {
     // waiter
     Route::post('/', [ApiTransaksiController::class, 'processOrder']);
 
@@ -99,7 +114,7 @@ Route::prefix('/v1/transaction')->group(function () {
 });
 
 
-Route::prefix('/v1/menu')->group(function () {
+Route::prefix('/v2/menu')->group(function () {
     // List Category of Product;
     // Route::get('/productAll/{searchAll?}/', [ApiMenuController::class, 'product'])->where('searchAll', '.*');
     Route::get('/productAll/{category}/{keyword?}', [ApiMenuController::class, 'product'])->where('category', '.*')->where('keyword', '.*');
@@ -108,7 +123,7 @@ Route::prefix('/v1/menu')->group(function () {
     Route::get('/drink', [ApiMenuController::class, 'product_drink']);
 });
 
-Route::get('/v1/noMeja', [ConfirmTransactionController::class, 'getAllNoMeja']);
+Route::get('/v2/noMeja', [ConfirmTransactionController::class, 'getAllNoMeja']);
 
 Route::get("/version", [ApiAuthController::class, "getLastVersion"]);
 

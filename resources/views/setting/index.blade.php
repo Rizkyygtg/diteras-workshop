@@ -52,7 +52,7 @@
                                     value="{{ $pengaturan->biaya_kurir_10 }}">
 
                             </div>
-                            <div class="col-md-12">
+                            {{-- <div class="col-md-12">
                                 <h6 class="mb-4">Pembagian Keuntungan</h6>
                                 <div class="form-group mb-3">
                                     <div class="row">
@@ -61,21 +61,19 @@
                                             <input type="number" class="form-control shadow-sm" id="profit1"
                                                 name="keuntungan_diteras" placeholder="Contoh: 7"
                                                 value="{{ $pengaturan->keuntungan_diteras }}" required>
-                                            {{-- <small class="text-muted">Jika JTI Merch 2, maka JTI Nova akan 8</small> --}}
                                         </div>
                                         <div class="form-group mb-3 col-md-6">
                                             <label for="profit2" class="form-label fw-bold">JTI Nova (%)</label>
                                             <input type="number" class="form-control shadow-sm" id="profit2"
                                                 name="keuntungan_jtinova" placeholder="Contoh: 3"
                                                 value="{{ $pengaturan->keuntungan_jtinova }}" required>
-                                            {{-- <small class="text-muted">Jika JTI Nova 8, maka JTI Merch akan 2</small> --}}
                                         </div>
                                     </div>
                                     <small class="text-danger">* Total persentase kedua nilai harus berjumlah 10</small>
                                 </div>
 
-                                <button type="submit" class="btn btn-primary shadow">Simpan Perubahan</button>
-                            </div>
+                            </div> --}}
+                            <button type="submit" class="btn btn-primary shadow">Simpan Perubahan</button>
                         </div>
                     </div>
                 </form>

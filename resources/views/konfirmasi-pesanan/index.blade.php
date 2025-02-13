@@ -50,7 +50,7 @@
                         @php
                             $totalPriceAll = 0;
                         @endphp
-                        <tbody>
+                        <tbody id="kontenTable">
                             @foreach ($transactions as $item)
                                 @php
                                     $totalPriceAll += $item->total_price;
@@ -58,7 +58,7 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price) }}</td>
+                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->biaya_kurir) }}</td>
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td>{{ $item->tipe_pesanan == 'ditempat' ? 'Ditempat' : 'Diluar' }}</td>
@@ -86,10 +86,10 @@
                             @endforeach
                         </tbody>
                         <tfoot>
-                            <tr>
+                            {{-- <tr>
                                 <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
-                            </tr>
+                            </tr> --}}
                             <tr>
                                 <th>No</th>
                                 <th>Kode TR</th>
@@ -155,7 +155,8 @@
                                     <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
                                         Close
                                     </button>
-                                    <button disabled id="submitProses" type="submit" class="btn btn-primary">Proses Pesanan</button>
+                                    <button disabled id="submitProses" type="submit" class="btn btn-primary">Proses
+                                        Pesanan</button>
                                 </div>
                             </form>
                         </div>
@@ -165,13 +166,79 @@
         </div>
     </form>
 
-
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
     <script>
+        const kontenTable = document.getElementById('kontenTable');
+        const badgeKonfirmasiPesanan = document.getElementById('badgeKonfirmasiPesanan');
+
+        var pusher = new Pusher('df67d433807c9cfc3275', {
+            cluster: 'ap1'
+        });
+
+        var channel = pusher.subscribe('transaction');
+        channel.bind('konfirmasi-pesanan', function(data) {
+            // Get the current table content
+            let currentContent = kontenTable.innerHTML;
+
+            const item = JSON.parse(data.data);
+
+            
+
+            // Add new row at the beginning of the table
+            let newRow = `
+                <tr>
+                    <td>1</td>
+                    <td>${item.id}</td>
+                    <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_price + item.biaya_layanan + item.biaya_kurir)}</td>
+                    <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_pay)}</td> 
+                    <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_return)}</td>
+                    <td>${item.tipe_pesanan == 'ditempat' ? 'Ditempat' : 'Diluar'}</td>
+                    <td><span class="badge bg-label-primary">${item.customer_name}</span></td>
+                    <td><span class="badge bg-label-danger">${item.payment_type}</span></td>
+                    <td>
+                        <span class="badge bg-label-warning">Menunggu</span>
+                    </td>
+                    <td>
+                        <div class="row gap-1">
+                            <div class="col-4">
+                                <button onclick="showModal(${JSON.stringify(item).replace(/"/g, '&quot;')})" class="btn">
+                                    <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            // Combine new row with existing content
+            kontenTable.innerHTML = newRow + currentContent;
+
+            // Update all row numbers
+            let rows = kontenTable.getElementsByTagName('tr');
+            for (let i = 0; i < rows.length; i++) {
+                rows[i].getElementsByTagName('td')[0].textContent = i + 1;
+            }
+
+            // Update badge count
+            if (badgeKonfirmasiPesanan.innerHTML === "") {
+                badgeKonfirmasiPesanan.innerHTML = "1";
+            } else {
+                badgeKonfirmasiPesanan.innerHTML = parseInt(badgeKonfirmasiPesanan.innerHTML) + 1;
+            }
+        });
+
         const contentInformasiPesanan = document.getElementById('contentInformasiPesanan');
 
         const tableDetailPesanan = document.getElementById('tableDetailPesanan');
 
         const showModal = (item) => {
+
+            
+            
+            if (typeof item === 'string') {
+                item = JSON.parse(item);
+            }
+            console.log(item);
 
             let detailPesanan = item.detail_transaction;
 
@@ -240,7 +307,7 @@
                     </div>
                     <div class="col">
                         <label for="">Alamat</label>
-                        <input disabled type="text" name="alamat" value="${item.alamat ?? "-"}" class="form-control">
+                        <input disabled type="text" name="alamat" value="${item.gedung.name ?? "-"}" class="form-control">
                     </div>
                     <div class="col">
                         <label for="">No HP</label>

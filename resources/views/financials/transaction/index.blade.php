@@ -87,13 +87,13 @@
                         <tbody>
                             @foreach ($transactions as $item)
                                 @php
-                                    $totalPriceAll += $item->total_price + $item->biaya_kurir;
+                                    $totalPriceAll += $item->total_price + $item->biaya_layanan + $item->biaya_kurir;
                                     $keuntungan += $item->biaya_layanan;
                                 @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_kurir) }}</td>
+                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->biaya_kurir) }}</td>
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
@@ -120,11 +120,11 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="8" style="text-align: right;">Total Keseluruhan Harga : </td>
+                                <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
                                 <td>Rp.{{ number_format($totalPriceAll) }}</td>
                             </tr>
                             <tr>
-                                <td colspan="8" style="text-align: right;">Keuntungan : </td>
+                                <td colspan="9" style="text-align: right;">Biaya Layanan : </td>
                                 <td>Rp.{{ number_format($keuntungan) }}</td>
                             </tr>
                             <tr>

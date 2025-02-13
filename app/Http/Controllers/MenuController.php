@@ -37,7 +37,7 @@ class MenuController extends Controller
             'harga_jual' => 'required|numeric',
             // 'harga_beli' => 'required|numeric',
             'category' => 'required',
-            'picture' => 'required|file|max:2048', // Max size in kilobytes (2 MB = 2048 KB)
+            'picture' => 'required|file|max:8196', // Max size in kilobytes (2 MB = 2048 KB)
         ]);
 
         $folderPath = "uploads/images/menus";
@@ -100,9 +100,8 @@ class MenuController extends Controller
                 $this->validate($request, [
                     'name' => 'required',
                     'harga_jual' => 'required|numeric',
-                    'harga_beli' => 'required|numeric',
                     'category' => 'required',
-                    'picture' => 'required|file|max:2048',
+                    'picture' => 'required|file|max:8196',
                     'status' => 'required'
                 ]);
                 $pictureOldName = $menu->picture;

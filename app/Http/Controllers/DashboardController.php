@@ -7,6 +7,7 @@ use App\Models\Spending;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class DashboardController extends Controller
 {
@@ -15,16 +16,29 @@ class DashboardController extends Controller
     {
 
         $pengaturan = Pengaturan::first();
-        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->sum('total_price');
-        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'cash')->sum('total_price');
-        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('payment_type', 'qris')->sum('total_price');
-        $totalPrice = Transaction::sum('total_price');
+
+        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_kurir');
+
+        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_kurir');
+        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_kurir');
+        
+        $totalPrice = Transaction::where('status', 'selesai')->sum('total_price') + Transaction::where('status', 'selesai')->sum('biaya_layanan') + Transaction::where('status', 'selesai')->sum('biaya_kurir');
+
+
         $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
         $totalProfitToday = $totalPriceToday - $totalSpend;
         $allMonths = range(1, 12);
 
+        try {
+            $response = Http::get('https://jtinova.com/api/calender');
+            $calender = $response->json();
+        } catch (\Exception $e) {
+            $calender = [];
+        }
+
         // Ambil pendapatan per bulan
-        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price), 0) as total_income, MONTH(created_at) as month')
+        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price + biaya_layanan + biaya_kurir), 0) as total_income, MONTH(created_at) as month')
+            ->where('status', 'selesai')
             ->groupByRaw('MONTH(created_at)')
             ->get();
 
@@ -37,6 +51,19 @@ class DashboardController extends Controller
 
         // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
         $totalIncomePermonthResult = [];
+
+        $totalPeminjamanThisDay = Transaction::with('peminjaman')
+            ->where('kategori', 'penyewaan')
+            ->whereMonth('created_at', Carbon::now())
+            ->where('status', 'selesai')
+            ->get();
+
+        $totalPeminjaman = 0;
+
+        foreach ($totalPeminjamanThisDay as $key => $value) {
+            $totalPeminjaman += $value->peminjaman->biaya_sewa;
+        }
+
 
         // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
         foreach ($allMonths as $month) {
@@ -65,6 +92,20 @@ class DashboardController extends Controller
         // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
         $chartDataJSON = json_encode($chartData);
 
+        $keuntunganTefaBulanIni = 0;
+        $keuntunganTerasBulanIni = 0;
+        $detailKeuntunganBulanIni = Transaction::with(['peminjaman'])->whereMonth('created_at', Carbon::now()->month)->where('status', 'selesai')->get();
+
+        foreach ($detailKeuntunganBulanIni as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefaBulanIni += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasBulanIni += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTerasBulanIni += ($item->biaya_layanan / 2);
+                $keuntunganTefaBulanIni += ($item->biaya_layanan / 2);
+            }
+        }
+
         $detail = Transaction::whereMonth('created_at', Carbon::now()->month)->where('status', 'selesai')->get();
 
         $keuntungan = 0;
@@ -72,6 +113,21 @@ class DashboardController extends Controller
         foreach ($detail as $item) {
             $keuntungan += $item->biaya_layanan;
         }
+
+        $keuntunganTefa = 0;
+        $keuntunganTeras = 0;
+        $detailKeuntunganHariIni = Transaction::with(['peminjaman'])->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
+
+        foreach ($detailKeuntunganHariIni as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefa += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTeras += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTeras += ($item->biaya_layanan / 2);
+                $keuntunganTefa += ($item->biaya_layanan / 2);
+            }
+        }
+
 
         // $data = [
         //     'total_price_today' => $totalPriceToday,
@@ -83,6 +139,23 @@ class DashboardController extends Controller
         // ];
 
         // return view("fast-menu.dashboard", $data);
-        return view("fast-menu.dashboard", ['total_price_today' => $totalPriceToday, 'totalPrice' => $totalPrice, 'totalProfitToday' => $totalProfitToday, 'totalCash' => $totalCash, 'totalQris' => $totalQris, 'chartDataJson' => $chartDataJSON, 'totalSpend' => $totalSpend,  'chartKeuntungan' => $keuntungan, 'pengaturan' => $pengaturan]);
+        return view("fast-menu.dashboard", [
+            'total_price_today' => $totalPriceToday,
+            'totalPrice' => $totalPrice,
+            'totalProfitToday' => $totalProfitToday,
+            'totalCash' => $totalCash,
+            'totalQris' => $totalQris,
+            'chartDataJson' => $chartDataJSON,
+            'totalSpend' => $totalSpend,
+            'chartKeuntungan' => $keuntungan,
+            'pengaturan' => $pengaturan,
+            'total_peminjaman' => $totalPeminjaman,
+            'calender' => $calender,
+            'keuntungan_tefa_today' => $keuntunganTefa,
+            'keuntungan_teras_today' => $keuntunganTeras,
+            'keuntungan_tefa_monthly' => $keuntunganTefaBulanIni,
+            'keuntungan_teras_monthly' => $keuntunganTerasBulanIni,
+
+        ]);
     }
 }
