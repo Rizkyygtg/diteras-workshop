@@ -109,7 +109,7 @@
                         <div class="row">
                             <div class="col">
                                 <button type="button" onclick="bayarOrder()"
-                                    class="btn btn-primary w-100 mt-2">Bayar</button>
+                                    class="btn btn-primary w-100 mt-2">Simpan</button>
                             </div>
                             <div class="col">
                                 <button type="button" onclick="resetOrder()"

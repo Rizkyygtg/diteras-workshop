@@ -103,7 +103,7 @@
                                 <input for="" id="total-harga" value="0" disabled class="form-control"></input>
                             </div>
                         </div>
-                        <div class="row mt-2">
+                        <div id="divTotalBayar" class="row mt-2">
                             <div class="col">
                                 <label for="">Total Bayar</label>
                             </div>
@@ -121,13 +121,37 @@
                                     class="form-control"></input>
                             </div>
                         </div>
-                        <div class="mt-2">
+                        <div class="row mt-2">
+                            <div class="col">
+                                <label for="">Status Pembungkusan</label>
+                            </div>
+                            <div class="col">
+                                <div class="form-check form-check-inline">
+                                    <input onchange="onChangeBungkus(this)" class="form-check-input" type="radio" name="is_bungkus" id="tidak_bungkus" value="tidak" checked>
+                                    <label class="form-check-label" for="tidak_bungkus">Makan Ditempat</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input onchange="onChangeBungkus(this)" class="form-check-input" type="radio" name="is_bungkus" id="ya_bungkus" value="ya">
+                                    <label class="form-check-label" for="ya_bungkus">Dibungkus</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divPembayaran" class="mt-2">
+                            <label for="">Pembayaran</label>
+                            <select onchange="onChangePembayaran(this)" name="" id="pembayaran" class="form-control">
+                                <option value="bayar_langsung">Langsung Bayar</option>
+                                <option value="bayar_nanti">Bayar Nanti</option>
+                            </select>
+                        </div>
+                        <div id="divMetodePembayaran" class="mt-2">
                             <label for="">Metode Pembayaran</label>
                             <select name="" id="metode_pembayaran" class="form-control">
                                 <option value="cash">CASH</option>
                                 <option value="qris">QRIS</option>
                             </select>
                         </div>
+
+                        
                         {{-- <div id="containerNoMeja" class="mt-2" style="display: none;">
                             <label for="">No Meja</label>
                             <select name="" id="nouse" class="form-control">
@@ -143,6 +167,14 @@
                             </div>
                             <div class="col">
                                 <span for="" id="total-kembalian">Rp.0</span>
+                            </div>
+                        </div>
+                        <div id="divBiayaBungkus" style="display: none;" class="row mt-2">
+                            <div class="col">
+                                <label for="">Biaya Bungkus</label>
+                            </div>
+                            <div class="col">
+                                <span for="" id="biaya-bungkus">Rp.1.000</span>
                             </div>
                         </div>
                         <section id="detail-transaction">
@@ -319,6 +351,8 @@
             renderMenu(menus, "semua")
         }
 
+
+
         const tabSemua = document.getElementById('tabSemua')
         const tabCoffee = document.getElementById('tabCoffee')
         const tabMilk = document.getElementById('tabMilk')
@@ -335,8 +369,37 @@
             tabNoodleMala, tabNoodleChiliOil, tabSnack
         ]
 
+        const totalBayar = document.getElementById('total-bayar')
+        const divBiayaBungkus = document.getElementById('divBiayaBungkus')
+        const divMetodePembayaran = document.getElementById('divMetodePembayaran')
+
+        const isBungkus = document.getElementById('ya_bungkus')        
+
 
         const containerMenu = document.getElementById('containerMenu')
+
+        const divPembayaran = document.getElementById('divPembayaran')
+        const divTotalBayar = document.getElementById('divTotalBayar')
+
+        const onChangePembayaran = (ev) => {
+            if(ev.value == 'bayar_langsung'){
+                divMetodePembayaran.style.display = 'block'
+                divTotalBayar.style.display = 'block'
+            } else {
+                divMetodePembayaran.style.display = 'none'
+                divTotalBayar.style.display = 'none'
+            }
+        }
+
+        const onChangeBungkus = (ev) => {
+            if(ev.value == 'ya'){
+                divBiayaBungkus.style.display = 'flex'
+            } else {
+                divBiayaBungkus.style.display = 'none'
+            }
+
+            renderDetail(listCart);
+        }
 
         const renderMenu = (menu, tab) => {
 
@@ -849,6 +912,8 @@
                         cart: listCart,
                         nomeja: nomeja,
                         biaya_layanan: pengaturan.biaya_layanan,
+                        pembayaran: document.getElementById('pembayaran').value,
+                        isBungkus: isBungkus.checked ? "ya" : 'tidak'
                     };
                 }
 
@@ -1072,6 +1137,11 @@
 
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
             totalHarga += pengaturan.biaya_layanan;
+
+            if(isBungkus.checked){
+                totalHarga += 1000
+            }
+
             totalHargaInput.value = numberWithCommas(totalHarga);
 
             // Hitung kembalian berdasarkan total bayar

@@ -59,6 +59,10 @@ class TransactionController extends Controller
             'biaya_layanan' => 'required',
             'nomeja' => 'required',
         ]);
+
+
+        return $request->all();
+
         // Buat random number sebanyak 8 digit
         $idTr = "TRK" . rand(10000000, 99999999);
 
@@ -73,8 +77,21 @@ class TransactionController extends Controller
             $transaction = new Transaction;
             $transaction->id = $idTr;
             $transaction->total_pay = $totalPay;
-            $transaction->total_price = $totalPrice - $request->biaya_layanan;
-            $transaction->total_return = $totalPay - $totalPrice;
+
+            if($request->isBungkus == 'ya'){
+                $transaction->biaya_takeaway = 1000;
+                $transaction->total_price = $totalPrice - $request->biaya_layanan - 1000;
+            } else {
+                $transaction->total_price = $totalPrice - $request->biaya_layanan;
+            }
+
+            if($request->pembayaran = "bayar_langsung"){
+                $transaction->bayar_nanti = "tidak";
+                $transaction->total_return = $totalPay - $totalPrice;
+            } else {
+                $transaction->bayar_nanti = "ya";
+            }
+
             $transaction->nomeja = $request->nomeja;
 
             $transaction->biaya_layanan = $request->biaya_layanan;

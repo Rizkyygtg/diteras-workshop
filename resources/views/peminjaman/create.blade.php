@@ -191,7 +191,7 @@
 
                 let options = '<option value="">Pilih Tipe Peminjaman</option>';
                 findRuangan.room_types.forEach(element => {
-                    options += `<option value="${element.id}">${element.type}</option>`;
+                    options += `<option value="${element.id}">${element.type} - Max Time: ${element.max_time} Jam</option>`;
                 });
 
                 selectTipePeminjaman.innerHTML = options;
@@ -204,6 +204,9 @@
 
                 fasilitas.innerHTML = selectedRoomType.description;
                 harga.value = numberWithCommas(parseInt(selectedRoomType.price).toString());
+
+                waktuMulai.value = '';
+                waktuSelesai.value = '';
 
 
             }
