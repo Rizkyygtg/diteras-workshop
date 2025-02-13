@@ -114,17 +114,31 @@ class DashboardController extends Controller
             $keuntungan += $item->biaya_layanan;
         }
 
-        $keuntunganTefa = 0;
-        $keuntunganTeras = 0;
-        $detailKeuntunganHariIni = Transaction::with(['peminjaman'])->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
+        $keuntunganTefaQris = 0;
+        $keuntunganTerasQris = 0;
+        $detailKeuntunganHariIniQris = Transaction::with(['peminjaman'])->where('payment_type', 'qris')->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
 
-        foreach ($detailKeuntunganHariIni as $item) {
+        foreach ($detailKeuntunganHariIniQris as $item) {
             if ($item->peminjaman) {
-                $keuntunganTefa += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
-                $keuntunganTeras += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTefaQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
             } else {
-                $keuntunganTeras += ($item->biaya_layanan / 2);
-                $keuntunganTefa += ($item->biaya_layanan / 2);
+                $keuntunganTerasQris += ($item->biaya_layanan / 2);
+                $keuntunganTefaQris += ($item->biaya_layanan / 2);
+            }
+        }
+
+        $keuntunganTefaCash = 0;
+        $keuntunganTerasCash = 0;
+        $detailKeuntunganHariIniCash = Transaction::with(['peminjaman'])->where('payment_type', 'cash')->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
+
+        foreach ($detailKeuntunganHariIniCash as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefaCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTerasCash += ($item->biaya_layanan / 2);
+                $keuntunganTefaCash += ($item->biaya_layanan / 2);
             }
         }
 
@@ -151,8 +165,10 @@ class DashboardController extends Controller
             'pengaturan' => $pengaturan,
             'total_peminjaman' => $totalPeminjaman,
             'calender' => $calender,
-            'keuntungan_tefa_today' => $keuntunganTefa,
-            'keuntungan_teras_today' => $keuntunganTeras,
+            'keuntungan_tefa_today_cash' => $keuntunganTefaCash,
+            'keuntungan_teras_today_cash' => $keuntunganTerasCash,
+            'keuntungan_tefa_today_qris' => $keuntunganTefaQris,
+            'keuntungan_teras_today_qris' => $keuntunganTerasQris,
             'keuntungan_tefa_monthly' => $keuntunganTefaBulanIni,
             'keuntungan_teras_monthly' => $keuntunganTerasBulanIni,
 
