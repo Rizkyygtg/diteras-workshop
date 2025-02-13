@@ -57,6 +57,7 @@ class TransactionController extends Controller
             'customer' => 'required',
             'payment_type' => 'required',
             'biaya_layanan' => 'required',
+            'nomeja' => 'required',
         ]);
         // Buat random number sebanyak 8 digit
         $idTr = "TRK" . rand(10000000, 99999999);
