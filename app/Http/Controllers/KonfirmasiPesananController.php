@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
+use Kreait\Firebase\Messaging\CloudMessage;
 
 class KonfirmasiPesananController extends Controller
 {
@@ -15,7 +17,7 @@ class KonfirmasiPesananController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-            // return $transactions;
+        // return $transactions;
 
         return view('konfirmasi-pesanan.index', [
             'transactions' => $transactions
@@ -27,7 +29,7 @@ class KonfirmasiPesananController extends Controller
 
         // return $request->all();
 
-        $transaction = Transaction::find($request->id_transaction);
+        $transaction = Transaction::with(['customer'])->find($request->id_transaction);
 
 
         if ($transaction->tipe_pesanan == 'ditempat') {
@@ -37,7 +39,16 @@ class KonfirmasiPesananController extends Controller
             $transaction->total_pay = $total_bayar;
             $transaction->total_return = $total_bayar - $transaction->total_price;
             $transaction->nomeja = $request->no_meja;
+        }
 
+        try {
+            $firebase = app('firebase.messaging');
+            $message = CloudMessage::withTarget('token', $transaction->customer->fcm_token)
+                ->withNotification(Notification::create("Transaksi", "Pesanan anda sedang diproses"));
+
+            $firebase->send($message);
+        } catch (\Throwable $th) {
+            //throw $th;
         }
 
         $transaction->status = 'diproses';

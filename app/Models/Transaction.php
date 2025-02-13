@@ -43,6 +43,11 @@ class Transaction extends Model
         return $this->belongsTo(User::class, 'customer_id', 'id');
     }
 
+    public function kurir()
+    {
+        return $this->belongsTo(User::class, 'kurir_id', 'id');
+    }
+
     public function waiter()
     {
         return $this->belongsTo(User::class, 'waiter_id');
