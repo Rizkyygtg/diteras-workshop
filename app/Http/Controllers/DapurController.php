@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\DetailTransaction;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
 
 class DapurController extends Controller
 {
@@ -53,7 +53,7 @@ class DapurController extends Controller
         $detail = DetailTransaction::findOrFail($request->id);
         // return $detail;
         $detail->status = 'selesai';
-    
+
         $detail->save();
 
         return redirect()->back();
@@ -68,12 +68,12 @@ class DapurController extends Controller
             $transaction->status = 'selesai';
         } else {
             $transaction->status = 'dikirim';
-            
+
             try {
                 $firebase = app('firebase.messaging');
                 $message = CloudMessage::withTarget('token', $transaction->customer->fcm_token)
                     ->withNotification(Notification::create("Transaksi", "Pesanan anda sedang dikirim"));
-    
+
                 $firebase->send($message);
             } catch (\Throwable $th) {
                 //throw $th;
@@ -83,7 +83,7 @@ class DapurController extends Controller
                 $firebase = app('firebase.messaging');
                 $message = CloudMessage::withTarget('token', $transaction->kurir->fcm_token)
                     ->withNotification(Notification::create("Transaksi", "Ada pesanan yang harus diantar"));
-    
+
                 $firebase->send($message);
             } catch (\Throwable $th) {
                 //throw $th;

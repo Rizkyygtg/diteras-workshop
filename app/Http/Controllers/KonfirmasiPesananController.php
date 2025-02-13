@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaction;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
 
 class KonfirmasiPesananController extends Controller
 {
@@ -41,7 +41,9 @@ class KonfirmasiPesananController extends Controller
             $transaction->nomeja = $request->no_meja;
         }
 
+
         try {
+
             $firebase = app('firebase.messaging');
             $message = CloudMessage::withTarget('token', $transaction->customer->fcm_token)
                 ->withNotification(Notification::create("Transaksi", "Pesanan anda sedang diproses"));
