@@ -88,6 +88,9 @@ Route::prefix('/v1/transaction')->group(function () {
     Route::get('/getWaitingCooking', [ConfirmTransactionController::class, 'pesananMemasak']);
     Route::get('/getCook', [ConfirmTransactionController::class, 'pesananSelesai']);
 
+    // get pendapatan kurir
+    Route::get("/kurir/pendapatan", [MobileTransaction::class, "getPendapatanKurir"]);
+
     // Button Confirm 
     Route::post('/confirmToCookAndServed', [ConfirmTransactionController::class, 'prosesPesanan']);
 

@@ -621,6 +621,31 @@ class MobileTransaction extends Controller
         return $this->sendMassage($customer, 200, true);
     }
 
+    public function getPendapatanKurir(Request $request)
+    {
+        $token = $request->bearerToken();
+        if (isset($token)) {
+            $kurir = User::where('token', $token)->first();
+            if (isset($kurir)) {
+                $pendapatanHariIni = $kurir->total_saldo;
+                $pendapatanBulanIni = Transaction::where('kurir_id', $kurir->id)
+                    ->whereMonth('created_at', Carbon::now()->month)
+                    ->sum('biaya_kurir');
+                // return $pendapatanBulanIni;
+                return response()->json([
+                    'data' => [
+                        'month' => (int) $pendapatanBulanIni,
+                        'today' => (int) $pendapatanHariIni
+                    ],
+                    'status' => true,
+                    'message' => 'success fetch data'
+                ], 200);
+            }
+            return $this->sendMassage("unauthenticated", 401, false);
+        }
+        return $this->sendMassage("unauthenticated", 401, false);
+    }
+
     public function sendMassage($text, $kode, $status)
     {
         return response()->json([
