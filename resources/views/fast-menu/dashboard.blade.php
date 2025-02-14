@@ -40,7 +40,7 @@
                     </div>
                 </div>
                 <div class="col-12 col-md-12 col-lg-12 order-3 order-md-2">
-                    <div class="col-lg-12 col-md-12 col-12 mb-4">
+                    {{-- <div class="col-lg-12 col-md-12 col-12 mb-4">
                         <div class="card">
                             <div class="card-body">
                                 <div class="card-title d-flex align-items-start justify-content-between">
@@ -63,7 +63,7 @@
                                 <h3 class="card-title mb-2">Rp.{{ number_format($totalPrice) }}</h3>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="row col-12">
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
