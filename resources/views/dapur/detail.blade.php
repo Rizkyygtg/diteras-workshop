@@ -16,7 +16,9 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-12">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan) }} 💸
+                            <h5 class="card-title text-primary">Total : Rp.
+                                {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway) }}
+                                💸
                             </h5>
                             <div class="d-flex gap-md-5 flex-wrap">
                                 <p class="card-title">Total Bayar : Rp. {{ number_format($transaction->total_pay) }}</p>
@@ -116,7 +118,9 @@
                         <tfoot>
                             <tr>
                                 <th colspan="7" style="text-align: right">Total :</th>
-                                <th>Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan) }}</th>
+                                <th>Rp.
+                                    {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway) }}
+                                </th>
 
                             </tr>
 
@@ -127,9 +131,122 @@
         </div>
     </div>
 
+    <form id="formProsesBayarNanti" action="{{ route('dapur.proses.belum_bayar') }}" method="post">
+        @csrf
+        <div class="col-lg-4 col-md-6">
+            <small class="text-light fw-semibold"></small>
+            <div class="mt-3">
+                <div class="modal fade" id="detail-pesanan" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel1">Detail Pesanan</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+
+
+                            <div class="modal-body">
+                                <div class="alert alert-warning" role="alert">
+                                    <i class='bx bx-info-circle me-1'></i>
+                                    Transaksi ini masih belum dibayar. Harap selesaikan pembayaran terlebih dahulu.
+                                </div>
+
+                                <h5>Informasi Pesanan</h5>
+                                <div id="contentInformasiPesanan" class="d-flex flex-column gap-3">
+                                    <input type="text" name="id" value="{{ $transaction->id }}" hidden
+                                        class="form-control">
+                                    <div class="col">
+                                        <label for="">Nama Customer</label>
+                                        <input type="text" name="customer_name"
+                                            value="{{ $transaction->customer_name }}" readonly class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label for="">Total Harga</label>
+                                        <input id="total-harga" type="text" name="total_harga"
+                                            value="{{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway) }}"
+                                            disabled class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label for="">Total Bayar</label>
+                                        <input id="total-bayar" oninput="formatInputRupiah()" type="text"
+                                            name="total_bayar" value="" required class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label for="">Kembalian</label>
+                                        <input id="total-kembalian" type="text" name="kembalian" disabled
+                                            class="form-control">
+                                    </div>
+
+                                    <div class="col">
+                                        <label for="">Metode Pembayaran</label>
+                                        <select name="payment_type" class="form-select" required>
+                                            <option value="cash">Cash</option>
+                                            <option value="qris">QRIS</option>
+                                        </select>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                                <button disabled id="submitProses" type="submit" class="btn btn-primary">Proses
+                                    Pesanan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
     <script>
+        const transaksi = @json($transaction);
+
+        console.log(transaksi);
+
+        function numberWithCommas(x) {
+            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function formatInputRupiah() {
+            var input = document.getElementById("total-bayar");
+            let totalHarga = document.getElementById('total-harga').value;
+            var nilai = parseInt(input.value.replace(/[^0-9]/g, ''), 10);
+
+
+            if (isNaN(nilai)) {
+                input.value = 0;
+            } else {
+                input.value = numberWithCommas(nilai);
+                let totalHargaInt = totalHarga.replace(',', '');
+                let totalBayarInt = input.value.replace(',', '');
+                let totalKembalian = document.getElementById('total-kembalian');
+                let totalKembalianInt = totalBayarInt - totalHargaInt;
+
+                let buttonsubmitProses = document.getElementById('submitProses');
+
+                if (totalKembalianInt < 0) {
+                    totalKembalian.style.color = 'red';
+                    buttonsubmitProses.disabled = true;
+                } else {
+                    totalKembalian.style.color = 'black';
+                    buttonsubmitProses.disabled = false;
+                }
+
+                totalKembalian.value = 'Rp.' + numberWithCommas(totalKembalianInt);
+            }
+        }
+
+
         document.getElementById('selesaikanItem').addEventListener('submit', function(event) {
             event.preventDefault();
+
             Swal.fire({
                 title: 'Konfirmasi Data',
                 text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
@@ -158,30 +275,36 @@
 
         document.getElementById('selesaikanPesanan').addEventListener('submit', function(event) {
             event.preventDefault();
-            Swal.fire({
-                title: 'Konfirmasi Data',
-                text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Ya, simpan!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    Swal.fire({
-                        title: 'Loading...',
-                        html: 'Please wait...',
-                        allowOutsideClick: false,
-                        allowEscapeKey: false,
-                        allowEnterKey: false,
-                        showConfirmButton: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                    this.submit();
-                }
-            });
+
+            if (transaksi.bayar_nanti == 'ya') {
+                $('#detail-pesanan').modal('show');
+            } else {
+                Swal.fire({
+                    title: 'Konfirmasi Data',
+                    text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, simpan!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Loading...',
+                            html: 'Please wait...',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            allowEnterKey: false,
+                            showConfirmButton: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+                        this.submit();
+                    }
+                });
+            }
+
         });
     </script>
 @endsection

@@ -16,7 +16,7 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-7">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir) }} 💸
+                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir + $transaction->biaya_takeaway) }} 💸
                             </h5>
                             <p class="mb-4">
                                 Status Transaksi : <span class="badge bg-label-danger">Selesai</span>
@@ -71,7 +71,7 @@
                         <tfoot>
                             <tr>
                                 <th colspan="6" style="text-align: right">Total :</th>
-                                <th>Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir) }}</th>
+                                <th>Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir + $transaction->biaya_takeaway) }}</th>
                                 
                             </tr>
                             

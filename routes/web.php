@@ -63,6 +63,10 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::post('/dapur/detail/proses', [DapurController::class, 'prosesMenu'])->name('dapur.proses.menu');
         Route::post('/dapur/proses', [DapurController::class, 'selesaikanPesanan'])->name('dapur.proses');
 
+        Route::post('/dapur/proses/belum-bayar', [DapurController::class, 'selesaikanPesananBelumBayar'])->name('dapur.proses.belum_bayar');
+
+        
+
 
         Route::get('/konfirmasi-pesanan', [KonfirmasiPesananController::class, 'index'])->name('konfirmasi-pesanan');
         Route::post('/konfirmasi-pesanan/proses', [KonfirmasiPesananController::class, 'proses'])->name('konfirmasi-pesanan.proses');

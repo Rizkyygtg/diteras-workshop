@@ -50,7 +50,7 @@
         </div>
         <hr class="mb-1 mt-0" style="border-top: 2px dotted rgb(0, 0, 0)">
 
-        <table style="width: 320px">
+        <table style="width: 330px">
             <thead>
                 <tr style="font-size: 14px">
                     <th>Menu</th>
@@ -63,12 +63,21 @@
             <tbody>
                 @foreach ($transaction->detailTransaction as $item)
                     <tr>
-                        <td style="font-size: 14px; max-width: 150px; width : 100px; word-break: break-all">
+                        <td style="font-size: 14px; max-width: 180px; width : 180px; word-break: break-all">
                             {{ $item->menu->name }}</td>
                         <td style="font-size: 14px; ">{{ $item->qty }}</td>
                         {{-- <td style="font-size: 11px">{{ $item->catatan }}</td> --}}
                         <td style="font-size: 14px">{{ number_format($item->menu->harga_jual) }}</td>
                         <td style="font-size: 14px">{{ number_format($item->sub_total) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold" style="font-size: 14px;" colspan="4">
+                            @foreach ($item->detailCatatanMenu as $detail)
+                                <div style="font-size: 14px; color: #666; padding-left: 10px;">
+                                    • {{ $detail->catatan }} ({{ $detail->jumlah }}x)
+                                </div>
+                            @endforeach
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
@@ -84,6 +93,9 @@
                 <p class="mb-2" style="line-height: 1;">Diskon</p> --}}
                 <p class="fw-bold mb-2" style="line-height: 1;">Total</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Biaya Layanan</p>
+                @if ($transaction->biaya_takeaway != 0)
+                    <p class="fw-bold mb-2" style="line-height: 1;">Biaya Bungkus</p>
+                @endif
                 <p class="fw-bold mb-2" style="line-height: 1;">Total Harga</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Bayar</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Kembali</p>
@@ -100,6 +112,11 @@
                     Rp.{{ number_format($transaction->total_price) }}</p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">
                     Rp.{{ number_format($transaction->biaya_layanan) }}</p>
+                @if ($transaction->biaya_takeaway != 0)
+                    <p class="mb-2" style="line-height: 1; text-align: right;">
+                        Rp.{{ number_format($transaction->biaya_takeaway) }}</p>
+                    
+                @endif
                 <p class="mb-2" style="line-height: 1; text-align: right;">
                     Rp.{{ number_format($transaction->total_price + $transaction->biaya_layanan) }}</p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">

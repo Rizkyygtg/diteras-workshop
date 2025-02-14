@@ -35,6 +35,11 @@ class DetailTransaction extends Model
         return $this->belongsTo(Menu::class);
     }
 
+    public function detailCatatanMenu()
+    {
+        return $this->hasMany(DetailCatatanMenu::class, 'detail_transaction_id', 'id');
+    }
+
     public function getCreatedAtAttribute($value)
     {
         return Carbon::parse($value)->format('Y-m-d H:i:s');

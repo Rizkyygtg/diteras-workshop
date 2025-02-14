@@ -103,4 +103,32 @@ class DapurController extends Controller
 
         return redirect()->route('dapur');
     }
+
+    public function selesaikanPesananBelumBayar(Request $request)
+    {
+        $transaction = Transaction::with(['customer', 'kurir'])->findOrFail($request->id);
+
+        if ($transaction->tipe_pesanan == 'ditempat') {
+            $total_bayar = (int) str_replace(',', '', $request->total_bayar);
+
+            $transaction->total_pay = $total_bayar;
+            $transaction->total_return = $total_bayar - ($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway);
+            $transaction->payment_type = $request->input('payment_type');
+
+            $transaction->status = 'selesai';
+        }
+
+        $detail = DetailTransaction::where('transaction_id', $transaction->id)->get();
+        foreach ($detail as $key => $value) {
+            if ($value->status != 'dibatalkan') {
+                DetailTransaction::where('id', $value->id)->update([
+                    "status" => "selesai"
+                ]);
+            }
+        }
+
+        $transaction->save();
+
+        return redirect()->route('dapur');
+    }
 }

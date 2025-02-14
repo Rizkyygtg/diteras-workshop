@@ -6,6 +6,7 @@ use App\Events\DapurEvent;
 use App\Exceptions\BadRequestException;
 use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
+use App\Models\DetailCatatanMenu;
 use App\Models\DetailTransaction;
 use App\Models\Gedung;
 use App\Models\NoMeja;
@@ -15,6 +16,7 @@ use App\Utils\Helper;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class TransactionController extends Controller
@@ -50,43 +52,73 @@ class TransactionController extends Controller
     public function transactionPay(Request $request)
     {
         // return $request->all();
-        $this->validate($request, [
+        // $this->validate($request, [
+        //     'total_price' => 'required|numeric',
+        //     'total_pay' => 'required|numeric',
+        //     // 'id' => 'required',
+        //     'customer' => 'required',
+        //     'payment_type' => 'required',
+        //     'biaya_layanan' => 'required',
+        //     'nomeja' => 'required',
+        // ]);
+        $messages = [
+            'total_price.required' => 'Total harga harus diisi',
+            'total_price.numeric' => 'Total harga harus berupa angka',
+            'total_pay.required' => 'Total pembayaran harus diisi',
+            'total_pay.numeric' => 'Total pembayaran harus berupa angka',
+            'customer.required' => 'Nama pelanggan harus diisi',
+            'payment_type.required' => 'Tipe pembayaran harus diisi',
+            'biaya_layanan.required' => 'Biaya layanan harus diisi',
+            'nomeja.required' => 'Nomor meja harus diisi',
+        ];
+
+        $validateRules = [
             'total_price' => 'required|numeric',
             'total_pay' => 'required|numeric',
-            // 'id' => 'required',
             'customer' => 'required',
             'payment_type' => 'required',
             'biaya_layanan' => 'required',
             'nomeja' => 'required',
-        ]);
+        ];
 
 
-        return $request->all();
+        if ($request->pembayaran == 'bayar_nanti') {
+            unset($validateRules['total_pay']);
+        }
+
+        $validator = Validator::make($request->all(), $validateRules, $messages);
+
+        if ($validator->fails()) {
+            throw new BadRequestException($validator->errors()->first());
+        }
 
         // Buat random number sebanyak 8 digit
         $idTr = "TRK" . rand(10000000, 99999999);
 
         $totalPrice = $request->input('total_price');
         $totalPay = $request->input('total_pay');
-        if ($totalPay < $totalPrice) {
+
+        if (($totalPay < $totalPrice) && $request->pembayaran == 'bayar_langsung') {
             throw new BadRequestException('total pembayaran kurang');
         }
 
         try {
+            DB::beginTransaction();
             //code...
             $transaction = new Transaction;
             $transaction->id = $idTr;
-            $transaction->total_pay = $totalPay;
 
-            if($request->isBungkus == 'ya'){
+
+            if ($request->isBungkus == 'ya') {
                 $transaction->biaya_takeaway = 1000;
                 $transaction->total_price = $totalPrice - $request->biaya_layanan - 1000;
             } else {
                 $transaction->total_price = $totalPrice - $request->biaya_layanan;
             }
 
-            if($request->pembayaran = "bayar_langsung"){
+            if ($request->pembayaran == "bayar_langsung") {
                 $transaction->bayar_nanti = "tidak";
+                $transaction->total_pay = $totalPay;
                 $transaction->total_return = $totalPay - $totalPrice;
             } else {
                 $transaction->bayar_nanti = "ya";
@@ -114,14 +146,27 @@ class TransactionController extends Controller
                 $detailTransaction->status = 'diproses';
                 // $detailTransaction->is_canceled = false;
                 $detailTransaction->save();
+
+                if(isset($value['catatan'])){
+                    foreach ($value['catatan'] as $ke => $val) {
+                        $detailCatatan = new DetailCatatanMenu;
+                        $detailCatatan->detail_transaction_id = $detailTransaction->id;
+                        $detailCatatan->catatan = $val['keterangan'];
+                        $detailCatatan->jumlah = $val['jumlah'];
+    
+                        $detailCatatan->save();
+                    }
+                }
             }
 
             $updateData = Transaction::where('id', $transaction->id)
-            ->with(['detailTransaction.menu', 'gedung'])
-            ->orderBy('created_at', 'desc')
-            ->where('kategori', 'biasa')
-            ->first();
-            
+                ->with(['detailTransaction.menu', 'gedung'])
+                ->orderBy('created_at', 'desc')
+                ->where('kategori', 'biasa')
+                ->first();
+
+            DB::commit();
+
 
             try {
                 event(new DapurEvent($updateData));
@@ -131,6 +176,7 @@ class TransactionController extends Controller
 
             return Helper::successResponse($transaction, 'success pay', 200, true);
         } catch (\Throwable $th) {
+            DB::rollBack();
             //throw $th;
             throw new BadRequestException($th->getMessage());
         }
