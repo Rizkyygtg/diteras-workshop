@@ -21,7 +21,7 @@ class DashboardController extends Controller
 
         $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_kurir');
         $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_kurir');
-        
+
         $totalPrice = Transaction::where('status', 'selesai')->sum('total_price') + Transaction::where('status', 'selesai')->sum('biaya_layanan') + Transaction::where('status', 'selesai')->sum('biaya_kurir');
 
 
@@ -54,7 +54,7 @@ class DashboardController extends Controller
 
         $totalPeminjamanThisDay = Transaction::with('peminjaman')
             ->where('kategori', 'penyewaan')
-            ->whereMonth('created_at', Carbon::now())
+            ->whereDate('created_at', Carbon::now())
             ->where('status', 'selesai')
             ->get();
 
