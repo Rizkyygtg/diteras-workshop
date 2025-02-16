@@ -17,12 +17,12 @@ class DashboardController extends Controller
 
         $pengaturan = Pengaturan::first();
 
-        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_kurir');
+        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_kurir') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('biaya_takeaway');
 
-        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_kurir');
-        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_kurir');
+        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_kurir') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('biaya_takeaway');
+        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('total_price') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_layanan') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_kurir') + Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('biaya_takeaway');
 
-        $totalPrice = Transaction::where('status', 'selesai')->sum('total_price') + Transaction::where('status', 'selesai')->sum('biaya_layanan') + Transaction::where('status', 'selesai')->sum('biaya_kurir');
+        $totalPrice = Transaction::where('status', 'selesai')->sum('total_price') + Transaction::where('status', 'selesai')->sum('biaya_layanan') + Transaction::where('status', 'selesai')->sum('biaya_kurir') + Transaction::where('status', 'selesai')->sum('biaya_takeaway');
 
 
         $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
@@ -37,7 +37,7 @@ class DashboardController extends Controller
         }
 
         // Ambil pendapatan per bulan
-        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price + biaya_layanan + biaya_kurir), 0) as total_income, MONTH(created_at) as month')
+        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway), 0) as total_income, MONTH(created_at) as month')
             ->where('status', 'selesai')
             ->groupByRaw('MONTH(created_at)')
             ->get();

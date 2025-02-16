@@ -96,12 +96,16 @@
                 @if ($transaction->biaya_takeaway != 0)
                     <p class="fw-bold mb-2" style="line-height: 1;">Biaya Bungkus</p>
                 @endif
+
+                @if ($transaction->biaya_kurir != 0)
+                    <p class="fw-bold mb-2" style="line-height: 1;">Biaya Kurir</p>
+                @endif
                 <p class="fw-bold mb-2" style="line-height: 1;">Total Harga</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Bayar</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Kembali</p>
             </div>
             <div class="value-bayar mb-1" style="font-size: 14px;">
-                <p class="mb-2" style="line-height: 1; text-align: right;">{{$transaction->payment_type}}</p>
+                <p class="mb-2" style="line-height: 1; text-align: right;">{{ $transaction->payment_type }}</p>
                 </p>
                 {{-- @if ($penjualan->diskon == null)
                     <p class="mb-2" style="line-height: 1; text-align: right;"> 0 %</p>
@@ -115,10 +119,15 @@
                 @if ($transaction->biaya_takeaway != 0)
                     <p class="mb-2" style="line-height: 1; text-align: right;">
                         Rp.{{ number_format($transaction->biaya_takeaway) }}</p>
-                    
+                @endif
+
+                @if ($transaction->biaya_kurir != 0)
+                    <p class="mb-2" style="line-height: 1; text-align: right;">
+                        Rp.{{ number_format($transaction->biaya_kurir) }}</p>
                 @endif
                 <p class="mb-2" style="line-height: 1; text-align: right;">
-                    Rp.{{ number_format($transaction->total_price + $transaction->biaya_layanan) }}</p>
+                    Rp.{{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir + $transaction->biaya_takeaway) }}
+                </p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">
                     Rp.{{ number_format($transaction->total_pay) }}</p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">

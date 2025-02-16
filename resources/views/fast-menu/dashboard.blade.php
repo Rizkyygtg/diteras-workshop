@@ -39,7 +39,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-12 col-lg-12 order-3 order-md-2">
+                <div class="col-12 col-md-12 col-lg-12 ">
                     {{-- <div class="col-lg-12 col-md-12 col-12 mb-4">
                         <div class="card">
                             <div class="card-body">
@@ -67,7 +67,7 @@
                     <div class="row col-12">
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/paypal.png" alt="Credit Card"
@@ -91,7 +91,7 @@
                         </div>
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/cc-primary.png" alt="Credit Card"
@@ -115,7 +115,7 @@
                         </div>
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
@@ -140,7 +140,7 @@
                         </div>
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
@@ -165,7 +165,7 @@
                         </div>
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
@@ -190,7 +190,7 @@
                         </div>
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
@@ -215,7 +215,7 @@
                         </div>
                         <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
                                         <div class="avatar flex-shrink-0">
                                             <img src="../assets/img/icons/unicons/wallet-info.png" alt="Credit Card"

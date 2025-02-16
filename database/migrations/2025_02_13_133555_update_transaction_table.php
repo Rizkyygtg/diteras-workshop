@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('transactions', function (Blueprint $table) {
-            $table->integer('biaya_takeaway')->nullable();
+            $table->integer('biaya_takeaway')->default(0);
             $table->enum('bayar_nanti', ['ya', 'tidak'])->default('tidak');
             $table->softDeletes();
         });

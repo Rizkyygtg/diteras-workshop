@@ -104,6 +104,14 @@
                                 <th>Rp. {{ number_format($transaction->biaya_kurir) }}</th>
                                 
                             </tr>
+                            @if ($transaction->biaya_takeaway > 0)
+                            <tr>
+                                <th colspan="6" style="text-align: right">Biaya Bungkus :</th>
+                                <th>Rp. {{ number_format($transaction->biaya_takeaway) }}</th>
+                                
+                            </tr>
+                            @endif
+
                             @if ($transaction->peminjaman)
                             <tr>
                                 <th colspan="6" style="text-align: right">Biaya Sewa :</th>
