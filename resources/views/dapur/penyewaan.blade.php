@@ -52,7 +52,6 @@
                                 <th>Total Bayar</th>
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
-                                <th>Metode Pembayaran</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
                             </tr>
@@ -72,7 +71,6 @@
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
-                                    <td><span class="badge bg-label-danger">{{ $item->payment_type }}</span></td>
 
                                     <td>
                                         <span class="badge bg-label-warning">Sedang diproses</span>
@@ -108,7 +106,6 @@
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>Status</th>
-                                <th>Metode Pembayaran</th>
                                 <th>Aksi</th>
                             </tr>
                         </tfoot>

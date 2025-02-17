@@ -123,6 +123,116 @@
 
     </div>
 
+    <!-- Modal for adding notes -->
+    <div class="modal fade" id="notesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Catatan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Level</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="level" id="level1" value="Level 1">
+                            <label class="btn btn-outline-primary" for="level1">Level 1</label>
+                            <input type="radio" class="btn-check" name="level" id="level2" value="Level 2">
+                            <label class="btn btn-outline-primary" for="level2">Level 2</label>
+                            <input type="radio" class="btn-check" name="level" id="level3" value="Level 3">
+                            <label class="btn btn-outline-primary" for="level3">Level 3</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Pedas</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="pedas" id="tidak-pedas"
+                                value="Tidak Pedas">
+                            <label class="btn btn-outline-primary" for="tidak-pedas">Tidak Pedas</label>
+                            <input type="radio" class="btn-check" name="pedas" id="pedas" value="Pedas">
+                            <label class="btn btn-outline-primary" for="pedas">Pedas</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Gula</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="gula" id="dengan-gula"
+                                value="Dengan Gula">
+                            <label class="btn btn-outline-primary" for="dengan-gula">Dengan Gula</label>
+                            <input type="radio" class="btn-check" name="gula" id="tanpa-gula" value="Tanpa Gula">
+                            <label class="btn btn-outline-primary" for="tanpa-gula">Tanpa Gula</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="itemNotes">Catatan Tambahan</label>
+                        <textarea class="form-control" id="itemNotes" rows="3" placeholder="Tambahkan catatan khusus..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="menuQuantity">Jumlah Menu</label>
+                        <div class="input-group">
+                            <button type="button" class="btn btn-outline-primary"
+                                onclick="decrementQuantity()">-</button>
+                            <input type="number" class="form-control text-center" id="menuQuantity" min="1"
+                                value="1" readonly>
+                            <button type="button" class="btn btn-outline-primary"
+                                onclick="incrementQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <script>
+                        function incrementQuantity() {
+                            const input = document.getElementById('menuQuantity');
+                            input.value = parseInt(input.value) + 1;
+                        }
+
+                        function decrementQuantity() {
+                            const input = document.getElementById('menuQuantity');
+                            if (parseInt(input.value) > 1) {
+                                input.value = parseInt(input.value) - 1;
+                            }
+                        }
+                    </script>
+
+                    <div class="form-group mb-3 mt-4">
+                        <div class="text-end mb-3">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="addNote()">
+                                <i class="bx bx-plus"></i> Tambah
+                            </button>
+                        </div>
+                        <label class="form-label">List Catatan</label>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Catatan</th>
+                                <th>Jumlah Menu</th>
+                            </tr>
+                            <tbody id="content-tabel-catatan">
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                    <div class="text-end mb-3">
+
+                        <button type="button" class="btn btn-danger btn-sm" onclick="clearNote()">
+                            <i class="bx bx-trash"></i> Clear
+                        </button>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button data-bs-dismiss="modal" type="button" class="btn btn-primary">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
 
 
 @section('script-js')
@@ -153,6 +263,8 @@
         const allTab = [tabSemua, tabCoffee, tabMilk, tabNonCoffee, tabPastry, tabRice, tabIndomie, tabNoodleKolagen,
             tabNoodleMala, tabNoodleChiliOil, tabSnack
         ]
+
+        var selectedMenuCart = null
 
 
         const containerMenu = document.getElementById('containerMenu')
@@ -620,6 +732,99 @@
 
         // console.log(pengaturan);
 
+        const shortcutCatatan = {
+            level1: document.getElementById('level1'),
+            level2: document.getElementById('level2'),
+            level3: document.getElementById('level3'),
+            tidakPedas: document.getElementById('tidak-pedas'),
+            pedas: document.getElementById('pedas'),
+            denganGula: document.getElementById('dengan-gula'),
+            tanpaGula: document.getElementById('tanpa-gula'),
+            catatanTambahan: document.getElementById('itemNotes'),
+        }
+
+        const contentTabelCatatan = document.getElementById('content-tabel-catatan');
+        const menuCatatanQty = document.getElementById('menuQuantity');
+
+        const renderIsiCatatan = () => {
+            contentTabelCatatan.innerHTML = '';
+
+            const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+
+            itemCart.catatan.forEach(catatan => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${catatan.keterangan}</td>
+                    <td>${catatan.jumlah}</td>
+                `
+
+                contentTabelCatatan.appendChild(tr);
+            })
+        }
+
+        const clearNote = () => {
+            shortcutCatatan.level1.checked = false;
+            shortcutCatatan.level2.checked = false;
+            shortcutCatatan.level3.checked = false;
+            shortcutCatatan.tidakPedas.checked = false;
+            shortcutCatatan.pedas.checked = false;
+            shortcutCatatan.denganGula.checked = false;
+            shortcutCatatan.tanpaGula.checked = false;
+            shortcutCatatan.catatanTambahan.value = '';
+
+            const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+            itemCart.catatan = []
+
+            renderIsiCatatan();
+        }
+
+        const addNote = () => {
+            let resultString = ''
+
+            if (shortcutCatatan.level1.checked) {
+                resultString += 'Level 1, ';
+            } else if (shortcutCatatan.level2.checked) {
+                resultString += 'Level 2, ';
+            } else if (shortcutCatatan.level3.checked) {
+                resultString += 'Level 3, ';
+            }
+
+            if (shortcutCatatan.tidakPedas.checked) {
+                resultString += 'Tidak Pedas, ';
+            } else if (shortcutCatatan.pedas.checked) {
+                resultString += 'Pedas, ';
+            }
+
+            if (shortcutCatatan.denganGula.checked) {
+                resultString += 'Dengan Gula, ';
+            } else if (shortcutCatatan.tanpaGula.checked) {
+                resultString += 'Tanpa Gula, ';
+            }
+
+            resultString += shortcutCatatan.catatanTambahan.value
+
+            const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+            itemCart.catatan.push({
+                keterangan: resultString,
+                jumlah: menuCatatanQty.value
+            })
+
+
+            // Clear all radio buttons and text area
+            shortcutCatatan.level1.checked = false;
+            shortcutCatatan.level2.checked = false;
+            shortcutCatatan.level3.checked = false;
+            shortcutCatatan.tidakPedas.checked = false;
+            shortcutCatatan.pedas.checked = false;
+            shortcutCatatan.denganGula.checked = false;
+            shortcutCatatan.tanpaGula.checked = false;
+            shortcutCatatan.catatanTambahan.value = '';
+            menuCatatanQty.value = 1;
+
+            renderIsiCatatan();
+
+        }
+
 
         const renderDetail = (list) => {
 
@@ -682,6 +887,39 @@
                 var buttonDiv = document.createElement('div');
                 buttonDiv.classList.add('d-flex', 'align-items-center', 'gap-1');
                 itemDiv.appendChild(buttonDiv);
+
+                // buat tombol edit
+                var editButton = document.createElement('button');
+                editButton.innerHTML = '<i class="bx bx-edit"></i>';
+                editButton.classList.add('btn', 'btn-sm', 'btn-outline-primary');
+                editButton.addEventListener('click', () => {
+                    selectedMenuCart = item
+
+                    renderIsiCatatan();
+
+                    // Show notes modal
+                    $('#notesModal').modal('show');
+
+                    // When save button is clicked in the modal
+                    $('#notesModal').on('shown.bs.modal', function() {
+                        // Load existing notes if any
+                        // $('#itemNotes').val(item.notes || '');
+
+                        // Save notes when save button clicked
+                        // $('#notesModal').off('click', '.btn-primary').on('click',
+                        //     '.btn-primary',
+                        //     function() {
+                        //         console.log("close");
+
+
+                        //         // Hide modal after saving
+                        //         $('#notesModal').modal('hide');
+
+                        //     });
+                    });
+
+                });
+                buttonDiv.appendChild(editButton);
 
                 // Buat tombol minus
                 var minusButton = document.createElement('button');
@@ -779,7 +1017,8 @@
                     price: selectItem.harga_jual,
                     qty: 1,
                     sub_total: selectItem.harga_jual,
-                    type: selectItem.type
+                    type: selectItem.type,
+                    catatan: []
                 });
             }
 
@@ -800,5 +1039,4 @@
             displayOrder(transaction);
         }
     </script>
-@endsection
 @endsection

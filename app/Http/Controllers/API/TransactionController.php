@@ -131,7 +131,8 @@ class TransactionController extends Controller
             $transaction->customer_name = $request->customer;
             $transaction->payment_type = $request->input('payment_type');
             $transaction->tipe_pesanan = 'ditempat';
-            $transaction->status = 'diproses';
+
+            $transaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
             $transaction->save();
 
             // ubah status no meja
@@ -143,7 +144,7 @@ class TransactionController extends Controller
                 $detailTransaction->menu_id = $value['id'];
                 $detailTransaction->qty = $value['qty'];
                 $detailTransaction->sub_total = $value['sub_total'];
-                $detailTransaction->status = 'diproses';
+                $detailTransaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
                 // $detailTransaction->is_canceled = false;
                 $detailTransaction->save();
 

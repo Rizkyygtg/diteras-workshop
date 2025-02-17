@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DetailCatatanMenu;
 use App\Models\DetailTransaction;
 use App\Models\Menu;
 use App\Models\Peminjaman;
@@ -14,7 +15,8 @@ use Illuminate\Support\Facades\Validator;
 class PeminjamanController extends Controller
 {
 
-    public function proses(Request $request){
+    public function proses(Request $request)
+    {
         $request->validate([
             'transaction_id' => 'required',
             'total_harga' => 'required',
@@ -48,7 +50,6 @@ class PeminjamanController extends Controller
         }
 
         return redirect()->route('peminjaman.index')->with('success', 'Peminjaman berhasil diselesaikan');
-
     }
 
     public function index()
@@ -67,8 +68,6 @@ class PeminjamanController extends Controller
 
             $response = Http::get('https://jtinova.com/api/calender');
             $calender = $response->json();
-
-
         } catch (\Exception $e) {
             return back()->with('error', 'Failed to fetch rooms: ' . $e->getMessage());
         }
@@ -111,6 +110,8 @@ class PeminjamanController extends Controller
 
                 $idTr = "TRK" . rand(10000000, 99999999);
 
+                $pengaturan = Pengaturan::first();
+
                 $transaction = new Transaction;
                 $transaction->id = $idTr;
                 $transaction->total_price = 0;
@@ -120,6 +121,7 @@ class PeminjamanController extends Controller
                 $transaction->tipe_pesanan = 'ditempat';
                 $transaction->kategori = 'penyewaan';
                 $transaction->status = 'diproses';
+                $transaction->biaya_layanan = $pengaturan->biaya_layanan;
                 $transaction->save();
 
                 $peminjaman = new Peminjaman;
@@ -167,7 +169,7 @@ class PeminjamanController extends Controller
     public function pesanan($transaction)
     {
         $transaction = Transaction::with(['detail_transaction.Menu'])->findOrFail($transaction);
-        
+
         $menus = Menu::where('status', 'available')->get();
 
         $pengaturan = Pengaturan::first();
@@ -180,7 +182,8 @@ class PeminjamanController extends Controller
         ]);
     }
 
-    public function proses_pesanan(Request $request){
+    public function proses_pesanan(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'transaction' => 'required',
             'biaya_layanan' => 'required',
@@ -192,9 +195,6 @@ class PeminjamanController extends Controller
         }
 
         $transaction = Transaction::find($request->transaction['id']);
-        $transaction->biaya_layanan = $request->biaya_layanan;
-
-
 
         $update_price = $transaction->total_price;
 
@@ -208,6 +208,17 @@ class PeminjamanController extends Controller
             $detailTransaction->sub_total = $value['sub_total'];
             $detailTransaction->status = 'diproses';
             $detailTransaction->save();
+
+            if (isset($value['catatan'])) {
+                foreach ($value['catatan'] as $ke => $val) {
+                    $detailCatatan = new DetailCatatanMenu;
+                    $detailCatatan->detail_transaction_id = $detailTransaction->id;
+                    $detailCatatan->catatan = $val['keterangan'];
+                    $detailCatatan->jumlah = $val['jumlah'];
+
+                    $detailCatatan->save();
+                }
+            }
         }
 
         $transaction->total_price = $update_price;
@@ -216,9 +227,7 @@ class PeminjamanController extends Controller
 
         return response()->json([
             'message' => 'Pesanan berhasil ditambahkan',
-            'redirect' => route('peminjaman.show', ['transaction' => $transaction->id])
+            'redirect' => $transaction->kategori == 'biasa' ? route('dapur.show', ['transaction' => $transaction->id]) : route('peminjaman.show', ['transaction' => $transaction->id]),
         ], 200);
-
-        
     }
 }

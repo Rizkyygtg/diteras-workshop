@@ -35,6 +35,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect('login');
 })->middleware([NoAuthMiddleware::class]);
+
 Route::prefix("admin")->middleware('auth')->group(function () {
 
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');

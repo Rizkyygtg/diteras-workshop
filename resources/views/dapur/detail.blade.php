@@ -53,8 +53,10 @@
 
         </div>
         <div class="card">
-            <div class="card-title m-3">
+            <div class="card-title m-3 d-flex justify-content-between align-items-center">
                 <h4 class="badge bg-label-primary">Detail Pesanan</h4>
+                <a href="{{ route('peminjaman.pesanan', ['transaction' => $transaction->id]) }}"
+                    class="btn btn-sm btn-outline-primary">Tambah Pesanan</a>
             </div>
             <div class="card-body">
                 <div class="table-responsive">

@@ -30,14 +30,14 @@
             
         </div> --}}
 
-        <ul class="nav nav-underline">
+        {{-- <ul class="nav nav-underline">
             <li class="nav-item">
                 <a class="nav-link active" aria-current="page" href="/admin/dapur">Transaksi</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="/admin/peminjaman/dapur">Peminjaman Ruangan</a>
             </li>
-        </ul>
+        </ul> --}}
 
 
         <div class="card mt-4">

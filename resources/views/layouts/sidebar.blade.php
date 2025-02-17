@@ -44,16 +44,18 @@
             <a href="{{ route('konfirmasi-pesanan') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-transfer"></i>
                 <div data-i18n="konfirmasi-pesanan">Konfirmasi Pesanan</div>
-                <span id="badgeKonfirmasiPesanan" class="badge bg-danger rounded-pill ms-auto">{{ $count_konfirmasi_pesanan == 0 ? "" : $count_konfirmasi_pesanan }}</span>
+                <span id="badgeKonfirmasiPesanan"
+                    class="badge bg-danger rounded-pill ms-auto">{{ $count_konfirmasi_pesanan == 0 ? '' : $count_konfirmasi_pesanan }}</span>
             </a>
         </li>
 
         <li class="menu-item {{ Request::is('admin/dapur') || Request::is('admin/peminjaman/dapur') ? 'active' : '' }}">
             <a href="{{ route('dapur') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-restaurant"></i>
-                <div data-i18n="dapur">Dapur</div>
-                
-                <span id="badgeDapur" class="badge bg-danger rounded-pill ms-auto">{{ $count_dapur == 0 ? "" : $count_dapur  }}</span>
+                <div data-i18n="dapur">Open Bill</div>
+
+                <span id="badgeDapur"
+                    class="badge bg-danger rounded-pill ms-auto">{{ $count_dapur == 0 ? '' : $count_dapur }}</span>
             </a>
         </li>
 
@@ -63,6 +65,18 @@
                 <div data-i18n="penyewaan">Peminjaman Ruangan</div>
             </a>
         </li>
+
+        @if (auth()->user()->role == 'cashier')
+            <li class="menu-header small text-uppercase">
+                <span class="menu-header-text">Keuangan</span>
+            </li>
+            <li class="menu-item {{ Request::is('admin/transactions') ? 'active' : '' }}">
+                <a href="{{ route('transactions.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-dollar-circle"></i>
+                    <div data-i18n="Basic">Transaksi</div>
+                </a>
+            </li>
+        @endif
 
 
         @if (auth()->user()->role == 'admin')
@@ -99,38 +113,32 @@
                     <div data-i18n="Basic">Bahan Baku</div>
                 </a>
             </li> --}}
-        @endif
-        <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Keuangan</span>
-        </li>
-        <li class="menu-item {{ Request::is('admin/transactions') ? 'active' : '' }}">
-            <a href="{{ route('transactions.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-dollar-circle"></i>
-                <div data-i18n="Basic">Transaksi</div>
-            </a>
-        </li>
-        {{-- <li class="menu-item {{ Request::is('admin/spendings') ? 'active' : '' }}">
-            <a href="{{ route('spendings.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-export"></i>
-                <div data-i18n="Basic">Pengeluaran</div>
-            </a>
-        </li> --}}
-        <li class="menu-item {{ Request::is('admin/reports') ? 'active' : '' }}">
-            <a href="{{ route('reports.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-dots-vertical"></i>
-                <div data-i18n="Basic">Laporan</div>
-            </a>
-        </li>
 
-        <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Pengaturan</span>
-        </li>
-        <li class="menu-item {{ Request::is('admin/setting') ? 'active' : '' }}">
-            <a href="{{ route('setting') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-cog"></i>
-                <div data-i18n="Basic">Pengaturan</div>
-            </a>
-        </li>
+
+            {{-- <li class="menu-item {{ Request::is('admin/spendings') ? 'active' : '' }}">
+                <a href="{{ route('spendings.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-export"></i>
+                    <div data-i18n="Basic">Pengeluaran</div>
+                </a>
+            </li> --}}
+            <li class="menu-item {{ Request::is('admin/reports') ? 'active' : '' }}">
+                <a href="{{ route('reports.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-dots-vertical"></i>
+                    <div data-i18n="Basic">Laporan</div>
+                </a>
+            </li>
+
+            <li class="menu-header small text-uppercase">
+                <span class="menu-header-text">Pengaturan</span>
+            </li>
+            <li class="menu-item {{ Request::is('admin/setting') ? 'active' : '' }}">
+                <a href="{{ route('setting') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-cog"></i>
+                    <div data-i18n="Basic">Pengaturan</div>
+                </a>
+            </li>
+        @endif
+
 
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Authentikasi</span>

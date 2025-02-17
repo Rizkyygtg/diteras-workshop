@@ -55,7 +55,7 @@
                         <tbody>
                             @foreach ($transactions as $item)
                                 @php
-                                    $totalPriceAll += $item->total_price;
+                                    $totalPriceAll += $item->total_price + $item->biaya_layanan + $item->peminjaman->biaya_sewa;
                                 @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>

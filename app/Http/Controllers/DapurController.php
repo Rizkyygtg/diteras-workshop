@@ -17,6 +17,7 @@ class DapurController extends Controller
             ->with(['detailTransaction.menu', 'gedung'])
             ->orderBy('created_at', 'desc')
             ->where('kategori', 'biasa')
+            ->where('bayar_nanti', 'ya')
             ->get();
 
 

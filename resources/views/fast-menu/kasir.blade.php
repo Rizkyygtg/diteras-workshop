@@ -112,12 +112,26 @@
                                     class="form-control"></input>
                             </div>
                         </div>
+
+                        <div id="divPasHarga" class="row mt-2">
+                            <div class="col">
+                                <button onclick="setHargaPas()" class="btn btn-outline-primary w-100">Harga Pas</button>
+                            </div>
+                            <div class="col">
+                                <button onclick="tambahSepuluhRibu()"
+                                    class="btn btn-outline-primary w-100">+10.000</button>
+                            </div>
+                            <div class="col">
+                                <button onclick="tambahSeribu()" class="btn btn-outline-primary w-100">+1.000</button>
+                            </div>
+
+                        </div>
                         <div class="row mt-2">
                             <div class="col">
                                 <label for="">No Meja</label>
                             </div>
                             <div class="col">
-                                <input for="" value="" id="nomeja" name="nomeja"
+                                <input for="" type="number" value="" id="nomeja" name="nomeja"
                                     class="form-control"></input>
                             </div>
                         </div>
@@ -373,7 +387,7 @@
                                 <th>Jumlah Menu</th>
                             </tr>
                             <tbody id="content-tabel-catatan">
-                                
+
                             </tbody>
 
                         </table>
@@ -463,6 +477,30 @@
             renderMenu(menus, "semua")
         }
 
+        function setHargaPas() {
+            let totalHarga = document.getElementById('total-harga').value
+            document.getElementById('total-bayar').value = totalHarga
+            formatInputRupiah()
+        }
+
+        // tambah tombol untuk tambah 100000
+        function tambahSepuluhRibu() {
+            var input = document.getElementById('total-bayar');
+            var currentValue = input.value.replace(/,/g, '');
+            var newValue = parseInt(currentValue || 0) + 10000;
+            input.value = numberWithCommas(newValue);
+            formatInputRupiah();
+        }
+
+        // tambah tombol untuk tambah 50000  
+        function tambahSeribu() {
+            var input = document.getElementById('total-bayar');
+            var currentValue = input.value.replace(/,/g, '');
+            var newValue = parseInt(currentValue || 0) + 1000;
+            input.value = numberWithCommas(newValue);
+            formatInputRupiah();
+        }
+
 
 
         const tabSemua = document.getElementById('tabSemua')
@@ -493,18 +531,21 @@
         const divPembayaran = document.getElementById('divPembayaran')
         const divTotalBayar = document.getElementById('divTotalBayar')
         const divKembalian = document.getElementById('divKembalian')
+        const divPasHarga = document.getElementById('divPasHarga')
 
         var selectedMenuCart = null
 
         const onChangePembayaran = (ev) => {
             if (ev.value == 'bayar_langsung') {
                 divMetodePembayaran.style.display = 'block'
-                divTotalBayar.style.display = 'block'
+                divTotalBayar.style.display = 'flex'
                 divKembalian.style.display = 'flex'
+                divPasHarga.style.display = 'flex'
             } else {
                 divMetodePembayaran.style.display = 'none'
                 divTotalBayar.style.display = 'none'
                 divKembalian.style.display = 'none'
+                divPasHarga.style.display = 'none'
             }
         }
 
@@ -601,25 +642,25 @@
 
 
         document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('searchInput').focus();
-            var totalBayarInput = document.getElementById('totalBayar');
-            var totalPriceInput = document.getElementById('totalPrice');
-            var totalKembalianInput = document.getElementById('totalKembalian');
-            let replacedTtalBayar = totalBayarInput.replaceAll(',', '');
-            let replacedTotalPrice = totalBayarInput.replaceAll(',', '');
+            // document.getElementById('searchInput').focus();
+            // var totalBayarInput = document.getElementById('totalBayar');
+            // var totalPriceInput = document.getElementById('totalPrice');
+            // var totalKembalianInput = document.getElementById('totalKembalian');
+            // let replacedTtalBayar = totalBayarInput.replaceAll(',', '');
+            // let replacedTotalPrice = totalBayarInput.replaceAll(',', '');
 
-            totalBayarInput.addEventListener('input', function() {
-                var totalBayar = parseFloat(replacedTtalBayar.value) || 0;
-                var totalPrice = parseFloat(replacedTotalPrice.value) || 0;
+            // totalBayarInput.addEventListener('input', function() {
+            //     var totalBayar = parseFloat(replacedTtalBayar.value) || 0;
+            //     var totalPrice = parseFloat(replacedTotalPrice.value) || 0;
 
 
-                var kembalian = totalBayar - totalPrice;
+            //     var kembalian = totalBayar - totalPrice;
 
-                totalKembalianInput.value = kembalian.toLocaleString('id-ID', {
-                    style: 'currency',
-                    currency: 'IDR'
-                });
-            });
+            //     totalKembalianInput.value = kembalian.toLocaleString('id-ID', {
+            //         style: 'currency',
+            //         currency: 'IDR'
+            //     });
+            // });
         });
 
         function formatNumber() {
@@ -995,7 +1036,8 @@
             let nomeja = document.getElementById('nomeja').value;
 
 
-            if ((totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) && pembayaran.value == 'bayar_langsung') {
+            if ((totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) && pembayaran.value ==
+                'bayar_langsung') {
                 Swal.fire({
                     icon: 'error',
                     title: 'Kesalahan',
@@ -1144,7 +1186,7 @@
 
         const renderIsiCatatan = () => {
             contentTabelCatatan.innerHTML = '';
-            
+
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
 
             itemCart.catatan.forEach(catatan => {
@@ -1204,21 +1246,21 @@
                 keterangan: resultString,
                 jumlah: menuCatatanQty.value
             })
-            
+
 
             // Clear all radio buttons and text area
             shortcutCatatan.level1.checked = false;
             shortcutCatatan.level2.checked = false;
             shortcutCatatan.level3.checked = false;
-            shortcutCatatan.tidakPedas.checked = false; 
+            shortcutCatatan.tidakPedas.checked = false;
             shortcutCatatan.pedas.checked = false;
             shortcutCatatan.denganGula.checked = false;
             shortcutCatatan.tanpaGula.checked = false;
             shortcutCatatan.catatanTambahan.value = '';
             menuCatatanQty.value = 1;
-            
+
             renderIsiCatatan();
-            
+
         }
 
 

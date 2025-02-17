@@ -121,11 +121,11 @@
                             </tr>
                             <tr>
                                 <th colspan="7" style="text-align: right">Biaya Layanan :</th>
-                                <th>Rp. {{ number_format($pengaturan->biaya_layanan) }}</th>
+                                <th>Rp. {{ number_format($transaction->biaya_layanan) }}</th>
                             </tr>
                             <tr>
                                 <th colspan="7" style="text-align: right">Total Harga :</th>
-                                <th>Rp. {{ number_format($pengaturan->biaya_layanan + $transaction->total_price + $transaction->peminjaman->biaya_sewa) }}</th>
+                                <th>Rp. {{ number_format($transaction->biaya_layanan + $transaction->total_price + $transaction->peminjaman->biaya_sewa) }}</th>
                             </tr>
 
                         </tfoot>

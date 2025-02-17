@@ -18,6 +18,13 @@ class RoleAdminMiddleware
     {
         if (auth()->check()) {
             $role = auth()->user()->role;
+
+
+            if ($role == 'cashier') {
+                return $next($request);
+            }
+
+
             if ($role != 'admin') {
                 throw new WebException('Ops halaman ini hanya bisa diakses oleh admin');
             }

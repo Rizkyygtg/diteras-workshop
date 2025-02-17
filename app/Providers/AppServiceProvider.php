@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         try {
             $count_konfirmasi_pesanan = Transaction::where('status', 'menunggu')->count();
-            $count_dapur = Transaction::where('status', 'diproses')->count();
+            $count_dapur = Transaction::where('status', 'diproses')->where('kategori', 'biasa')->count();
             // Ambil data dari database
             View::share('count_konfirmasi_pesanan', $count_konfirmasi_pesanan);
             View::share('count_dapur', $count_dapur);
