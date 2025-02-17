@@ -121,6 +121,17 @@
                     <div data-i18n="Basic">Pengeluaran</div>
                 </a>
             </li> --}}
+
+            <li class="menu-header small text-uppercase">
+                <span class="menu-header-text">Keuangan</span>
+            </li>
+            <li class="menu-item {{ Request::is('admin/transactions') ? 'active' : '' }}">
+                <a href="{{ route('transactions.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-dollar-circle"></i>
+                    <div data-i18n="Basic">Transaksi</div>
+                </a>
+            </li>
+            
             <li class="menu-item {{ Request::is('admin/reports') ? 'active' : '' }}">
                 <a href="{{ route('reports.index') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-dots-vertical"></i>
