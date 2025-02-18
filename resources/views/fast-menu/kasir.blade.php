@@ -135,7 +135,7 @@
                                     class="form-control"></input>
                             </div>
                         </div>
-                        <div class="row mt-2">
+                        {{-- <div class="row mt-2">
                             <div class="col">
                                 <label for="">Status Pembungkusan</label>
                             </div>
@@ -151,7 +151,7 @@
                                     <label class="form-check-label" for="ya_bungkus">Dibungkus</label>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                         <div id="divPembayaran" class="mt-2">
                             <label for="">Pembayaran</label>
                             <select onchange="onChangePembayaran(this)" name="" id="pembayaran"
@@ -186,17 +186,17 @@
                                 <span for="" id="total-kembalian">Rp.0</span>
                             </div>
                         </div>
-                        <div id="divBiayaBungkus" style="display: none;" class="row mt-2">
+                        <div id="divBiayaBungkus" style="display: flex;" class="row mt-2">
                             <div class="col">
                                 <label for="">Biaya Bungkus</label>
                             </div>
                             <div class="col">
-                                <span for="" id="biaya-bungkus">Rp.1.000</span>
+                                <span for="" id="biaya-bungkus">Rp.0</span>
                             </div>
                         </div>
                         <section id="detail-transaction">
                         </section>
-                        <div class="row">
+                        <div class="row mt-2">
                             <div class="col">
                                 <button type="button" onclick="bayarOrder()"
                                     class="btn btn-primary w-100 mt-2">Bayar</button>
@@ -340,6 +340,14 @@
                             <label class="btn btn-outline-primary" for="dengan-gula">Dengan Gula</label>
                             <input type="radio" class="btn-check" name="gula" id="tanpa-gula" value="Tanpa Gula">
                             <label class="btn btn-outline-primary" for="tanpa-gula">Tanpa Gula</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label">Bungkus</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="bungkus" id="ya-bungkus" value="Bungkus">
+                            <label class="btn btn-outline-primary" for="ya-bungkus">Ya Bungkus</label>
                         </div>
                     </div>
 
@@ -534,6 +542,8 @@
         const divPasHarga = document.getElementById('divPasHarga')
 
         var selectedMenuCart = null
+
+        let biayaBungkus = 0;
 
         const onChangePembayaran = (ev) => {
             if (ev.value == 'bayar_langsung') {
@@ -910,7 +920,7 @@
         }
 
         function displayOrder(transaction) {
-            console.log(transaction);
+            // console.log(transaction);
 
             // tampilkan no meja
             // let containerNoMeja = document.getElementById('containerNoMeja');
@@ -1001,6 +1011,8 @@
             namaCustomer.value = '';
             totalHarga.value = 0;
             totalHarga = 0;
+            biayaBungkus = 0;
+
 
             // sembunyikan no meja
             // let containerNoMeja = document.getElementById('containerNoMeja');
@@ -1016,6 +1028,8 @@
             // reset kembalian
             let totalKembalian = document.getElementById('total-kembalian');
             totalKembalian.innerHTML = 'Rp.0';
+
+            renderBiayaBungkus()
 
         }
 
@@ -1072,7 +1086,7 @@
                         nomeja: nomeja,
                         biaya_layanan: pengaturan.biaya_layanan,
                         pembayaran: document.getElementById('pembayaran').value,
-                        isBungkus: isBungkus.checked ? "ya" : 'tidak'
+                        biaya_bungkus: biayaBungkus
                     };
                 }
 
@@ -1179,6 +1193,7 @@
             denganGula: document.getElementById('dengan-gula'),
             tanpaGula: document.getElementById('tanpa-gula'),
             catatanTambahan: document.getElementById('itemNotes'),
+            bungkus: document.getElementById('ya-bungkus')
         }
 
         const contentTabelCatatan = document.getElementById('content-tabel-catatan');
@@ -1198,6 +1213,8 @@
 
                 contentTabelCatatan.appendChild(tr);
             })
+
+            renderDetail(listCart);
         }
 
         const clearNote = () => {
@@ -1208,12 +1225,37 @@
             shortcutCatatan.pedas.checked = false;
             shortcutCatatan.denganGula.checked = false;
             shortcutCatatan.tanpaGula.checked = false;
+            shortcutCatatan.bungkus.checked = false;
             shortcutCatatan.catatanTambahan.value = '';
 
+
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+            itemCart.catatan.map(catatan => {
+                if (catatan.isBungkus) {
+                    if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
+                        'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori ==
+                        'noodle chili oil' ||
+                        itemCart.kategori == 'snack') {
+                        biayaBungkus -= catatan.jumlah * 1000
+                    }
+                }
+            })
+
             itemCart.catatan = []
 
             renderIsiCatatan();
+            renderBiayaBungkus();
+        }
+
+        const biayaBungkusElement = document.getElementById('biaya-bungkus')
+
+        const renderBiayaBungkus = () => {
+            divBiayaBungkus.style.display = 'flex'
+            biayaBungkusElement.innerHTML = `Rp ${numberWithCommas(biayaBungkus)}`
+
+            renderDetail(listCart);
+
+
         }
 
         const addNote = () => {
@@ -1239,12 +1281,39 @@
                 resultString += 'Tanpa Gula, ';
             }
 
+            if (shortcutCatatan.bungkus.checked) {
+                resultString += 'Bungkus, ';
+            }
+
             resultString += shortcutCatatan.catatanTambahan.value
 
+            if (resultString == '') {
+                return;
+            }
+
+            const resStringWithoutComma = resultString.endsWith(', ') ? resultString.slice(0, -2) : resultString;
+
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+            // console.log(itemCart);
+
+
+            let isBungkus = false;
+            if (shortcutCatatan.bungkus.checked) {
+                isBungkus = true;
+
+                if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
+                    'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori == 'noodle chili oil' ||
+                    itemCart.kategori == 'snack') {
+                    biayaBungkus += itemCart.qty * 1000
+                }
+
+                renderBiayaBungkus()
+            }
+
             itemCart.catatan.push({
-                keterangan: resultString,
-                jumlah: menuCatatanQty.value
+                keterangan: resStringWithoutComma,
+                jumlah: menuCatatanQty.value,
+                isBungkus: isBungkus
             })
 
 
@@ -1256,6 +1325,7 @@
             shortcutCatatan.pedas.checked = false;
             shortcutCatatan.denganGula.checked = false;
             shortcutCatatan.tanpaGula.checked = false;
+            shortcutCatatan.bungkus.checked = false;
             shortcutCatatan.catatanTambahan.value = '';
             menuCatatanQty.value = 1;
 
@@ -1321,6 +1391,21 @@
                 var itemSubtotal = document.createElement('span');
                 itemSubtotal.textContent = `Rp` + numberWithCommas(item.sub_total);
                 infoDiv.appendChild(itemSubtotal);
+
+                // Tampilkan catatan jika ada
+                if (item.catatan && item.catatan.length > 0) {
+                    var notesContainer = document.createElement('div');
+                    notesContainer.classList.add('mt-1');
+
+                    item.catatan.forEach(note => {
+                        var noteSpan = document.createElement('span');
+                        noteSpan.classList.add('badge', 'bg-label-primary', 'me-1', 'mb-1');
+                        noteSpan.textContent = `${note.keterangan} (${note.jumlah}x)`;
+                        notesContainer.appendChild(noteSpan);
+                    });
+
+                    infoDiv.appendChild(notesContainer);
+                }
 
                 // Buat elemen div untuk menampung tombol plus dan minus
                 var buttonDiv = document.createElement('div');
@@ -1431,11 +1516,13 @@
 
 
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
-            totalHarga += pengaturan.biaya_layanan;
 
-            if (isBungkus.checked) {
-                totalHarga += 1000
-            }
+
+            totalHarga += pengaturan.biaya_layanan + biayaBungkus;
+
+            // if (isBungkus.checked) {
+            //     totalHarga += 1000
+            // }
 
             totalHargaInput.value = numberWithCommas(totalHarga);
 
@@ -1516,6 +1603,7 @@
                         qty: 1,
                         sub_total: selectItem.harga_jual,
                         type: selectItem.type,
+                        kategori: selectItem.category,
                         catatan: []
                     });
                 }

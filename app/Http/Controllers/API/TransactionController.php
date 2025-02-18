@@ -110,12 +110,8 @@ class TransactionController extends Controller
             $transaction->id = $idTr;
 
 
-            if ($request->isBungkus == 'ya') {
-                $transaction->biaya_takeaway = 1000;
-                $transaction->total_price = $totalPrice - $request->biaya_layanan - 1000;
-            } else {
-                $transaction->total_price = $totalPrice - $request->biaya_layanan;
-            }
+            $transaction->total_price = $totalPrice - $request->biaya_layanan - $request->biaya_bungkus;
+            $transaction->biaya_takeaway = $request->biaya_bungkus;
 
             if ($request->pembayaran == "bayar_langsung") {
                 $transaction->bayar_nanti = "tidak";
@@ -135,6 +131,8 @@ class TransactionController extends Controller
 
             $transaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
             $transaction->save();
+            
+
 
             // ubah status no meja
             // $nomeja = NoMeja::find($request->input('table_id'));
@@ -166,6 +164,7 @@ class TransactionController extends Controller
                     }
                 }
             }
+
 
             $updateData = Transaction::where('id', $transaction->id)
                 ->with(['detailTransaction.menu', 'gedung'])

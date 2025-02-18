@@ -228,6 +228,7 @@ class PeminjamanController extends Controller
         }
 
         $transaction->total_price = $update_price;
+        $transaction->biaya_takeaway = $transaction->biaya_takeaway + $request->biaya_bungkus;
 
         $transaction->save();
 

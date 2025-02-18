@@ -166,6 +166,14 @@
                         </div>
                     </div>
 
+                    <div class="form-group mb-3">
+                        <label class="form-label">Bungkus</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="bungkus" id="ya-bungkus" value="Bungkus">
+                            <label class="btn btn-outline-primary" for="ya-bungkus">Ya Bungkus</label>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label class="form-label" for="itemNotes">Catatan Tambahan</label>
                         <textarea class="form-control" id="itemNotes" rows="3" placeholder="Tambahkan catatan khusus..."></textarea>
@@ -265,6 +273,7 @@
         ]
 
         var selectedMenuCart = null
+        let biayaBungkus = 0;
 
 
         const containerMenu = document.getElementById('containerMenu')
@@ -663,6 +672,7 @@
                 cart: listCart,
                 biaya_layanan: pengaturan.biaya_layanan,
                 transaction: transaksi,
+                biaya_bungkus: biayaBungkus
             };
 
             $.ajax({
@@ -742,6 +752,7 @@
             denganGula: document.getElementById('dengan-gula'),
             tanpaGula: document.getElementById('tanpa-gula'),
             catatanTambahan: document.getElementById('itemNotes'),
+            bungkus: document.getElementById('ya-bungkus')
         }
 
         const contentTabelCatatan = document.getElementById('content-tabel-catatan');
@@ -774,6 +785,18 @@
             shortcutCatatan.catatanTambahan.value = '';
 
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+
+            itemCart.catatan.map(catatan => {
+                if (catatan.isBungkus) {
+                    if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
+                        'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori ==
+                        'noodle chili oil' ||
+                        itemCart.kategori == 'snack') {
+                        biayaBungkus -= catatan.jumlah * 1000
+                    }
+                }
+            })
+
             itemCart.catatan = []
 
             renderIsiCatatan();
@@ -802,11 +825,35 @@
                 resultString += 'Tanpa Gula, ';
             }
 
+            if (shortcutCatatan.bungkus.checked) {
+                resultString += 'Bungkus, ';
+            }
+
             resultString += shortcutCatatan.catatanTambahan.value
 
+            if (resultString == '') {
+                return;
+            }
+
+            const resStringWithoutComma = resultString.endsWith(', ') ? resultString.slice(0, -2) : resultString;
+
+
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
+
+            let isBungkus = false;
+            if (shortcutCatatan.bungkus.checked) {
+                isBungkus = true;
+
+                if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
+                    'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori == 'noodle chili oil' ||
+                    itemCart.kategori == 'snack') {
+                    biayaBungkus += itemCart.qty * 1000
+                }
+            }
+
+
             itemCart.catatan.push({
-                keterangan: resultString,
+                keterangan: resStringWithoutComma,
                 jumlah: menuCatatanQty.value
             })
 
@@ -1046,6 +1093,7 @@
                         qty: 1,
                         sub_total: selectItem.harga_jual,
                         type: selectItem.type,
+                        kategori: selectItem.category,
                         catatan: []
                     });
                 }

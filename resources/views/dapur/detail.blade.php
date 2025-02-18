@@ -5,7 +5,7 @@
 @endsection
 
 @section('search')
-    <a href="{{ route('dapur') }}" style="text-decoration: none; margin-right: 5px">Dapur /
+    <a href="{{ route('dapur') }}" style="text-decoration: none; margin-right: 5px">Open Bill /
     </a><span>Detail Transaksi</span>
 @endsection
 
@@ -125,6 +125,26 @@
                                 </th>
 
                             </tr>
+                            <tr>
+                                <th colspan="7" style="text-align: right">Total Pesanan:</th>
+                                <th>Rp.
+                                    {{ number_format($transaction->total_price) }}
+                                </th>
+
+                            </tr>
+                            <tr>
+                                <th colspan="7" style="text-align: right">Biaya Layanan :</th>
+                                <th>Rp. {{ number_format($transaction->biaya_layanan) }}</th>
+
+                            </tr>
+
+                            @if ($transaction->biaya_takeaway > 0)
+                                <tr>
+                                    <th colspan="7" style="text-align: right">Biaya Bungkus :</th>
+                                    <th>Rp. {{ number_format($transaction->biaya_takeaway) }}</th>
+
+                                </tr>
+                            @endif
 
                         </tfoot>
                     </table>
