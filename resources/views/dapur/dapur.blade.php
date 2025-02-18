@@ -53,6 +53,7 @@
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>No Meja / Alamat</th>
+                                <th>Tanggal</th>
                                 <th>Metode Pembayaran</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -75,6 +76,7 @@
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
                                     <td>{{ $item->nomeja ?? $item->gedung->name }}</td>
+                                    <td>{{ $item->created_at }}</td>
                                     <td><span class="badge bg-label-danger">{{ $item->payment_type }}</span></td>
 
                                     <td>
@@ -111,6 +113,7 @@
                                 <th>Kembalian</th>
                                 <th>Nama Customer</th>
                                 <th>No Meja / Alamat</th>
+                                <th>Tanggal</th>
                                 <th>Status</th>
                                 <th>Metode Pembayaran</th>
                                 <th>Aksi</th>
@@ -251,6 +254,7 @@
                         <td>Rp.${new Intl.NumberFormat('id-ID').format(data.data.total_return)}</td>
                         <td><span class="badge bg-label-primary">${data.data.customer_name}</span></td>
                         <td>${data.data.nomeja ?? data.data.gedung.name}</td>
+                        <td>${data.data.created_at}</td>
                         <td><span class="badge bg-label-danger">${data.data.payment_type}</span></td>
                         <td>
                             <span class="badge bg-label-warning">Sedang diproses</span>
