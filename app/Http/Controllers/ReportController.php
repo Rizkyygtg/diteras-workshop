@@ -19,27 +19,90 @@ class ReportController extends Controller
             ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
             ->value('total');
 
-        
+
         $totalTransaksiByQris = Transaction::where('status', 'selesai')
             ->whereDate('created_at', Carbon::now())
             ->where('payment_type', 'qris')
             ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
             ->value('total');
-        
+
         $totalTransaksiByCash = Transaction::where('status', 'selesai')
-        ->whereDate('created_at', Carbon::now())
-        ->where('payment_type', 'cash')
-        ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
-        ->value('total');
+            ->whereDate('created_at', Carbon::now())
+            ->where('payment_type', 'cash')
+            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->value('total');
+
+        $jumlahTransaksi = Transaction::where('status', 'selesai')
+            ->whereDate('created_at', Carbon::now())
+            ->count();
+
+        $keuntunganTefaQris = 0;
+        $keuntunganTerasQris = 0;
+        $detailKeuntunganHariIniQris = Transaction::with(['peminjaman'])->where('payment_type', 'qris')->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
+
+        foreach ($detailKeuntunganHariIniQris as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefaQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTerasQris += ($item->biaya_layanan / 2);
+                $keuntunganTefaQris += ($item->biaya_layanan / 2);
+            }
+        }
+
+        $keuntunganTefaCash = 0;
+        $keuntunganTerasCash = 0;
+        $detailKeuntunganHariIniCash = Transaction::with(['peminjaman'])->where('payment_type', 'cash')->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
+
+        foreach ($detailKeuntunganHariIniCash as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefaCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTerasCash += ($item->biaya_layanan / 2);
+                $keuntunganTefaCash += ($item->biaya_layanan / 2);
+            }
+        }
+
+        $keuntungan = 0;
+        $kt = Transaction::with(['peminjaman'])->where('status', 'selesai')
+            ->whereDate('created_at', Carbon::now())
+            ->get();
+
+        foreach ($kt as $item) {
+            if ($item->peminjaman) {
+                $keuntungan += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
+            } else {
+                $keuntungan += ($item->biaya_layanan);
+            }
+        }
+
+        $tp = Transaction::with('peminjaman')
+            ->where('kategori', 'penyewaan')
+            ->whereDate('created_at', Carbon::now())
+            ->where('status', 'selesai')
+            ->get();
+
+        $totalPeminjaman = 0;
+
+        foreach ($tp as $key => $value) {
+            $totalPeminjaman += $value->peminjaman->biaya_sewa;
+        }
 
 
-        // return array(
-        //     'totalTransaksi' => $totalTransaksi,
-        //     'totalTransaksiByQris' => $totalTransaksiByQris,
-        //     'totalTransaksiByCash' => $totalTransaksiByCash
-        // );
 
-        return view("financials/reports/index", []);
+        return view("financials/reports/index", [
+            'totalTransaksi' => $totalTransaksi,
+            'totalTransaksiByQris' => $totalTransaksiByQris,
+            'totalTransaksiByCash' => $totalTransaksiByCash,
+            'jumlahTransaksi' => $jumlahTransaksi,
+            'keuntunganTefaQris' => $keuntunganTefaQris,
+            'keuntunganTerasQris' => $keuntunganTerasQris,
+            'keuntunganTefaCash' => $keuntunganTefaCash,
+            'keuntunganTerasCash' => $keuntunganTerasCash,
+            'keuntungan' => $keuntungan,
+            'totalPeminjaman' => $totalPeminjaman
+        ]);
     }
 
     public function filterByDate(Request $request)
@@ -47,30 +110,110 @@ class ReportController extends Controller
         $request->validate([
             'from' => 'required',
             'to' => 'required',
-            'payment_type'
-        ], []);
+        ], [
+            'from.required' => 'Tanggal awal harus diisi',
+            'to.required' => 'Tanggal akhir harus diisi',
+        ]);
 
         $from = Carbon::parse($request->input('from'));
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
-        $paymentType = $request->input('payment_type');
 
-        $detailTransactionsQuery = DetailTransaction::with('transaction', 'Menu')
+        $totalTransaksi = Transaction::where('status', 'selesai')
             ->whereDate('created_at', '>=', $from)
-            ->whereHas('transaction', function ($query) {
-                $query->where('status', 'selesai');
-            })
-            ->whereDate('created_at', '<=', $to);
+            ->whereDate('created_at', '<=', $to)
+            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->value('total');
 
-        if ($paymentType != 'all') {
-            $detailTransactionsQuery->whereHas('transaction', function ($query) {
-                $query->where('status', 'selesai');
-            })->whereHas('transaction', function ($query) use ($paymentType) {
-                $query->where('payment_type', $paymentType);
-            });
+
+        $totalTransaksiByQris = Transaction::where('status', 'selesai')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->where('payment_type', 'qris')
+            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->value('total');
+
+        $totalTransaksiByCash = Transaction::where('status', 'selesai')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->where('payment_type', 'cash')
+            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->value('total');
+
+        $jumlahTransaksi = Transaction::where('status', 'selesai')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->count();
+
+        $keuntunganTefaQris = 0;
+        $keuntunganTerasQris = 0;
+        $detailKeuntunganHariIniQris = Transaction::with(['peminjaman'])->where('payment_type', 'qris')->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)->where('status', 'selesai')->get();
+
+        foreach ($detailKeuntunganHariIniQris as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefaQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTerasQris += ($item->biaya_layanan / 2);
+                $keuntunganTefaQris += ($item->biaya_layanan / 2);
+            }
         }
 
-        $detailTransactions = $detailTransactionsQuery->get();
+        $keuntunganTefaCash = 0;
+        $keuntunganTerasCash = 0;
+        $detailKeuntunganHariIniCash = Transaction::with(['peminjaman'])->where('payment_type', 'cash')->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)->where('status', 'selesai')->get();
 
-        return view("financials/reports/index", ['reports' => $detailTransactions, 'from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d'), 'paymentType' => $paymentType]);
+        foreach ($detailKeuntunganHariIniCash as $item) {
+            if ($item->peminjaman) {
+                $keuntunganTefaCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTerasCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+            } else {
+                $keuntunganTerasCash += ($item->biaya_layanan / 2);
+                $keuntunganTefaCash += ($item->biaya_layanan / 2);
+            }
+        }
+
+        $keuntungan = 0;
+        $kt = Transaction::with(['peminjaman'])->where('status', 'selesai')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->get();
+
+        foreach ($kt as $item) {
+            if ($item->peminjaman) {
+                $keuntungan += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
+            } else {
+                $keuntungan += ($item->biaya_layanan);
+            }
+        }
+
+        $tp = Transaction::with('peminjaman')
+            ->where('kategori', 'penyewaan')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->where('status', 'selesai')
+            ->get();
+
+        $totalPeminjaman = 0;
+
+        foreach ($tp as $key => $value) {
+            $totalPeminjaman += $value->peminjaman->biaya_sewa;
+        }
+
+        return view("financials/reports/index", [
+            'totalTransaksi' => $totalTransaksi,
+            'totalTransaksiByQris' => $totalTransaksiByQris,
+            'totalTransaksiByCash' => $totalTransaksiByCash,
+            'jumlahTransaksi' => $jumlahTransaksi,
+            'keuntunganTefaQris' => $keuntunganTefaQris,
+            'keuntunganTerasQris' => $keuntunganTerasQris,
+            'keuntunganTefaCash' => $keuntunganTefaCash,
+            'keuntunganTerasCash' => $keuntunganTerasCash,
+            'keuntungan' => $keuntungan,
+            'totalPeminjaman' => $totalPeminjaman,
+            'from' => $from->format('Y-m-d'),
+            'to' => $to->format('Y-m-d'),
+        ]);
     }
 }

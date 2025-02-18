@@ -65,7 +65,7 @@
                         </div>
                     </div> --}}
                     <div class="row col-12">
-                        <div class="col-6 col-lg-3 mb-4">
+                        <div class="col-6 col-lg-4 mb-4">
                             <div class="card">
                                 <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
@@ -89,7 +89,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6 col-lg-3 mb-4">
+                        <div class="col-6 col-lg-4 mb-4">
                             <div class="card">
                                 <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
@@ -113,7 +113,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6 col-lg-3 mb-4">
+                        {{-- <div class="col-6 col-lg-3 mb-4">
                             <div class="card">
                                 <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
@@ -212,8 +212,8 @@
                                     <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_qris) }}</h3>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-6 col-lg-3 mb-4">
+                        </div> --}}
+                        <div class="col-6 col-lg-4 mb-4">
                             <div class="card">
                                 <div class="card-body" style="height: 190px;">
                                     <div class="card-title d-flex align-items-start justify-content-between">
@@ -239,12 +239,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-12 col-md-12 order-1">
+                {{-- <div class="col-lg-12 col-md-12 order-1">
                     <div class="row">
                         
 
                         
-                        {{-- <div class="col-lg-6 col-md-12 col-6 mb-4">
+                        <div class="col-lg-6 col-md-12 col-6 mb-4">
                             <div class="card">
                                 <div class="card-body">
                                     <div class="card-title d-flex align-items-start justify-content-between">
@@ -267,9 +267,9 @@
                                     <h3 class="mb-0">Rp.{{ number_format($totalSpend) }}</h3>
                                 </div>
                             </div>
-                        </div> --}}
+                        </div>
                     </div>
-                </div>
+                </div> --}}
                 
                 <!-- Total Revenue -->
                 <div class="col-12 order-2 order-md-3 order-lg-2 mb-4">

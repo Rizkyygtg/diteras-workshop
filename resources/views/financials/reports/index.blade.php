@@ -49,7 +49,7 @@
                 <div class="card bg-primary text-white">
                 <div class="card-body">
                     <h5 class="card-title">Total Penjualan</h5>
-                    <h3 class="card-text">Rp {{ number_format($totalSales ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($totalTransaksi ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -57,7 +57,7 @@
                 <div class="card bg-success text-white">
                 <div class="card-body">
                     <h5 class="card-title">Total Penjualan Cash</h5>
-                    <h3 class="card-text">Rp {{ number_format($totalCashSales ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($totalTransaksiByCash ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -65,7 +65,7 @@
                 <div class="card bg-info text-white">
                 <div class="card-body">
                     <h5 class="card-title">Total Penjualan QRIS</h5>
-                    <h3 class="card-text">Rp {{ number_format($totalQrisSales ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($totalTransaksiByQris ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -73,7 +73,7 @@
                 <div class="card bg-warning text-white">
                 <div class="card-body">
                     <h5 class="card-title">Jumlah Transaksi</h5>
-                    <h3 class="card-text">{{ $totalTransactions ?? 0 }}</h3>
+                    <h3 class="card-text">{{ $jumlahTransaksi ?? 0 }}</h3>
                 </div>
                 </div>
             </div>
@@ -81,7 +81,7 @@
                 <div class="card bg-secondary text-white">
                 <div class="card-body">
                     <h5 class="card-title">Keuntungan Teras (Cash)</h5>
-                    <h3 class="card-text">Rp {{ number_format($terasProfit_cash ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($keuntunganTerasCash ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -89,7 +89,7 @@
                 <div class="card bg-danger text-white">
                 <div class="card-body">
                     <h5 class="card-title">Keuntungan TEFA (Cash)</h5>
-                    <h3 class="card-text">Rp {{ number_format($tefaProfit_cash ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($keuntunganTefaCash ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -97,7 +97,7 @@
                 <div class="card bg-secondary text-white">
                 <div class="card-body">
                     <h5 class="card-title">Keuntungan Teras (QRIS)</h5>
-                    <h3 class="card-text">Rp {{ number_format($terasProfit_qris ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($keuntunganTerasQris ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -105,7 +105,7 @@
                 <div class="card bg-danger text-white">
                 <div class="card-body">
                     <h5 class="card-title">Keuntungan TEFA (QRIS)</h5>
-                    <h3 class="card-text">Rp {{ number_format($tefaProfit_qris ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($keuntunganTefaQris ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                 <div class="card bg-success text-white">
                 <div class="card-body">
                     <h5 class="card-title">Total Keuntungan</h5>
-                    <h3 class="card-text">Rp {{ number_format($totalProfit ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($keuntungan ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>
@@ -121,7 +121,7 @@
                 <div class="card bg-dark text-white">
                 <div class="card-body">
                     <h5 class="card-title">Biaya Peminjaman</h5>
-                    <h3 class="card-text">Rp {{ number_format($rentalCost ?? 0, 0, ',', '.') }}</h3>
+                    <h3 class="card-text">Rp {{ number_format($totalPeminjaman ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
             </div>

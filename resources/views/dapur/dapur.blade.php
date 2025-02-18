@@ -15,7 +15,7 @@
 
 @section('search')
     <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Data
-        Dapur</span>
+        Open Bill</span>
 @endsection
 
 @section('content')

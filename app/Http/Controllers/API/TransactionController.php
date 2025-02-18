@@ -169,11 +169,11 @@ class TransactionController extends Controller
             DB::commit();
 
 
-            try {
-                event(new DapurEvent($updateData));
-            } catch (\Throwable $th) {
-                //throw $th;
-            }
+            // try {
+            //     event(new DapurEvent($updateData));
+            // } catch (\Throwable $th) {
+            //     //throw $th;
+            // }
 
             return Helper::successResponse($transaction, 'success pay', 200, true);
         } catch (\Throwable $th) {
