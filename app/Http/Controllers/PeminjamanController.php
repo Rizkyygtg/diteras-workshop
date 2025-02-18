@@ -209,6 +209,12 @@ class PeminjamanController extends Controller
             $detailTransaction->status = 'diproses';
             $detailTransaction->save();
 
+            if ($detailTransaction) {
+                $menu = Menu::find($value['id']);
+                $menu->stock = $menu->stock - $value['qty'];
+                $menu->save();
+            }
+
             if (isset($value['catatan'])) {
                 foreach ($value['catatan'] as $ke => $val) {
                     $detailCatatan = new DetailCatatanMenu;

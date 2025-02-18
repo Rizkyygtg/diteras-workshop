@@ -286,7 +286,8 @@
                     <div class="card-body">
                         <h5 class="card-title
                         ">${item.name}</h5>
-                        <p class="card-text">Rp ${numberWithCommas(item.harga_jual)}</p>
+                        <p style="font-size: 12px;" class="card-text mb-0">Stock: ${item.stock}</p>
+                        <p style="font-size: 12px;" class="card-text mb-0"><strong>Rp ${numberWithCommas(item.harga_jual)}</strong></p>
                     </div>
                 </div>
                 `
@@ -951,7 +952,15 @@
                 plusButton.addEventListener('click', () => {
                     // Logika untuk menambah qty
                     listCart = listCart.map(menu => {
-                        if (menu.id == item.id) {
+                        if (menu.qty + 1 > menu.stock) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Stock Tidak Cukup',
+                                text: 'Jumlah melebihi stock yang tersedia',
+                                confirmButtonColor: '#d33',
+                                confirmButtonText: 'OK'
+                            });
+                        } else {
                             menu.qty += 1;
                             menu.sub_total = menu.price * menu.qty;
                         }
@@ -1003,23 +1012,43 @@
 
             if (listCart.find(menu => menu.id == selectItem.id)) {
                 listCart = listCart.map(menu => {
-                    if (menu.id == selectItem.id) {
+                    if (menu.qty + 1 > menu.stock) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Stock Tidak Cukup',
+                            text: 'Jumlah melebihi stock yang tersedia',
+                            confirmButtonColor: '#d33',
+                            confirmButtonText: 'OK'
+                        });
+                    } else {
+
                         menu.qty += 1;
                         menu.sub_total = menu.price * menu.qty;
                     }
                     return menu;
                 });
             } else {
-                listCart.push({
-                    id: selectItem.id,
-                    name: selectItem.name,
-                    picture: selectItem.picture,
-                    price: selectItem.harga_jual,
-                    qty: 1,
-                    sub_total: selectItem.harga_jual,
-                    type: selectItem.type,
-                    catatan: []
-                });
+                if (selectItem.stock <= 0) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Stock Tidak Cukup',
+                        text: 'Jumlah melebihi stock yang tersedia',
+                        confirmButtonColor: '#d33',
+                        confirmButtonText: 'OK'
+                    });
+                } else {
+                    listCart.push({
+                        id: selectItem.id,
+                        name: selectItem.name,
+                        picture: selectItem.picture,
+                        price: selectItem.harga_jual,
+                        stock: selectItem.stock,
+                        qty: 1,
+                        sub_total: selectItem.harga_jual,
+                        type: selectItem.type,
+                        catatan: []
+                    });
+                }
             }
 
 
