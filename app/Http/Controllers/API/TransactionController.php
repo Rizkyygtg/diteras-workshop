@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DetailCatatanMenu;
 use App\Models\DetailTransaction;
 use App\Models\Gedung;
+use App\Models\Menu;
 use App\Models\NoMeja;
 use App\Models\Pengaturan;
 use App\Models\Transaction;
@@ -148,13 +149,19 @@ class TransactionController extends Controller
                 // $detailTransaction->is_canceled = false;
                 $detailTransaction->save();
 
-                if(isset($value['catatan'])){
+                if ($detailTransaction) {
+                    $menu = Menu::find($value['id']);
+                    $menu->stock = $menu->stock - $value['qty'];
+                    $menu->save();
+                }
+
+                if (isset($value['catatan'])) {
                     foreach ($value['catatan'] as $ke => $val) {
                         $detailCatatan = new DetailCatatanMenu;
                         $detailCatatan->detail_transaction_id = $detailTransaction->id;
                         $detailCatatan->catatan = $val['keterangan'];
                         $detailCatatan->jumlah = $val['jumlah'];
-    
+
                         $detailCatatan->save();
                     }
                 }

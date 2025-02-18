@@ -2,7 +2,7 @@
 
 @extends('layouts.app')
 @section('title')
-Menu
+    Menu
 @endsection
 @section('search')
     <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Data Menu</span>
@@ -45,13 +45,7 @@ Menu
                                     <td>{{ $item->category }}</td>
                                     <td>{{ number_format($item->harga_jual) }}</td>
                                     {{-- <td>{{ number_format($item->harga_beli) }}</td> --}}
-                                    <td>
-                                        @if ($item->status == 'available')
-                                            <span class="badge text-bg-success">Tersedia</span>
-                                        @else
-                                            <span class="badge text-bg-warning">Tidak tersedia</span>
-                                        @endif
-                                    </td>
+                                    <td>{{ $item->stock }}</td>
                                     <td>
                                         <img style="height: 50px" class="rounded"
                                             src="{{ asset('/uploads/images/menus/') . '/' . $item->picture }}"
@@ -114,6 +108,13 @@ Menu
                                     <input type="number" class="form-control" id="basic-default-fullname"
                                         placeholder="Masukkan disini" name="harga_beli" />
                                 </div> --}}
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="basic-default-fullname">Stock</label>
+                                    <input type="number" class="form-control" id="basic-default-fullname"
+                                        placeholder="Masukkan disini" name="stock" />
+                                </div>
+
                                 <div class="mb-3">
                                     <label for="defaultSelect" class="form-label">Kategori</label>
                                     <select id="defaultSelect" class="form-select" name="category">
@@ -133,7 +134,8 @@ Menu
                                 </div>
                                 <div class="input-group">
                                     <label class="input-group-text" for="inputGroupFile01">Upload</label>
-                                    <input type="file" required accept="image/*" class="form-control" id="inputGroupFile01" name="picture" />
+                                    <input type="file" required accept="image/*" class="form-control"
+                                        id="inputGroupFile01" name="picture" />
                                 </div>
                             </div>
                             <div class="modal-footer">
@@ -207,7 +209,7 @@ Menu
                 }
             });
         });
-        
+
         $(document).ready(function() {
             $('#delete-menu').on('show.bs.modal', function(event) {
                 var button = $(event.relatedTarget); // Button that triggered the modal

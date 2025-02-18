@@ -51,8 +51,9 @@
                         <div class="input-group input-group-merge">
                             <span id="basic-icon-default-company2" class="input-group-text"><i
                                     class="bx bx-dollar"></i></span>
-                            <input type="number" id="basic-icon-default-company" class="form-control" placeholder="Masukkan disini"
-                                aria-label="ACME Inc." aria-describedby="basic-icon-default-company2" name="harga_jual"
+                            <input type="number" id="basic-icon-default-company" class="form-control"
+                                placeholder="Masukkan disini" aria-label="ACME Inc."
+                                aria-describedby="basic-icon-default-company2" name="harga_jual"
                                 value="{{ old('harga_jual', $menu->harga_jual) }}" />
                         </div>
                     </div>
@@ -67,6 +68,15 @@
                         </div>
                     </div> --}}
                     <div class="mb-3">
+                        <label class="form-label" for="basic-icon-default-company">Stock</label>
+                        <div class="input-group input-group-merge">
+                            <input type="number" id="basic-icon-default-company" class="form-control"
+                                placeholder="Masukkan disini" aria-label="ACME Inc."
+                                aria-describedby="basic-icon-default-company2" name="stock"
+                                value="{{ old('stock', $menu->stock) }}" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
                         <label for="defaultSelect" class="form-label">Kategori</label>
                         <select id="defaultSelect" class="form-select" name="category">
                             <option value="">Pilih Kategori Menu</option>
@@ -76,9 +86,12 @@
                             <option value="pastry" @if ($menu->category == 'pastry') selected @endif>Pastry</option>
                             <option value="rice" @if ($menu->category == 'rice') selected @endif>Rice</option>
                             <option value="indomie" @if ($menu->category == 'indomie') selected @endif>Indomie</option>
-                            <option value="noodle kolagen" @if ($menu->category == 'noodle kolagen') selected @endif>Noodle Kolagen</option>
-                            <option value="noodle mala" @if ($menu->category == 'noodle mala') selected @endif>Noodle Mala</option>
-                            <option value="noodle chili oil" @if ($menu->category == 'noodle chili oil') selected @endif>Noodle Chili Oil</option>
+                            <option value="noodle kolagen" @if ($menu->category == 'noodle kolagen') selected @endif>Noodle Kolagen
+                            </option>
+                            <option value="noodle mala" @if ($menu->category == 'noodle mala') selected @endif>Noodle Mala
+                            </option>
+                            <option value="noodle chili oil" @if ($menu->category == 'noodle chili oil') selected @endif>Noodle Chili
+                                Oil</option>
                             <option value="snack" @if ($menu->category == 'snack') selected @endif>Snack</option>
                         </select>
                     </div>
@@ -90,7 +103,7 @@
                             <option value="pra pemesanan" @if ($menu->type == 'pra pemesanan') selected @endif>Pra Pemesanan</option>
                         </select>
                     </div> --}}
-                    <div class="mb-3">
+                    {{-- <div class="mb-3">
                         <label for="defaultSelect" class="form-label">Status Menu</label>
                         <select id="defaultSelect" class="form-select" name="status">
                             <option value="">Pilih Status Menu</option>
@@ -98,7 +111,7 @@
                             <option value="not_available" @if ($menu->status == 'not_available') selected @endif>Tidak Tersedia
                             </option>
                         </select>
-                    </div>
+                    </div> --}}
 
                     <button type="submit" class="btn btn-primary">Save</button>
                 </form>

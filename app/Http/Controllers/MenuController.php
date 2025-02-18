@@ -36,6 +36,7 @@ class MenuController extends Controller
             'name' => 'required',
             'harga_jual' => 'required|numeric',
             // 'harga_beli' => 'required|numeric',
+            'stock' => 'required|numeric',
             'category' => 'required',
             'picture' => 'required|file|max:8196', // Max size in kilobytes (2 MB = 2048 KB)
         ]);
@@ -102,7 +103,7 @@ class MenuController extends Controller
                     'harga_jual' => 'required|numeric',
                     'category' => 'required',
                     'picture' => 'required|file|max:8196',
-                    'status' => 'required'
+                    'stock' => 'required|numeric',
                 ]);
                 $pictureOldName = $menu->picture;
                 $oldPicturePath = 'uploads/images/menus/' . $pictureOldName;
@@ -124,7 +125,7 @@ class MenuController extends Controller
                     'harga_jual' => 'required|numeric',
                     // 'harga_beli' => 'required|numeric',
                     'category' => 'required',
-                    'status' => 'required'
+                    'stock' => 'required|numeric',
                 ]);
                 $data = $request->all();
                 unset($data['picture']);
