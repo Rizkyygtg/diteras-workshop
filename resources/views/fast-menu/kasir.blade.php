@@ -1304,7 +1304,7 @@
                 if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
                     'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori == 'noodle chili oil' ||
                     itemCart.kategori == 'snack') {
-                    biayaBungkus += itemCart.qty * 1000
+                    biayaBungkus += menuCatatanQty.value * 1000
                 }
 
                 renderBiayaBungkus()
