@@ -65,12 +65,12 @@
                         <tbody id="kontenTable">
                             @foreach ($transactions as $item)
                                 @php
-                                    $totalPriceAll += $item->total_price + $item->biaya_layanan + $item->biaya_kurir;
+                                    $totalPriceAll += $item->total_price_final;
                                 @endphp
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
-                                    <td>Rp.{{ number_format($item->total_price + $item->biaya_layanan + $item->biaya_kurir + $item->biaya_takeaway) }}
+                                    <td>Rp.{{ number_format($item->total_price_final) }}
                                     </td>
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>

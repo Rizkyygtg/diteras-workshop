@@ -168,6 +168,18 @@
                             </select>
                         </div>
 
+                        <div class="mt-2">
+                            <label for="">Diskon</label>
+                            <div class="d-flex gap-2">
+                                <select name="" id="tipe_diskon" class="form-control" onchange="hitungDiskon()">
+                                    <option value="persen">Persen (%)</option>
+                                    <option value="nominal">Nominal</option>
+                                </select>
+                                <input type="text" id="nominal_diskon" class="form-control" placeholder="0"
+                                    oninput="hitungDiskon()">
+                            </div>
+                        </div>
+
 
                         {{-- <div id="containerNoMeja" class="mt-2" style="display: none;">
                             <label for="">No Meja</label>
@@ -479,6 +491,7 @@
         let selectedTab = "semua"
         let menus = []
         let isUpdateTransaksi = false;
+        let totalHargaSebelumDiskon = 0;
 
         const handleStart = (menu) => {
             menus = menu
@@ -1086,7 +1099,10 @@
                         nomeja: nomeja,
                         biaya_layanan: pengaturan.biaya_layanan,
                         pembayaran: document.getElementById('pembayaran').value,
-                        biaya_bungkus: biayaBungkus
+                        biaya_bungkus: biayaBungkus,
+                        kategoriDiskon: document.getElementById('tipe_diskon').value,
+                        nominalDiskon: document.getElementById('nominal_diskon').value.replaceAll(',', ''),
+                        total_harga_sebelum_diskon: totalHargaSebelumDiskon
                     };
                 }
 
@@ -1159,15 +1175,59 @@
             }
         }
 
+        function hitungDiskon() {
+            let tipeDiskon = document.getElementById('tipe_diskon').value;
+            let nominalDiskon = document.getElementById('nominal_diskon').value;
+
+            // Handle numeric input for nominal_diskon
+            if (tipeDiskon === 'nominal') {
+                // Remove non-numeric characters
+                nominalDiskon = nominalDiskon.replace(/[^0-9]/g, '');
+                document.getElementById('nominal_diskon').value = numberWithCommas(nominalDiskon);
+            } else if (tipeDiskon === 'persen') {
+                // Remove non-numeric characters and limit to 0-100 for percentage
+                nominalDiskon = nominalDiskon.replace(/[^0-9]/g, '');
+                if (parseInt(nominalDiskon) > 100) {
+                    nominalDiskon = '100';
+                }
+                document.getElementById('nominal_diskon').value = nominalDiskon;
+            }
+
+            if (tipeDiskon === 'nominal') {
+                // Format as currency for nominal type
+                nominalDiskon = nominalDiskon.replace(/[^0-9]/g, '');
+                document.getElementById('nominal_diskon').value = numberWithCommas(nominalDiskon);
+            }
+
+            formatInputRupiah();
+        }
+
         function formatInputRupiah() {
             var input = document.getElementById("total-bayar");
             let totalHarga = document.getElementById('total-harga').value;
             var nilai = parseInt(input.value.replace(/[^0-9]/g, ''), 10);
+
+            let tipeDiskon = document.getElementById('tipe_diskon').value;
+            let nominalDiskon = document.getElementById('nominal_diskon').value;
+            let nominalDiskonInt = parseInt(nominalDiskon.replaceAll(',', '')) || 0;
+            let diskon = 0;
+
+            if (tipeDiskon === 'nominal') {
+                diskon = nominalDiskonInt;
+            } else if (tipeDiskon === 'persen') {
+                diskon = (totalHargaSebelumDiskon * nominalDiskonInt) / 100;
+            }
+
+            let hargaSetelahDiskon = totalHargaSebelumDiskon - diskon;
+
+            let totalHargaHtml = document.getElementById('total-harga')
+            totalHargaHtml.value = numberWithCommas(hargaSetelahDiskon);
+
             if (isNaN(nilai)) {
                 input.value = 0;
             } else {
                 input.value = numberWithCommas(nilai);
-                let totalHargaInt = totalHarga.replaceAll(',', '');
+                let totalHargaInt = totalHargaHtml.value.replaceAll(',', '');
                 let totalBayarInt = input.value.replaceAll(',', '');
                 let totalKembalian = document.getElementById('total-kembalian');
                 let totalKembalianInt = totalBayarInt - totalHargaInt;
@@ -1519,6 +1579,17 @@
 
 
             totalHarga += pengaturan.biaya_layanan + biayaBungkus;
+            totalHargaSebelumDiskon = totalHarga;
+
+            // Hitung diskon
+            let tipeDiskon = document.getElementById('tipe_diskon').value;
+            let nominalDiskon = document.getElementById('nominal_diskon').value;
+            let nominalDiskonInt = parseInt(nominalDiskon.replaceAll(',', '')) || 0;
+            if (tipeDiskon === 'nominal') {
+                totalHarga -= nominalDiskonInt;
+            } else if (tipeDiskon === 'persen') {
+                totalHarga -= (totalHarga * nominalDiskonInt) / 100;
+            }
 
             // if (isBungkus.checked) {
             //     totalHarga += 1000
@@ -1532,7 +1603,6 @@
 
             let kembalian = totalBayarInt - totalHarga;
             document.getElementById('total-kembalian').innerHTML = 'Rp.' + numberWithCommas(kembalian);
-
 
 
         }

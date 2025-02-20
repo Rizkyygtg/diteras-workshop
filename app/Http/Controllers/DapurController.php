@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DetailTransaction;
+use App\Models\DiscountTransaction;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Kreait\Firebase\Messaging\CloudMessage;
@@ -111,9 +112,25 @@ class DapurController extends Controller
 
         if ($transaction->tipe_pesanan == 'ditempat') {
             $total_bayar = (int) str_replace(',', '', $request->total_bayar);
+            $nominal_diskon = (int) str_replace(',', '', $request->nominal_diskon);
+
+            $newPrice = $transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway + $transaction->biaya_kurir;
+
+            if($request->tipe_diskon == 'nominal'){
+                $newPrice = $newPrice - $nominal_diskon;
+            } else {
+                $newPrice = $newPrice - ($newPrice * ($nominal_diskon / 100));
+            }
+
+            DiscountTransaction::where('transaction_id', $transaction->id)->update([
+                'amount' => $nominal_diskon,
+                'type' => $request->tipe_diskon == 'nominal' ? 'nominal' : 'percent'
+            ]);
+
+            $transaction->total_price_final = $newPrice;
 
             $transaction->total_pay = $total_bayar;
-            $transaction->total_return = $total_bayar - ($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway);
+            $transaction->total_return = $total_bayar - $newPrice;
             $transaction->payment_type = $request->input('payment_type');
 
             $transaction->status = 'selesai';

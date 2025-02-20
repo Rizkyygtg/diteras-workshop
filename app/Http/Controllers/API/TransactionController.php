@@ -8,6 +8,7 @@ use App\Exceptions\WebException;
 use App\Http\Controllers\Controller;
 use App\Models\DetailCatatanMenu;
 use App\Models\DetailTransaction;
+use App\Models\DiscountTransaction;
 use App\Models\Gedung;
 use App\Models\Menu;
 use App\Models\NoMeja;
@@ -93,8 +94,8 @@ class TransactionController extends Controller
             throw new BadRequestException($validator->errors()->first());
         }
 
-        // Buat random number sebanyak 8 digit
-        $idTr = "TRK" . rand(10000000, 99999999);
+        $idTr = "TRK" . date('ymdHis') . rand(1,99);
+
 
         $totalPrice = $request->input('total_price');
         $totalPay = $request->input('total_pay');
@@ -109,8 +110,9 @@ class TransactionController extends Controller
             $transaction = new Transaction;
             $transaction->id = $idTr;
 
+            $transaction->total_price_final = $request->total_price;
 
-            $transaction->total_price = $totalPrice - $request->biaya_layanan - $request->biaya_bungkus;
+            $transaction->total_price = $request->total_harga_sebelum_diskon - $request->biaya_layanan - $request->biaya_bungkus;
             $transaction->biaya_takeaway = $request->biaya_bungkus;
 
             if ($request->pembayaran == "bayar_langsung") {
@@ -131,8 +133,14 @@ class TransactionController extends Controller
 
             $transaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
             $transaction->save();
-            
 
+            if($request->input('nominalDiskon') != ''){
+                $diskon = new DiscountTransaction;
+                $diskon->transaction_id = $transaction->id;
+                $diskon->amount = $request->input('nominalDiskon');
+                $diskon->type = $request->input('kategoriDiskon') == 'persen' ? 'percent' : 'nominal';
+                $diskon->save();
+            }
 
             // ubah status no meja
             // $nomeja = NoMeja::find($request->input('table_id'));

@@ -16,7 +16,9 @@
                 <div class="d-flex align-items-end row">
                     <div class="col-sm-7">
                         <div class="card-body">
-                            <h5 class="card-title text-primary">Total : Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir + $transaction->biaya_takeaway) }} 💸
+                            <h5 class="card-title text-primary">Total : Rp.
+                                {{ number_format($transaction->total_price_final) }}
+                                💸
                             </h5>
                             <p class="mb-4">
                                 Status Transaksi : <span class="badge bg-label-danger">Selesai</span>
@@ -69,13 +71,9 @@
                             @endforeach
                         </tbody>
                         <tfoot>
-                            <tr>
-                                <th colspan="6" style="text-align: right">Total :</th>
-                                <th>Rp. {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir + $transaction->biaya_takeaway) }}</th>
-                                
-                            </tr>
-                            
-                            
+
+
+
 
                             @php
                                 $pesanan = 0;
@@ -90,38 +88,65 @@
                             <tr>
                                 <th colspan="6" style="text-align: right">Biaya Pesanan :</th>
                                 <th>Rp. {{ number_format($pesanan) }}</th>
-                                
+
                             </tr>
-                            
+
                             <tr>
                                 <th colspan="6" style="text-align: right">Biaya Layanan :</th>
                                 <th>Rp. {{ number_format($transaction->biaya_layanan) }}</th>
-                                
+
                             </tr>
-                            
+
                             <tr>
                                 <th colspan="6" style="text-align: right">Biaya Kurir :</th>
                                 <th>Rp. {{ number_format($transaction->biaya_kurir) }}</th>
-                                
+
                             </tr>
                             @if ($transaction->biaya_takeaway > 0)
-                            <tr>
-                                <th colspan="6" style="text-align: right">Biaya Bungkus :</th>
-                                <th>Rp. {{ number_format($transaction->biaya_takeaway) }}</th>
-                                
-                            </tr>
+                                <tr>
+                                    <th colspan="6" style="text-align: right">Biaya Bungkus :</th>
+                                    <th>Rp. {{ number_format($transaction->biaya_takeaway) }}</th>
+
+                                </tr>
                             @endif
 
                             @if ($transaction->peminjaman)
-                            <tr>
-                                <th colspan="6" style="text-align: right">Biaya Sewa :</th>
-                                <th>Rp. {{ number_format($transaction->peminjaman->biaya_sewa) }}</th>
-                                
-                            </tr>
-                                
-                            @endif
-                            
+                                <tr>
+                                    <th colspan="6" style="text-align: right">Biaya Sewa :</th>
+                                    <th>Rp. {{ number_format($transaction->peminjaman->biaya_sewa) }}</th>
 
+                                </tr>
+                            @endif
+
+
+                            @if ($transaction->discount_transaction)
+                                <tr>
+                                    <th colspan="6" style="text-align: right">Discount :</th>
+                                    @if ($transaction->discount_transaction->type == 'percent')
+                                        <th>{{ $transaction->discount_transaction->amount }}%</th>
+                                    @else
+                                        <th>Rp. {{ number_format($transaction->discount_transaction->amount) }}</th>
+                                    @endif
+
+                                </tr>
+                            @endif
+
+                            <tr>
+                                <th colspan="6" style="text-align: right">Total :</th>
+                                <th>Rp. {{ number_format($transaction->total_price_final) }}</th>
+
+                            </tr>
+                            <tr>
+                                <th colspan="6" style="text-align: right">Total Bayar :</th>
+                                <th>Rp. {{ number_format($transaction->total_pay) }}</th>
+
+                            </tr>
+
+                            <tr>
+                                <th colspan="6" style="text-align: right">Kembalian :</th>
+                                <th>Rp. {{ number_format($transaction->total_return) }}</th>
+
+                            </tr>
                         </tfoot>
                     </table>
                 </div>

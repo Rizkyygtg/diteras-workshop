@@ -78,4 +78,8 @@ class Transaction extends Model
         return $this->hasOne(Peminjaman::class, 'transaction_id', 'id');
     }
 
+    public function discount_transaction(){
+        return $this->hasOne(DiscountTransaction::class, 'transaction_id', 'id');
+    }
+
 }

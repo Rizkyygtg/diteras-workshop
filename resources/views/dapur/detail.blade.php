@@ -17,14 +17,9 @@
                     <div class="col-sm-12">
                         <div class="card-body">
                             <h5 class="card-title text-primary">Total : Rp.
-                                {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway) }}
+                                {{ number_format($transaction->total_price_final) }}
                                 💸
                             </h5>
-                            <div class="d-flex gap-md-5 flex-wrap">
-                                <p class="card-title">Total Bayar : Rp. {{ number_format($transaction->total_pay) }}</p>
-                                <p class="card-title">Total Kembalian : Rp.
-                                    {{ number_format($transaction->total_return) }}</p>
-                            </div>
 
                             <div class="d-flex gap-md-5 flex-wrap">
                                 <p class="">
@@ -118,26 +113,33 @@
                             @endforeach
                         </tbody>
                         <tfoot>
+                            @php
+                                $pesanan = 0;
+
+                                foreach ($transaction->detailTransaction as $key => $value) {
+                                    # code...
+                                    $pesanan += $value->sub_total;
+                                }
+                            @endphp
+
+
                             <tr>
-                                <th colspan="7" style="text-align: right">Total :</th>
-                                <th>Rp.
-                                    {{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway) }}
-                                </th>
+                                <th colspan="7" style="text-align: right">Biaya Pesanan :</th>
+                                <th>Rp. {{ number_format($pesanan) }}</th>
 
                             </tr>
-                            <tr>
-                                <th colspan="7" style="text-align: right">Total Pesanan:</th>
-                                <th>Rp.
-                                    {{ number_format($transaction->total_price) }}
-                                </th>
 
-                            </tr>
                             <tr>
                                 <th colspan="7" style="text-align: right">Biaya Layanan :</th>
                                 <th>Rp. {{ number_format($transaction->biaya_layanan) }}</th>
 
                             </tr>
 
+                            <tr>
+                                <th colspan="7" style="text-align: right">Biaya Kurir :</th>
+                                <th>Rp. {{ number_format($transaction->biaya_kurir) }}</th>
+
+                            </tr>
                             @if ($transaction->biaya_takeaway > 0)
                                 <tr>
                                     <th colspan="7" style="text-align: right">Biaya Bungkus :</th>
@@ -145,6 +147,25 @@
 
                                 </tr>
                             @endif
+
+
+                            @if ($transaction->discount_transaction)
+                                <tr>
+                                    <th colspan="7" style="text-align: right">Discount :</th>
+                                    @if ($transaction->discount_transaction->type == 'percent')
+                                        <th>{{ $transaction->discount_transaction->amount }}%</th>
+                                    @else
+                                        <th>Rp. {{ number_format($transaction->discount_transaction->amount) }}</th>
+                                    @endif
+
+                                </tr>
+                            @endif
+
+                            <tr>
+                                <th colspan="7" style="text-align: right">Total :</th>
+                                <th>Rp. {{ number_format($transaction->total_price_final) }}</th>
+
+                            </tr>
 
                         </tfoot>
                     </table>
@@ -184,11 +205,29 @@
                                         <input type="text" name="customer_name"
                                             value="{{ $transaction->customer_name }}" readonly class="form-control">
                                     </div>
+                                    <div class="mt-2">
+                                        <label for="">Diskon</label>
+                                        <div class="d-flex gap-2">
+                                            <select name="tipe_diskon" id="tipe_diskon" class="form-control"
+                                                onchange="hitungDiskon()">
+                                                <option
+                                                    {{ $transaction->discount_transaction->type == 'percent' ? 'selected' : '' }}
+                                                    value="persen">Persen (%)</option>
+                                                <option
+                                                    {{ $transaction->discount_transaction->type == 'nominal' ? 'selected' : '' }}
+                                                    value="nominal">Nominal</option>
+                                            </select>
+                                            <input name="nominal_diskon" type="text"
+                                                value="{{ number_format($transaction->discount_transaction->amount) }}"
+                                                id="nominal_diskon" class="form-control" placeholder="0"
+                                                oninput="hitungDiskon()">
+                                        </div>
+                                    </div>
                                     <div class="col">
                                         <label for="">Total Harga</label>
                                         <input id="total-harga" type="text" name="total_harga"
-                                            value="{{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway) }}"
-                                            disabled class="form-control">
+                                            value="{{ number_format($transaction->total_price_final) }}" disabled
+                                            class="form-control">
                                     </div>
                                     <div class="col">
                                         <label for="">Total Bayar</label>
@@ -234,6 +273,31 @@
 
         function numberWithCommas(x) {
             return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function hitungDiskon() {
+            let tipeDiskon = document.getElementById('tipe_diskon').value;
+            let nominalDiskon = document.getElementById('nominal_diskon').value.replace(/,/g, '');
+            let totalHarga = document.getElementById('total-harga');
+
+            if (isNaN(nominalDiskon) || nominalDiskon === '') {
+                nominalDiskon = '';
+            }
+
+            let hargaAwal = transaksi.total_price + transaksi.biaya_layanan + transaksi.biaya_takeaway;
+            let discount = 0;
+
+            if (tipeDiskon === 'persen') {
+                discount = (hargaAwal * nominalDiskon) / 100;
+            } else {
+                discount = parseInt(nominalDiskon);
+            }
+
+            let hargaAkhir = hargaAwal - discount;
+            document.getElementById('nominal_diskon').value = numberWithCommas(nominalDiskon);
+            totalHarga.value = numberWithCommas(hargaAkhir);
+
+            formatInputRupiah()
         }
 
         function formatInputRupiah() {

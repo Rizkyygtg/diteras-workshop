@@ -115,6 +115,7 @@ class PeminjamanController extends Controller
                 $transaction = new Transaction;
                 $transaction->id = $idTr;
                 $transaction->total_price = 0;
+                $transaction->total_price_final = 0;
                 $transaction->total_pay = 0;
                 $transaction->total_return = 0;
                 $transaction->customer_name = $request->customer_name;
@@ -194,7 +195,7 @@ class PeminjamanController extends Controller
             return response()->json(['error' => $validator->errors()->first()], 400);
         }
 
-        $transaction = Transaction::find($request->transaction['id']);
+        $transaction = Transaction::with(['discount_transaction'])->find($request->transaction['id']);
 
         $update_price = $transaction->total_price;
 
@@ -228,6 +229,21 @@ class PeminjamanController extends Controller
         }
 
         $transaction->total_price = $update_price;
+
+        $update_price = $update_price + $transaction->biaya_layanan + $transaction->biaya_takeaway + $transaction->biaya_kurir + $request->biaya_bungkus;
+
+        $newFinalPrice = $update_price;
+
+        if ($transaction->discount_transaction) {
+            if ($transaction->discount_transaction->type == 'percent') {
+                $newFinalPrice = $update_price - ($update_price * $transaction->discount_transaction->amount / 100);
+            } else {
+                $newFinalPrice = $update_price - $transaction->discount_transaction->amount;
+            }
+        }
+
+        $transaction->total_price_final = $newFinalPrice;
+
         $transaction->biaya_takeaway = $transaction->biaya_takeaway + $request->biaya_bungkus;
 
         $transaction->save();

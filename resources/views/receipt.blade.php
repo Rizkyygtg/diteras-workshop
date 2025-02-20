@@ -100,6 +100,11 @@
                 @if ($transaction->biaya_kurir != 0)
                     <p class="fw-bold mb-2" style="line-height: 1;">Biaya Kurir</p>
                 @endif
+
+                @if ($transaction->discount_transaction)
+                    <p class="fw-bold mb-2" style="line-height: 1;">Diskon</p>
+                @endif
+
                 <p class="fw-bold mb-2" style="line-height: 1;">Total Harga</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Bayar</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Kembali</p>
@@ -125,8 +130,19 @@
                     <p class="mb-2" style="line-height: 1; text-align: right;">
                         Rp.{{ number_format($transaction->biaya_kurir) }}</p>
                 @endif
+
+                @if ($transaction->discount_transaction)
+                    <p class="mb-2" style="line-height: 1; text-align: right;">
+                        @if ($transaction->discount_transaction->type == 'percent')
+                            {{ $transaction->discount_transaction->amount }}%
+                        @else
+                            Rp{{ number_format($transaction->discount_transaction->amount) }}
+                        @endif
+                    </p>
+                @endif
+
                 <p class="mb-2" style="line-height: 1; text-align: right;">
-                    Rp.{{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_kurir + $transaction->biaya_takeaway) }}
+                    Rp.{{ number_format($transaction->total_price_final) }}
                 </p>
                 <p class="mb-2" style="line-height: 1; text-align: right;">
                     Rp.{{ number_format($transaction->total_pay) }}</p>
