@@ -91,7 +91,7 @@
                 <p class="fw-bold mb-2" style="line-height: 1;">Model Pembayaran</p>
                 {{-- <p class="mb-2" style="line-height: 1;">Subtotal</p>
                 <p class="mb-2" style="line-height: 1;">Diskon</p> --}}
-                <p class="fw-bold mb-2" style="line-height: 1;">Total</p>
+                <p class="fw-bold mb-2" style="line-height: 1;">Biaya Pesanan</p>
                 <p class="fw-bold mb-2" style="line-height: 1;">Biaya Layanan</p>
                 @if ($transaction->biaya_takeaway != 0)
                     <p class="fw-bold mb-2" style="line-height: 1;">Biaya Bungkus</p>
@@ -99,6 +99,9 @@
 
                 @if ($transaction->biaya_kurir != 0)
                     <p class="fw-bold mb-2" style="line-height: 1;">Biaya Kurir</p>
+                @endif
+                @if ($transaction->peminjaman)
+                    <p class="fw-bold mb-2" style="line-height: 1;">Biaya Sewa</p>
                 @endif
 
                 @if ($transaction->discount_transaction)
@@ -129,6 +132,10 @@
                 @if ($transaction->biaya_kurir != 0)
                     <p class="mb-2" style="line-height: 1; text-align: right;">
                         Rp.{{ number_format($transaction->biaya_kurir) }}</p>
+                @endif
+                @if ($transaction->peminjaman)
+                    <p class="mb-2" style="line-height: 1; text-align: right;">
+                        Rp.{{ number_format($transaction->peminjaman->biaya_sewa) }}</p>
                 @endif
 
                 @if ($transaction->discount_transaction)

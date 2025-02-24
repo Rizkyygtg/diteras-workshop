@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\DetailCatatanMenu;
 use App\Models\DetailTransaction;
+use App\Models\DiscountTransaction;
 use App\Models\Menu;
 use App\Models\Peminjaman;
 use App\Models\Pengaturan;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 
@@ -32,10 +34,30 @@ class PeminjamanController extends Controller
         $total_return = $total_pay - $total_price;
 
 
-        $transaction->total_price = $total_price - $transaction->biaya_layanan;
+        // $transaction->total_price = $total_price - $transaction->biaya_layanan;
         $transaction->total_pay = $total_pay;
         $transaction->total_return = $total_return;
         $transaction->payment_type = $request->metode_pembayaran;
+
+        $nominal_diskon = (int) str_replace(',', '', $request->nominal_diskon);
+        if ($nominal_diskon != '' || $nominal_diskon != 0) {
+            DiscountTransaction::create([
+                'transaction_id' => $transaction->id,
+                'amount' => $nominal_diskon,
+                'type' => $request->tipe_diskon == 'nominal' ? 'nominal' : 'percent'
+            ]);
+
+            $updateNewHargaFinal = $transaction->total_price_final;
+
+            if ($request->tipe_diskon == 'nominal') {
+                $updateNewHargaFinal = $updateNewHargaFinal - $nominal_diskon;
+            } else {
+                $updateNewHargaFinal = $updateNewHargaFinal - ($updateNewHargaFinal * ($nominal_diskon / 100));
+            }
+
+            $transaction->total_price_final = $updateNewHargaFinal;
+        }
+
 
         $transaction->status = 'selesai';
         $transaction->save();
@@ -48,6 +70,8 @@ class PeminjamanController extends Controller
                 ]);
             }
         }
+
+
 
         return redirect()->route('peminjaman.index')->with('success', 'Peminjaman berhasil diselesaikan');
     }
@@ -115,7 +139,7 @@ class PeminjamanController extends Controller
                 $transaction = new Transaction;
                 $transaction->id = $idTr;
                 $transaction->total_price = 0;
-                $transaction->total_price_final = 0;
+                $transaction->total_price_final = $price + $pengaturan->biaya_layanan;
                 $transaction->total_pay = 0;
                 $transaction->total_return = 0;
                 $transaction->customer_name = $request->customer_name;
@@ -195,62 +219,74 @@ class PeminjamanController extends Controller
             return response()->json(['error' => $validator->errors()->first()], 400);
         }
 
-        $transaction = Transaction::with(['discount_transaction'])->find($request->transaction['id']);
+        DB::beginTransaction();
 
-        $update_price = $transaction->total_price;
+        try {
+            $transaction = Transaction::with(['discount_transaction'])->find($request->transaction['id']);
 
-        foreach ($request->input('cart') as $key => $value) {
-            $update_price += $value['sub_total'];
+            $update_price = $transaction->total_price;
+            $update_price_final = $transaction->total_price_final;
 
-            $detailTransaction = new DetailTransaction;
-            $detailTransaction->transaction_id = $transaction->id;
-            $detailTransaction->menu_id = $value['id'];
-            $detailTransaction->qty = $value['qty'];
-            $detailTransaction->sub_total = $value['sub_total'];
-            $detailTransaction->status = 'diproses';
-            $detailTransaction->save();
+            foreach ($request->input('cart') as $key => $value) {
+                $update_price += $value['sub_total'];
+                $update_price_final += $value['sub_total'];
 
-            if ($detailTransaction) {
-                $menu = Menu::find($value['id']);
-                $menu->stock = $menu->stock - $value['qty'];
-                $menu->save();
-            }
+                $detailTransaction = new DetailTransaction;
+                $detailTransaction->transaction_id = $transaction->id;
+                $detailTransaction->menu_id = $value['id'];
+                $detailTransaction->qty = $value['qty'];
+                $detailTransaction->sub_total = $value['sub_total'];
+                $detailTransaction->status = 'diproses';
+                $detailTransaction->save();
 
-            if (isset($value['catatan'])) {
-                foreach ($value['catatan'] as $ke => $val) {
-                    $detailCatatan = new DetailCatatanMenu;
-                    $detailCatatan->detail_transaction_id = $detailTransaction->id;
-                    $detailCatatan->catatan = $val['keterangan'];
-                    $detailCatatan->jumlah = $val['jumlah'];
+                if ($detailTransaction) {
+                    $menu = Menu::find($value['id']);
+                    $menu->stock = $menu->stock - $value['qty'];
+                    $menu->save();
+                }
 
-                    $detailCatatan->save();
+                if (isset($value['catatan'])) {
+                    foreach ($value['catatan'] as $ke => $val) {
+                        $detailCatatan = new DetailCatatanMenu;
+                        $detailCatatan->detail_transaction_id = $detailTransaction->id;
+                        $detailCatatan->catatan = $val['keterangan'];
+                        $detailCatatan->jumlah = $val['jumlah'];
+
+                        $detailCatatan->save();
+                    }
                 }
             }
-        }
 
-        $transaction->total_price = $update_price;
+            $transaction->total_price = $update_price;
 
-        $update_price = $update_price + $transaction->biaya_layanan + $transaction->biaya_takeaway + $transaction->biaya_kurir + $request->biaya_bungkus;
+            // $update_price = $update_price + $transaction->total_price_final + $request->biaya_bungkus;
 
-        $newFinalPrice = $update_price;
+            $newFinalPrice = $update_price_final + $request->biaya_bungkus;
 
-        if ($transaction->discount_transaction) {
-            if ($transaction->discount_transaction->type == 'percent') {
-                $newFinalPrice = $update_price - ($update_price * $transaction->discount_transaction->amount / 100);
-            } else {
-                $newFinalPrice = $update_price - $transaction->discount_transaction->amount;
+            if ($transaction->discount_transaction) {
+                if ($transaction->discount_transaction->type == 'percent') {
+                    $newFinalPrice = $update_price - ($update_price * $transaction->discount_transaction->amount / 100);
+                } else {
+                    $newFinalPrice = $update_price - $transaction->discount_transaction->amount;
+                }
             }
+
+            $transaction->total_price_final = $newFinalPrice;
+
+            $transaction->biaya_takeaway = $transaction->biaya_takeaway + $request->biaya_bungkus;
+
+            $transaction->save();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Pesanan berhasil ditambahkan',
+                'redirect' => $transaction->kategori == 'biasa' ? route('dapur.show', ['transaction' => $transaction->id]) : route('peminjaman.show', ['transaction' => $transaction->id]),
+            ], 200);
+        } catch (\Throwable $th) {
+            //throw $th;
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 400);
         }
-
-        $transaction->total_price_final = $newFinalPrice;
-
-        $transaction->biaya_takeaway = $transaction->biaya_takeaway + $request->biaya_bungkus;
-
-        $transaction->save();
-
-        return response()->json([
-            'message' => 'Pesanan berhasil ditambahkan',
-            'redirect' => $transaction->kategori == 'biasa' ? route('dapur.show', ['transaction' => $transaction->id]) : route('peminjaman.show', ['transaction' => $transaction->id]),
-        ], 200);
     }
 }

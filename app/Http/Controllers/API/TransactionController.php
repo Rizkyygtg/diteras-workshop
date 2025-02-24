@@ -94,7 +94,7 @@ class TransactionController extends Controller
             throw new BadRequestException($validator->errors()->first());
         }
 
-        $idTr = "TRK" . date('ymdHis') . rand(1,99);
+        $idTr = "TRK" . date('ymdHis') . rand(1, 99);
 
 
         $totalPrice = $request->input('total_price');
@@ -134,13 +134,17 @@ class TransactionController extends Controller
             $transaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
             $transaction->save();
 
-            if($request->input('nominalDiskon') != ''){
-                $diskon = new DiscountTransaction;
-                $diskon->transaction_id = $transaction->id;
-                $diskon->amount = $request->input('nominalDiskon');
-                $diskon->type = $request->input('kategoriDiskon') == 'persen' ? 'percent' : 'nominal';
-                $diskon->save();
+            if ($request->pembayaran == 'bayar_langsung') {
+                
+                if ($request->input('nominalDiskon') != '') {
+                    $diskon = new DiscountTransaction;
+                    $diskon->transaction_id = $transaction->id;
+                    $diskon->amount = $request->input('nominalDiskon');
+                    $diskon->type = $request->input('kategoriDiskon') == 'persen' ? 'percent' : 'nominal';
+                    $diskon->save();
+                }
             }
+
 
             // ubah status no meja
             // $nomeja = NoMeja::find($request->input('table_id'));

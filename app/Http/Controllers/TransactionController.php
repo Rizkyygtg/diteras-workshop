@@ -25,7 +25,7 @@ class TransactionController extends Controller
     public function index()
     {
         //
-        $transactions = Transaction::where('status', 'selesai')->latest()->get();
+        $transactions = Transaction::where('status', 'selesai')->orderBy('updated_at', 'desc')->get();
         $pengaturan = Pengaturan::first();
 
         return view('financials.transaction.index', ['transactions' => $transactions, 'pengaturan' => $pengaturan]);
@@ -58,7 +58,8 @@ class TransactionController extends Controller
 
     public function printRecipt($transactionId)
     {
-        $transaction = Transaction::where('id', $transactionId)->with('detailTransaction.menu', 'table', 'waiter', 'detailTransaction.detailCatatanMenu')->first();
+        $transaction = Transaction::where('id', $transactionId)->with('detailTransaction.menu', 'table', 'waiter', 'detailTransaction.detailCatatanMenu', 'peminjaman')->first();
+        
         if (!isset($transaction)) {
             throw new WebException('Transaction with' . $transactionId . " Not found");
         }

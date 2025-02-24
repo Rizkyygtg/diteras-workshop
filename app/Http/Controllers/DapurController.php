@@ -108,7 +108,7 @@ class DapurController extends Controller
 
     public function selesaikanPesananBelumBayar(Request $request)
     {
-        $transaction = Transaction::with(['customer', 'kurir'])->findOrFail($request->id);
+        $transaction = Transaction::with(['customer', 'kurir', 'discount_transaction'])->findOrFail($request->id);
 
         if ($transaction->tipe_pesanan == 'ditempat') {
             $total_bayar = (int) str_replace(',', '', $request->total_bayar);
@@ -116,16 +116,26 @@ class DapurController extends Controller
 
             $newPrice = $transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway + $transaction->biaya_kurir;
 
-            if($request->tipe_diskon == 'nominal'){
+            if ($request->tipe_diskon == 'nominal') {
                 $newPrice = $newPrice - $nominal_diskon;
             } else {
                 $newPrice = $newPrice - ($newPrice * ($nominal_diskon / 100));
             }
 
-            DiscountTransaction::where('transaction_id', $transaction->id)->update([
-                'amount' => $nominal_diskon,
-                'type' => $request->tipe_diskon == 'nominal' ? 'nominal' : 'percent'
-            ]);
+            if ($transaction->discount_transaction) {
+                DiscountTransaction::where('transaction_id', $transaction->id)->update([
+                    'amount' => $nominal_diskon,
+                    'type' => $request->tipe_diskon == 'nominal' ? 'nominal' : 'percent'
+                ]);
+            } else {
+                if ($nominal_diskon != 0) {
+                    DiscountTransaction::create([
+                        'transaction_id' => $transaction->id,
+                        'amount' => $nominal_diskon,
+                        'type' => $request->tipe_diskon == 'nominal' ? 'nominal' : 'percent'
+                    ]);
+                }
+            }
 
             $transaction->total_price_final = $newPrice;
 

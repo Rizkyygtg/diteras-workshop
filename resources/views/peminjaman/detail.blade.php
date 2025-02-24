@@ -17,7 +17,7 @@
                     <div class="col-sm-12">
                         <div class="card-body">
                             <h5 class="card-title text-primary">Total : Rp.
-                                {{ number_format($transaction->total_price + $transaction->peminjaman->biaya_sewa + $transaction->biaya_layanan) }}
+                                {{ number_format($transaction->total_price_final) }}
                                 💸
                             </h5>
 
@@ -123,9 +123,15 @@
                                 <th colspan="7" style="text-align: right">Biaya Layanan :</th>
                                 <th>Rp. {{ number_format($transaction->biaya_layanan) }}</th>
                             </tr>
+                            @if ($transaction->biaya_takeaway > 0)
+                                <tr>
+                                    <th colspan="7" style="text-align: right">Biaya Bungkus :</th>
+                                    <th>Rp. {{ number_format($transaction->biaya_takeaway) }}</th>
+                                </tr>
+                            @endif
                             <tr>
                                 <th colspan="7" style="text-align: right">Total Harga :</th>
-                                <th>Rp. {{ number_format($transaction->biaya_layanan + $transaction->total_price + $transaction->peminjaman->biaya_sewa) }}</th>
+                                <th>Rp. {{ number_format($transaction->total_price_final) }}</th>
                             </tr>
 
                         </tfoot>
@@ -151,11 +157,33 @@
                             <div class="modal-body">
                                 <input type="text" name="transaction_id" value="{{ $transaction->id }}" hidden>
 
+
+
                                 <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <label for="">Diskon</label>
+                                        <div class="d-flex gap-2">
+                                            <select name="tipe_diskon" id="tipe_diskon" class="form-control"
+                                                onchange="hitungDiskon()">
+                                                <option
+                                                    {{ $transaction->discount_transaction && $transaction->discount_transaction->type == 'percent' ? 'selected' : '' }}
+                                                    value="persen">Persen (%)</option>
+                                                <option
+                                                    {{ $transaction->discount_transaction && $transaction->discount_transaction->type == 'nominal' ? 'selected' : '' }}
+                                                    value="nominal">Nominal</option>
+                                            </select>
+                                            <input name="nominal_diskon" type="text"
+                                                value="{{ number_format($transaction->discount_transaction->amount ?? 0) }}"
+                                                id="nominal_diskon" class="form-control" placeholder="0"
+                                                oninput="hitungDiskon()">
+                                        </div>
+                                    </div>
+
                                     <div class="col-12 mb-3">
                                         <label for="total_harga" class="form-label">Total Harga</label>
                                         <input id="total_harga" readonly name="total_harga"
-                                            value="{{ number_format($transaction->total_price + $transaction->biaya_layanan + $transaction->peminjaman->biaya_sewa) }}" class="form-control" />
+                                            value="{{ number_format($transaction->total_price_final) }}"
+                                            class="form-control" />
                                     </div>
                                     <div class="col-12 mb-3">
                                         <label for="total_bayar" class="form-label">Total Bayar</label>
@@ -164,8 +192,8 @@
                                     </div>
                                     <div class="col-12 mb-3">
                                         <label for="total_kembalian" class="form-label">Kembalian</label>
-                                        <input readonly id="total_kembalian" name="total_kembalian"
-                                            value="" class="form-control" />
+                                        <input readonly id="total_kembalian" name="total_kembalian" value=""
+                                            class="form-control" />
                                     </div>
                                     <div class="col-12 mb-3">
                                         <label for="metode_pembayaran" class="form-label">Metode Pembayaran</label>
@@ -174,7 +202,7 @@
                                             <option value="qris">QRIS</option>
                                         </select>
                                     </div>
-                                    
+
                                 </div>
                             </div>
 
@@ -194,8 +222,35 @@
     </form>
 
     <script>
+        const transaksi = @json($transaction);
+
         function numberWithCommas(x) {
             return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function hitungDiskon() {
+            let tipeDiskon = document.getElementById('tipe_diskon').value;
+            let nominalDiskon = document.getElementById('nominal_diskon').value.replace(/,/g, '');
+            let totalHarga = document.getElementById('total_harga');
+
+            if (isNaN(nominalDiskon) || nominalDiskon === '') {
+                nominalDiskon = '';
+            }
+
+            let hargaAwal = transaksi.total_price_final;
+            let discount = 0;
+
+            if (tipeDiskon === 'persen') {
+                discount = (hargaAwal * nominalDiskon) / 100;
+            } else {
+                discount = parseInt(nominalDiskon);
+            }
+
+            let hargaAkhir = hargaAwal - discount;
+            document.getElementById('nominal_diskon').value = numberWithCommas(nominalDiskon);
+            totalHarga.value = numberWithCommas(hargaAkhir);
+
+            formatInputRupiah()
         }
 
         function formatInputRupiah() {

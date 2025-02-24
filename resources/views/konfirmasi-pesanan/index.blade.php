@@ -189,7 +189,7 @@
                 <tr>
                     <td>1</td>
                     <td>${item.id}</td>
-                    <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_price + item.biaya_layanan + item.biaya_kurir)}</td>
+                    <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_price_final)}</td>
                     <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_pay)}</td> 
                     <td>Rp.${new Intl.NumberFormat('id-ID').format(item.total_return)}</td>
                     <td>${item.tipe_pesanan == 'ditempat' ? 'Ditempat' : 'Diluar'}</td>
@@ -238,7 +238,7 @@
             if (typeof item === 'string') {
                 item = JSON.parse(item);
             }
-            console.log(item);
+            // console.log(item);
 
             let detailPesanan = item.detail_transaction;
 
@@ -277,7 +277,7 @@
                 contentInformasiPesanan.innerHTML = `
                     <div class="col">
                         <label for="">Total Harga</label>
-                        <input id="total-harga" type="text" name="total_harga" value="${numberWithCommas(item.total_price)}" disabled class="form-control">
+                        <input id="total-harga" type="text" name="total_harga" value="${numberWithCommas(item.total_price_final)}" disabled class="form-control">
                     </div>
                     <div class="col">
                         <label for="">Total Bayar</label>

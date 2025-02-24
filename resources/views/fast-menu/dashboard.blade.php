@@ -113,106 +113,115 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- <div class="col-6 col-lg-3 mb-4">
-                            <div class="card">
-                                <div class="card-body" style="height: 190px;">
-                                    <div class="card-title d-flex align-items-start justify-content-between">
-                                        <div class="avatar flex-shrink-0">
-                                            <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
-                                                class="rounded" />
-                                        </div>
-                                        <div class="dropdown">
-                                            <button class="btn p-0" type="button" id="cardOpt4" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false">
-                                                <i class="bx bx-dots-vertical-rounded"></i>
-                                            </button>
-                                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt4">
-                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+
+
+                        @if (auth()->user()->email == 'tefa@gmail.com')
+                            <div class="col-6 col-lg-4 mb-4">
+                                <div class="card">
+                                    <div class="card-body" style="height: 190px;">
+                                        <div class="card-title d-flex align-items-start justify-content-between">
+                                            <div class="avatar flex-shrink-0">
+                                                <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
+                                                    class="rounded" />
+                                            </div>
+                                            <div class="dropdown">
+                                                <button class="btn p-0" type="button" id="cardOpt4"
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                                </button>
+                                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt4">
+                                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                                </div>
                                             </div>
                                         </div>
+                                        <span class="fw-semibold d-block mb-1">Keuntungan Tefa</span>
+                                        <p>Cash hari ini</p>
+                                        <h3 class="card-title text-nowrap mb-2">
+                                            Rp{{ number_format($keuntungan_tefa_today_cash) }}</h3>
                                     </div>
-                                    <span class="fw-semibold d-block mb-1">Keuntungan Tefa</span>
-                                    <p>Cash hari ini</p>
-                                    <h3 class="card-title text-nowrap mb-2">Rp{{ number_format($keuntungan_tefa_today_cash) }}</h3>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-6 col-lg-3 mb-4">
-                            <div class="card">
-                                <div class="card-body" style="height: 190px;">
-                                    <div class="card-title d-flex align-items-start justify-content-between">
-                                        <div class="avatar flex-shrink-0">
-                                            <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
-                                                class="rounded" />
-                                        </div>
-                                        <div class="dropdown">
-                                            <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false">
-                                                <i class="bx bx-dots-vertical-rounded"></i>
-                                            </button>
-                                            <div class="dropdown-menu" aria-labelledby="cardOpt1">
-                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                            <div class="col-6 col-lg-4 mb-4">
+                                <div class="card">
+                                    <div class="card-body" style="height: 190px;">
+                                        <div class="card-title d-flex align-items-start justify-content-between">
+                                            <div class="avatar flex-shrink-0">
+                                                <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
+                                                    class="rounded" />
+                                            </div>
+                                            <div class="dropdown">
+                                                <button class="btn p-0" type="button" id="cardOpt1"
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                                </button>
+                                                <div class="dropdown-menu" aria-labelledby="cardOpt1">
+                                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                                </div>
                                             </div>
                                         </div>
+                                        <span class="fw-semibold d-block mb-1">Keuntungan Teras</span>
+                                        <p>Cash hari ini</p>
+                                        <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_cash) }}
+                                        </h3>
                                     </div>
-                                    <span class="fw-semibold d-block mb-1">Keuntungan Teras</span>
-                                    <p>Cash hari ini</p>
-                                    <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_cash) }}</h3>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-6 col-lg-3 mb-4">
-                            <div class="card">
-                                <div class="card-body" style="height: 190px;">
-                                    <div class="card-title d-flex align-items-start justify-content-between">
-                                        <div class="avatar flex-shrink-0">
-                                            <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
-                                                class="rounded" />
-                                        </div>
-                                        <div class="dropdown">
-                                            <button class="btn p-0" type="button" id="cardOpt4" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false">
-                                                <i class="bx bx-dots-vertical-rounded"></i>
-                                            </button>
-                                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt4">
-                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                            <div class="col-6 col-lg-4 mb-4">
+                                <div class="card">
+                                    <div class="card-body" style="height: 190px;">
+                                        <div class="card-title d-flex align-items-start justify-content-between">
+                                            <div class="avatar flex-shrink-0">
+                                                <img src="../assets/img/icons/unicons/chart.png" alt="Keuntungan"
+                                                    class="rounded" />
+                                            </div>
+                                            <div class="dropdown">
+                                                <button class="btn p-0" type="button" id="cardOpt4"
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                                </button>
+                                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt4">
+                                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                                </div>
                                             </div>
                                         </div>
+                                        <span class="fw-semibold d-block mb-1">Keuntungan Tefa</span>
+                                        <p>QRIS hari ini</p>
+                                        <h3 class="card-title text-nowrap mb-2">
+                                            Rp{{ number_format($keuntungan_tefa_today_qris) }}</h3>
                                     </div>
-                                    <span class="fw-semibold d-block mb-1">Keuntungan Tefa</span>
-                                    <p>QRIS hari ini</p>
-                                    <h3 class="card-title text-nowrap mb-2">Rp{{ number_format($keuntungan_tefa_today_qris) }}</h3>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-6 col-lg-3 mb-4">
-                            <div class="card">
-                                <div class="card-body" style="height: 190px;">
-                                    <div class="card-title d-flex align-items-start justify-content-between">
-                                        <div class="avatar flex-shrink-0">
-                                            <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
-                                                class="rounded" />
-                                        </div>
-                                        <div class="dropdown">
-                                            <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false">
-                                                <i class="bx bx-dots-vertical-rounded"></i>
-                                            </button>
-                                            <div class="dropdown-menu" aria-labelledby="cardOpt1">
-                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                            <div class="col-6 col-lg-4 mb-4">
+                                <div class="card">
+                                    <div class="card-body" style="height: 190px;">
+                                        <div class="card-title d-flex align-items-start justify-content-between">
+                                            <div class="avatar flex-shrink-0">
+                                                <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
+                                                    class="rounded" />
+                                            </div>
+                                            <div class="dropdown">
+                                                <button class="btn p-0" type="button" id="cardOpt1"
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                                </button>
+                                                <div class="dropdown-menu" aria-labelledby="cardOpt1">
+                                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                                </div>
                                             </div>
                                         </div>
+                                        <span class="fw-semibold d-block mb-1">Keuntungan Teras</span>
+                                        <p>QRIS hari ini</p>
+                                        <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_qris) }}
+                                        </h3>
                                     </div>
-                                    <span class="fw-semibold d-block mb-1">Keuntungan Teras</span>
-                                    <p>QRIS hari ini</p>
-                                    <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_qris) }}</h3>
                                 </div>
                             </div>
-                        </div> --}}
+                        @endif
+
                         <div class="col-6 col-lg-4 mb-4">
                             <div class="card">
                                 <div class="card-body" style="height: 190px;">
@@ -270,7 +279,7 @@
                         </div>
                     </div>
                 </div> --}}
-                
+
                 <!-- Total Revenue -->
                 <div class="col-12 order-2 order-md-3 order-lg-2 mb-4">
                     <div class="card">
@@ -306,13 +315,13 @@
                 </div>
 
                 <!--/ Total Revenue -->
-                
-                
-                
+
+
+
             </div>
-            
+
             <div class="row">
-                
+
                 <!-- Order Statistics -->
 
                 <!--/ Order Statistics -->

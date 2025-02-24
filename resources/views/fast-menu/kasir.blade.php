@@ -168,7 +168,7 @@
                             </select>
                         </div>
 
-                        <div class="mt-2">
+                        <div id="divDiskon" class="mt-2">
                             <label for="">Diskon</label>
                             <div class="d-flex gap-2">
                                 <select name="" id="tipe_diskon" class="form-control" onchange="hitungDiskon()">
@@ -553,6 +553,7 @@
         const divTotalBayar = document.getElementById('divTotalBayar')
         const divKembalian = document.getElementById('divKembalian')
         const divPasHarga = document.getElementById('divPasHarga')
+        const divDiskon = document.getElementById('divDiskon')
 
         var selectedMenuCart = null
 
@@ -564,12 +565,16 @@
                 divTotalBayar.style.display = 'flex'
                 divKembalian.style.display = 'flex'
                 divPasHarga.style.display = 'flex'
+                divDiskon.style.display = 'flex'
             } else {
                 divMetodePembayaran.style.display = 'none'
                 divTotalBayar.style.display = 'none'
                 divKembalian.style.display = 'none'
                 divPasHarga.style.display = 'none'
+                divDiskon.style.display = 'none'
             }
+
+            renderDetail(listCart);
         }
 
         const onChangeBungkus = (ev) => {
@@ -1534,24 +1539,24 @@
                 plusButton.classList.add('btn', 'btn-sm', 'btn-outline-primary', 'ml-1');
                 plusButton.addEventListener('click', () => {
                     // Logika untuk menambah qty
-                    listCart = listCart.map(menu => {
-                        if (menu.id == item.id) {
-                            // Check if adding 1 more would exceed stock
-                            if (menu.qty + 1 > menu.stock) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Stock Tidak Cukup',
-                                    text: 'Jumlah melebihi stock yang tersedia',
-                                    confirmButtonColor: '#d33',
-                                    confirmButtonText: 'OK'
-                                });
-                            } else {
-                                menu.qty += 1;
-                                menu.sub_total = menu.price * menu.qty;
-                            }
+                    const findCart = listCart.find(menu => menu.id == item.id);
+
+                    if (findCart) {
+
+                        if (findCart.qty + 1 > findCart.stock) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Stock Tidak Cukup',
+                                text: 'Jumlah melebihi stock yang tersedia',
+                                confirmButtonColor: '#d33',
+                                confirmButtonText: 'OK'
+                            });
+                        } else {
+                            findCart.qty += 1;
+                            findCart.sub_total = findCart.price * findCart.qty;
                         }
-                        return menu;
-                    });
+
+                    }
 
 
 
@@ -1585,10 +1590,13 @@
             let tipeDiskon = document.getElementById('tipe_diskon').value;
             let nominalDiskon = document.getElementById('nominal_diskon').value;
             let nominalDiskonInt = parseInt(nominalDiskon.replaceAll(',', '')) || 0;
-            if (tipeDiskon === 'nominal') {
-                totalHarga -= nominalDiskonInt;
-            } else if (tipeDiskon === 'persen') {
-                totalHarga -= (totalHarga * nominalDiskonInt) / 100;
+
+            if (document.getElementById('pembayaran').value !== 'bayar_nanti') {
+                if (tipeDiskon === 'nominal') {
+                    totalHarga -= nominalDiskonInt;
+                } else if (tipeDiskon === 'persen') {
+                    totalHarga -= (totalHarga * nominalDiskonInt) / 100;
+                }
             }
 
             // if (isBungkus.checked) {
@@ -1627,28 +1635,23 @@
 
             const selectItem = menus.find(menu => menu.id == item);
 
-            if (listCart.find(menu => menu.id == selectItem.id)) {
-                listCart = listCart.map(menu => {
-                    if (menu.id == selectItem.id) {
+            const findCart = listCart.find(menu => menu.id == selectItem.id);
 
-                        // Check if adding 1 more would exceed stock
-                        if (menu.qty + 1 > menu.stock) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Stock Tidak Cukup',
-                                text: 'Jumlah melebihi stock yang tersedia',
-                                confirmButtonColor: '#d33',
-                                confirmButtonText: 'OK'
-                            });
-                        } else {
+            if (findCart) {
 
-                            menu.qty += 1;
-                            menu.sub_total = menu.price * menu.qty;
-                        }
+                if (findCart.qty + 1 > findCart.stock) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Stock Tidak Cukup',
+                        text: 'Jumlah melebihi stock yang tersedia',
+                        confirmButtonColor: '#d33',
+                        confirmButtonText: 'OK'
+                    });
+                } else {
+                    findCart.qty += 1;
+                    findCart.sub_total = findCart.price * findCart.qty;
+                }
 
-                    }
-                    return menu;
-                });
             } else {
 
 

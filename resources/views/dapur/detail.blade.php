@@ -211,14 +211,14 @@
                                             <select name="tipe_diskon" id="tipe_diskon" class="form-control"
                                                 onchange="hitungDiskon()">
                                                 <option
-                                                    {{ $transaction->discount_transaction->type == 'percent' ? 'selected' : '' }}
+                                                    {{ $transaction->discount_transaction && $transaction->discount_transaction->type == 'percent' ? 'selected' : '' }}
                                                     value="persen">Persen (%)</option>
                                                 <option
-                                                    {{ $transaction->discount_transaction->type == 'nominal' ? 'selected' : '' }}
+                                                    {{ $transaction->discount_transaction && $transaction->discount_transaction->type == 'nominal' ? 'selected' : '' }}
                                                     value="nominal">Nominal</option>
                                             </select>
                                             <input name="nominal_diskon" type="text"
-                                                value="{{ number_format($transaction->discount_transaction->amount) }}"
+                                                value="{{ number_format($transaction->discount_transaction->amount ?? 0) }}"
                                                 id="nominal_diskon" class="form-control" placeholder="0"
                                                 oninput="hitungDiskon()">
                                         </div>
@@ -269,7 +269,7 @@
     <script>
         const transaksi = @json($transaction);
 
-        console.log(transaksi);
+        // console.log(transaksi);
 
         function numberWithCommas(x) {
             return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -284,7 +284,7 @@
                 nominalDiskon = '';
             }
 
-            let hargaAwal = transaksi.total_price + transaksi.biaya_layanan + transaksi.biaya_takeaway;
+            let hargaAwal = transaksi.total_price_final;
             let discount = 0;
 
             if (tipeDiskon === 'persen') {
