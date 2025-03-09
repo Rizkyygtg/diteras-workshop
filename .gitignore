@@ -20,3 +20,5 @@ yarn-error.log
 mysql
 nginx/ssl
 firebase.json
+/public/uploads/images/menus/*
+/public/dikasir/images/users/*
