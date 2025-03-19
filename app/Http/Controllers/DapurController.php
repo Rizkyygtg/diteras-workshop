@@ -52,11 +52,34 @@ class DapurController extends Controller
 
     public function prosesMenu(Request $request)
     {
-        $detail = DetailTransaction::findOrFail($request->id);
-        // return $detail;
-        $detail->status = 'selesai';
+        $detail = DetailTransaction::with(['detailCatatanMenu'])->findOrFail($request->id);
+        $transaction = Transaction::findOrFail($detail->transaction_id);
 
-        $detail->save();
+
+        if ($request->has('cancel')) {
+
+
+            $detail->delete();
+
+            $transaction->total_price = $transaction->total_price - $detail->sub_total;
+            $bungkus = 0;
+
+            foreach ($detail->detailCatatanMenu as $key => $value) {
+                $bungkus += $value->jumlah * 1000;
+            }
+
+            $transaction->biaya_takeaway = $transaction->biaya_takeaway - $bungkus;
+            $transaction->total_price_final = $transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway + $transaction->biaya_kurir;
+
+            $transaction->save();
+
+            
+        } else {
+
+            $detail->status = 'selesai';
+            $detail->save();
+        }
+
 
         return redirect()->back();
     }

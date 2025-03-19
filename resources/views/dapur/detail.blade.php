@@ -101,8 +101,8 @@
                                                 <div class="d-flex gap-2">
                                                     <button name="selesaikan"
                                                         class="btn btn-sm btn-outline-success">Selesaikan</button>
-                                                    {{-- <button name="cancel"
-                                                        class="btn btn-sm btn-outline-danger">Cancel</button> --}}
+                                                    <button name="cancel"
+                                                        class="btn btn-sm btn-outline-danger">Cancel</button>
                                                 </div>
                                             </form>
                                         @else
@@ -330,34 +330,34 @@
         }
 
 
-        document.getElementById('selesaikanItem').addEventListener('submit', function(event) {
-            event.preventDefault();
+        // document.getElementById('selesaikanItem').addEventListener('submit', function(event) {
+        //     event.preventDefault();
 
-            Swal.fire({
-                title: 'Konfirmasi Data',
-                text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Ya, simpan!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    Swal.fire({
-                        title: 'Loading...',
-                        html: 'Please wait...',
-                        allowOutsideClick: false,
-                        allowEscapeKey: false,
-                        allowEnterKey: false,
-                        showConfirmButton: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                    this.submit();
-                }
-            });
-        });
+        //     Swal.fire({
+        //         title: 'Konfirmasi Data',
+        //         text: "Apakah kamu yakin ingin menyelesaikan pesanan ini ?",
+        //         icon: 'warning',
+        //         showCancelButton: true,
+        //         confirmButtonColor: '#3085d6',
+        //         cancelButtonColor: '#d33',
+        //         confirmButtonText: 'Ya, simpan!'
+        //     }).then((result) => {
+        //         if (result.isConfirmed) {
+        //             Swal.fire({
+        //                 title: 'Loading...',
+        //                 html: 'Please wait...',
+        //                 allowOutsideClick: false,
+        //                 allowEscapeKey: false,
+        //                 allowEnterKey: false,
+        //                 showConfirmButton: false,
+        //                 didOpen: () => {
+        //                     Swal.showLoading();
+        //                 }
+        //             });
+        //             this.submit();
+        //         }
+        //     });
+        // });
 
         document.getElementById('selesaikanPesanan').addEventListener('submit', function(event) {
             event.preventDefault();
