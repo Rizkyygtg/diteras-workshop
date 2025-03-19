@@ -11,7 +11,7 @@ class GrafikController extends Controller
 {
     public function index()
     {
-        
+
 
         $product_top  = DetailTransaction::with('menu')
             ->whereHas('transaction', function ($query) {
@@ -21,10 +21,20 @@ class GrafikController extends Controller
             ->get()
             ->groupBy('menu.name')
             ->map(function ($item) {
-                return array(
-                    'stock' => $item->sum('qty'),
-                    'nominal' => $item->sum('sub_total'),
-                );
+                return $item->sum('qty');
+            })
+            ->sortDesc()
+            ->take(10);
+
+        $product_top_nominal = DetailTransaction::with('menu')
+            ->whereHas('transaction', function ($query) {
+                $query->where('status', 'selesai');
+            })
+            ->whereMonth('created_at', now()->month)
+            ->get()
+            ->groupBy('menu.name')
+            ->map(function ($item) {
+                return $item->sum('sub_total');
             })
             ->sortDesc()
             ->take(10);
@@ -61,12 +71,14 @@ class GrafikController extends Controller
 
         return view('financials.grafik.index', [
             'product_top' => $product_top,
+            'product_top_nominal' => $product_top_nominal,
             'kategori_top' => $kategori_top,
             'penjualan' => $penjualan
         ]);
     }
 
-    public function filterByDate(Request $request){
+    public function filterByDate(Request $request)
+    {
         $request->validate([
             'from' => 'required',
             'to' => 'required',
@@ -77,7 +89,7 @@ class GrafikController extends Controller
 
         $from = Carbon::parse($request->input('from'));
         $to = Carbon::parse($request->input('to'))->endOfDay();
-        
+
         $product_top  = DetailTransaction::with('menu')
             ->whereHas('transaction', function ($query) use ($from, $to) {
                 $query->where('status', 'selesai')
@@ -86,10 +98,21 @@ class GrafikController extends Controller
             ->get()
             ->groupBy('menu.name')
             ->map(function ($item) {
-                return array(
-                    'stock' => $item->sum('qty'),
-                    'nominal' => $item->sum('sub_total'),
-                );
+                return $item->sum('qty');
+            })
+            ->sortDesc()
+            ->take(10);
+
+        $product_top_nominal = DetailTransaction::with('menu')
+            ->whereHas('transaction', function ($query) use ($from, $to) {
+                $query->where('status', 'selesai')
+                    ->whereBetween('created_at', [$from, $to]);
+            })
+            // ->whereMonth('created_at', now()->month)
+            ->get()
+            ->groupBy('menu.name')
+            ->map(function ($item) {
+                return $item->sum('sub_total');
             })
             ->sortDesc()
             ->take(10);
@@ -127,6 +150,7 @@ class GrafikController extends Controller
 
         return view('financials.grafik.index', [
             'product_top' => $product_top,
+            'product_top_nominal' => $product_top_nominal,
             'kategori_top' => $kategori_top,
             'penjualan' => $penjualan,
             'from' => $request->from,

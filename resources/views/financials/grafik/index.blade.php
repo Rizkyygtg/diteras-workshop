@@ -89,6 +89,7 @@
         const ctx5 = document.getElementById('chartPerBulan').getContext('2d');
 
         const product_top = @json($product_top);
+        const product_top_nominal = @json($product_top_nominal);
         const kategori_top = @json($kategori_top);
         const penjualan = @json($penjualan);
 
@@ -97,8 +98,14 @@
             // Kode untuk menggambar grafik
             const labels = Object.keys(product_top).map(label => label.length > 15 ? label.substring(0, 15) +
                 '...' : label);
-            const data_stock = Object.values(product_top).map(item => item.stock);
-            const data_nominal = Object.values(product_top).map(item => item.nominal);
+
+            const labels_nominal = Object.keys(product_top_nominal).map(label => label.length > 15 ? label
+                .substring(0, 15) +
+                '...' : label);
+
+
+            const data_stock = Object.values(product_top).map(item => item);
+            const data_nominal = Object.values(product_top_nominal).map(item => item);
 
             new Chart(ctx1, {
                 type: 'bar',
@@ -128,7 +135,7 @@
             new Chart(ctx2, {
                 type: 'bar',
                 data: {
-                    labels: labels,
+                    labels: labels_nominal,
                     datasets: [{
                         label: 'Nominal Penjualan',
                         data: data_nominal,
