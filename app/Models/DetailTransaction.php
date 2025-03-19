@@ -14,15 +14,17 @@ class DetailTransaction extends Model
 
     protected $table = 'detail_transaction';
 
-    protected $fillable = [
-        'id',
-        'transaction_id',
-        'menu_id',
-        'sub_total',
-        'status',
-        'additional_qty',
-        'qty'
-    ];
+    // protected $fillable = [
+    //     'id',
+    //     'transaction_id',
+    //     'menu_id',
+    //     'sub_total',
+    //     'status',
+    //     'additional_qty',
+    //     'qty'
+    // ];
+
+    protected $guarded = [];
 
 
     public function transaction()

@@ -139,6 +139,13 @@
                 </a>
             </li>
 
+            <li class="menu-item {{ Request::is('admin/grafik') ? 'active' : '' }}">
+                <a href="{{ route('grafik.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-line-chart"></i>
+                    <div data-i18n="Basic">Grafix</div>
+                </a>
+            </li>
+
             <li class="menu-header small text-uppercase">
                 <span class="menu-header-text">Pengaturan</span>
             </li>

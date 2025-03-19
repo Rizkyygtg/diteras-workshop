@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DapurController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GedungController;
+use App\Http\Controllers\GrafikController;
 use App\Http\Controllers\KonfirmasiPesananController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PeminjamanController;
@@ -56,6 +57,11 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::post("/transactions/remind", [TransactionController::class, "remind"])->name('remind');
         Route::post("/transactions/filter-date", [TransactionController::class, "filterByDate"])->name('filter-date');
         Route::get("/reports", [ReportController::class, "index"])->name('reports.index');
+
+        Route::get('/grafik', [GrafikController::class, 'index'])->name('grafik.index');
+        Route::post("/grafik", [GrafikController::class, "filterByDate"])->name('grafik.filter');
+
+
         Route::post("/reports/filter-date", [ReportController::class, "filterByDate"])->name('reports.filter');
 
         Route::get('/dapur', [DapurController::class, 'index'])->name('dapur');
