@@ -88,6 +88,35 @@ class DashboardController extends Controller
             ],
         ];
 
+        $keuntunganPerBulan = [];
+
+        foreach ($allMonths as $month) {
+            $detailKeuntunganPerBulan = Transaction::with(['peminjaman'])
+                ->whereMonth('created_at', $month)
+                ->whereYear('created_at', Carbon::now()->year)
+                ->where('status', 'selesai')
+                ->get();
+
+            $keuntunganTefa = 0;
+            $keuntunganTeras = 0;
+
+            foreach ($detailKeuntunganPerBulan as $item) {
+                if ($item->peminjaman) {
+                    $keuntunganTefa += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                    $keuntunganTeras += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                } else {
+                    $keuntunganTeras += ($item->biaya_layanan / 2);
+                    $keuntunganTefa += ($item->biaya_layanan / 2);
+                }
+            }
+
+            $keuntunganPerBulan[] = [
+                'bulan' => Carbon::create()->month($month)->locale('id')->translatedFormat('F'),
+                'keuntungan_tefa' => $keuntunganTefa,
+                'keuntungan_teras' => $keuntunganTeras,
+            ];
+        }
+
 
         // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
         $chartDataJSON = json_encode($chartData);
@@ -171,6 +200,7 @@ class DashboardController extends Controller
             'keuntungan_teras_today_qris' => $keuntunganTerasQris,
             'keuntungan_tefa_monthly' => $keuntunganTefaBulanIni,
             'keuntungan_teras_monthly' => $keuntunganTerasBulanIni,
+            'keuntungan_per_bulan' => $keuntunganPerBulan
 
         ]);
     }

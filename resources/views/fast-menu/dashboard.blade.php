@@ -404,18 +404,21 @@
             var keuntunganTefaMontly = @json($keuntungan_tefa_monthly);
             var keuntunganTerasMontly = @json($keuntungan_teras_monthly);
 
+            const keuntunganPerBulan = @json($keuntungan_per_bulan);
+            
+
 
             var dataKeuntungan = {
-                labels: ['Total Keuntungan'],
+                labels: keuntunganPerBulan.map(item => item.bulan),
                 datasets: [{
                     label: 'JTI Nova',
-                    data: [keuntunganTefaMontly],
+                    data: keuntunganPerBulan.map(item => item.keuntungan_tefa),
                     backgroundColor: 'rgba(255, 99, 132, 0.2)',
                     borderColor: 'rgba(255, 99, 132, 1)',
                     borderWidth: 1
                 }, {
                     label: 'Teras',
-                    data: [keuntunganTerasMontly],
+                    data: keuntunganPerBulan.map(item => item.keuntungan_teras),
                     backgroundColor: 'rgba(54, 162, 235, 0.2)',
                     borderColor: 'rgba(54, 162, 235, 1)',
                     borderWidth: 1
