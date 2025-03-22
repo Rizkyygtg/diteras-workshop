@@ -16,20 +16,20 @@ class ReportController extends Controller
 
         $totalTransaksi = Transaction::where('status', 'selesai')
             ->whereDate('created_at', Carbon::now())
-            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->select(DB::raw('SUM(total_price_final) as total'))
             ->value('total');
 
 
         $totalTransaksiByQris = Transaction::where('status', 'selesai')
             ->whereDate('created_at', Carbon::now())
             ->where('payment_type', 'qris')
-            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->select(DB::raw('SUM(total_price_final) as total'))
             ->value('total');
 
         $totalTransaksiByCash = Transaction::where('status', 'selesai')
             ->whereDate('created_at', Carbon::now())
             ->where('payment_type', 'cash')
-            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->select(DB::raw('SUM(total_price_final) as total'))
             ->value('total');
 
         $jumlahTransaksi = Transaction::where('status', 'selesai')
@@ -121,7 +121,7 @@ class ReportController extends Controller
         $totalTransaksi = Transaction::where('status', 'selesai')
             ->whereDate('created_at', '>=', $from)
             ->whereDate('created_at', '<=', $to)
-            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->select(DB::raw('SUM(total_price_final) as total'))
             ->value('total');
 
 
@@ -129,14 +129,14 @@ class ReportController extends Controller
             ->whereDate('created_at', '>=', $from)
             ->whereDate('created_at', '<=', $to)
             ->where('payment_type', 'qris')
-            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->select(DB::raw('SUM(total_price_final) as total'))
             ->value('total');
 
         $totalTransaksiByCash = Transaction::where('status', 'selesai')
             ->whereDate('created_at', '>=', $from)
             ->whereDate('created_at', '<=', $to)
             ->where('payment_type', 'cash')
-            ->select(DB::raw('SUM(total_price + biaya_layanan + biaya_kurir + biaya_takeaway) as total'))
+            ->select(DB::raw('SUM(total_price_final) as total'))
             ->value('total');
 
         $jumlahTransaksi = Transaction::where('status', 'selesai')
