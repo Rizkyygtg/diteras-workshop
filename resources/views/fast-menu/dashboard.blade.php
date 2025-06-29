@@ -142,32 +142,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-4 mb-4">
-                                <div class="card">
-                                    <div class="card-body" style="height: 190px;">
-                                        <div class="card-title d-flex align-items-start justify-content-between">
-                                            <div class="avatar flex-shrink-0">
-                                                <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
-                                                    class="rounded" />
-                                            </div>
-                                            <div class="dropdown">
-                                                <button class="btn p-0" type="button" id="cardOpt1"
-                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                    <i class="bx bx-dots-vertical-rounded"></i>
-                                                </button>
-                                                <div class="dropdown-menu" aria-labelledby="cardOpt1">
-                                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <span class="fw-semibold d-block mb-1">Keuntungan Teras</span>
-                                        <p>Cash hari ini</p>
-                                        <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_cash) }}
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
+
                             <div class="col-6 col-lg-4 mb-4">
                                 <div class="card">
                                     <div class="card-body" style="height: 190px;">
@@ -191,32 +166,6 @@
                                         <p>QRIS hari ini</p>
                                         <h3 class="card-title text-nowrap mb-2">
                                             Rp{{ number_format($keuntungan_tefa_today_qris) }}</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6 col-lg-4 mb-4">
-                                <div class="card">
-                                    <div class="card-body" style="height: 190px;">
-                                        <div class="card-title d-flex align-items-start justify-content-between">
-                                            <div class="avatar flex-shrink-0">
-                                                <img src="../assets/img/icons/unicons/cc-warning.png" alt="Credit Card"
-                                                    class="rounded" />
-                                            </div>
-                                            <div class="dropdown">
-                                                <button class="btn p-0" type="button" id="cardOpt1"
-                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                    <i class="bx bx-dots-vertical-rounded"></i>
-                                                </button>
-                                                <div class="dropdown-menu" aria-labelledby="cardOpt1">
-                                                    <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <span class="fw-semibold d-block mb-1">Keuntungan Teras</span>
-                                        <p>QRIS hari ini</p>
-                                        <h3 class="card-title mb-2">Rp.{{ number_format($keuntungan_teras_today_qris) }}
-                                        </h3>
                                     </div>
                                 </div>
                             </div>
@@ -405,7 +354,7 @@
             var keuntunganTerasMontly = @json($keuntungan_teras_monthly);
 
             const keuntunganPerBulan = @json($keuntungan_per_bulan);
-            
+
 
 
             var dataKeuntungan = {
@@ -415,12 +364,6 @@
                     data: keuntunganPerBulan.map(item => item.keuntungan_tefa),
                     backgroundColor: 'rgba(255, 99, 132, 0.2)',
                     borderColor: 'rgba(255, 99, 132, 1)',
-                    borderWidth: 1
-                }, {
-                    label: 'Teras',
-                    data: keuntunganPerBulan.map(item => item.keuntungan_teras),
-                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                    borderColor: 'rgba(54, 162, 235, 1)',
                     borderWidth: 1
                 }]
             };

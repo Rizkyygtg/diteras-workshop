@@ -77,14 +77,14 @@
                 </div>
                 </div>
             </div>
-            <div class="col-md-4 mb-3">
+            {{-- <div class="col-md-4 mb-3">
                 <div class="card bg-secondary text-white">
                 <div class="card-body">
                     <h5 class="card-title">Keuntungan Teras (Cash)</h5>
                     <h3 class="card-text">Rp {{ number_format($keuntunganTerasCash ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
-            </div>
+            </div> --}}
             <div class="col-md-4 mb-3">
                 <div class="card bg-danger text-white">
                 <div class="card-body">
@@ -93,14 +93,14 @@
                 </div>
                 </div>
             </div>
-            <div class="col-md-4 mb-3">
+            {{-- <div class="col-md-4 mb-3">
                 <div class="card bg-secondary text-white">
                 <div class="card-body">
                     <h5 class="card-title">Keuntungan Teras (QRIS)</h5>
                     <h3 class="card-text">Rp {{ number_format($keuntunganTerasQris ?? 0, 0, ',', '.') }}</h3>
                 </div>
                 </div>
-            </div>
+            </div> --}}
             <div class="col-md-4 mb-3">
                 <div class="card bg-danger text-white">
                 <div class="card-body">

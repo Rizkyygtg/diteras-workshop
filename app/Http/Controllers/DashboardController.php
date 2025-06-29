@@ -102,11 +102,11 @@ class DashboardController extends Controller
 
             foreach ($detailKeuntunganPerBulan as $item) {
                 if ($item->peminjaman) {
-                    $keuntunganTefa += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
-                    $keuntunganTeras += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                    $keuntunganTefa += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
+                    $keuntunganTeras += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
                 } else {
-                    $keuntunganTeras += ($item->biaya_layanan / 2);
-                    $keuntunganTefa += ($item->biaya_layanan / 2);
+                    $keuntunganTeras += ($item->biaya_layanan);
+                    $keuntunganTefa += ($item->biaya_layanan);
                 }
             }
 
@@ -127,11 +127,11 @@ class DashboardController extends Controller
 
         foreach ($detailKeuntunganBulanIni as $item) {
             if ($item->peminjaman) {
-                $keuntunganTefaBulanIni += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
-                $keuntunganTerasBulanIni += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTefaBulanIni += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
+                $keuntunganTerasBulanIni += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
             } else {
-                $keuntunganTerasBulanIni += ($item->biaya_layanan / 2);
-                $keuntunganTefaBulanIni += ($item->biaya_layanan / 2);
+                $keuntunganTerasBulanIni += ($item->biaya_layanan);
+                $keuntunganTefaBulanIni += ($item->biaya_layanan);
             }
         }
 
@@ -149,11 +149,11 @@ class DashboardController extends Controller
 
         foreach ($detailKeuntunganHariIniQris as $item) {
             if ($item->peminjaman) {
-                $keuntunganTefaQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
-                $keuntunganTerasQris += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTefaQris += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
+                $keuntunganTerasQris += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
             } else {
-                $keuntunganTerasQris += ($item->biaya_layanan / 2);
-                $keuntunganTefaQris += ($item->biaya_layanan / 2);
+                $keuntunganTerasQris += ($item->biaya_layanan);
+                $keuntunganTefaQris += ($item->biaya_layanan);
             }
         }
 
@@ -163,11 +163,11 @@ class DashboardController extends Controller
 
         foreach ($detailKeuntunganHariIniCash as $item) {
             if ($item->peminjaman) {
-                $keuntunganTefaCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
-                $keuntunganTerasCash += (($item->peminjaman->biaya_sewa / 2) + ($item->biaya_layanan / 2));
+                $keuntunganTefaCash += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
+                $keuntunganTerasCash += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
             } else {
-                $keuntunganTerasCash += ($item->biaya_layanan / 2);
-                $keuntunganTefaCash += ($item->biaya_layanan / 2);
+                $keuntunganTerasCash += ($item->biaya_layanan);
+                $keuntunganTefaCash += ($item->biaya_layanan);
             }
         }
 

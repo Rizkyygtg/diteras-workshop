@@ -142,7 +142,7 @@
             <li class="menu-item {{ Request::is('admin/grafik') ? 'active' : '' }}">
                 <a href="{{ route('grafik.index') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-line-chart"></i>
-                    <div data-i18n="Basic">Grafix</div>
+                    <div data-i18n="Basic">Grafik</div>
                 </a>
             </li>
 
