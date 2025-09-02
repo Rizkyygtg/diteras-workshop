@@ -1,0 +1,40 @@
+FROM dunglas/frankenphp:php8.2-alpine AS final
+
+WORKDIR /app
+
+COPY --chown=www-data:www-data . .
+COPY --chown=www-data:www-data .env.production .env
+
+RUN apk update && apk add --no-cache libpng-dev libzip-dev zlib-dev && rm -rf /var/cache/apk/*
+RUN install-php-extensions pdo_mysql gd zip bcmath redis pcntl
+
+COPY --from=composer /usr/bin/composer /usr/bin/composer
+
+RUN mkdir -p \
+    /app/vendor \
+    /app/storage/logs \
+    /app/storage/framework/cache \
+    /app/storage/framework/sessions \
+    /app/storage/framework/views \
+    /app/bootstrap/cache \
+    /data/caddy /config/caddy \
+ && chown -R www-data:www-data /app /data/caddy /config/caddy
+
+USER www-data
+ENV COMPOSER_HOME=/tmp/composer
+RUN composer install --no-dev --optimize-autoloader --no-interaction
+
+RUN php artisan config:cache \
+ && php artisan route:cache \
+ && php artisan event:cache \
+ && php artisan view:cache
+
+USER root
+RUN cp $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini \
+ && echo "max_execution_time = 300" >> $PHP_INI_DIR/php.ini \
+ && echo "expose_php = Off" >> $PHP_INI_DIR/php.ini \
+ && chmod -R 775 /app/storage /app/bootstrap/cache
+
+EXPOSE 8000
+USER www-data
+CMD ["php", "artisan", "octane:frankenphp", "--host=0.0.0.0", "--port=8000", "--workers=auto", "--max-requests=500", "--log-level=info"]
