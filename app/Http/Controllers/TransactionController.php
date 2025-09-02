@@ -33,9 +33,9 @@ class TransactionController extends Controller
 
     public function kasir()
     {
-        $detailTransactions = DetailTransaction::with('transaction', 'menu', 'transaction.table')->get();
-        $transactions = Transaction::with('table', 'detailTransaction', 'detailTransaction.menu')
-            ->get();
+        // $detailTransactions = DetailTransaction::with('transaction', 'menu', 'transaction.table')->get();
+        // $transactions = Transaction::with('table', 'detailTransaction', 'detailTransaction.menu')
+        //     ->get();
 
         $menus = Menu::where('status', 'available')->get();
 
@@ -46,8 +46,8 @@ class TransactionController extends Controller
 
 
         return view('fast-menu.kasir', [
-            'detailTransactions' => $detailTransactions,
-            'transactions' => $transactions,
+            // 'detailTransactions' => $detailTransactions,
+            // 'transactions' => $transactions,
             'menus' => $menus,
             'noMeja' => $nomeja,
             'pengaturan' => $pengaturan
@@ -59,7 +59,7 @@ class TransactionController extends Controller
     public function printRecipt($transactionId)
     {
         $transaction = Transaction::where('id', $transactionId)->with('detailTransaction.menu', 'table', 'waiter', 'detailTransaction.detailCatatanMenu', 'peminjaman')->first();
-        
+
         if (!isset($transaction)) {
             throw new WebException('Transaction with' . $transactionId . " Not found");
         }

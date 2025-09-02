@@ -11,13 +11,16 @@
         "guzzlehttp/guzzle": "^7.2",
         "kreait/laravel-firebase": "^5.10",
         "laravel/framework": "^10.10",
+        "laravel/octane": "^2.12",
         "laravel/sanctum": "^3.3",
         "laravel/tinker": "^2.8",
         "maatwebsite/excel": "^3.1",
+        "predis/predis": "^3.2",
         "pusher/pusher-php-server": "^7.2",
         "sentry/sentry-laravel": "^4.13"
     },
     "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.16",
         "fakerphp/faker": "^1.9.1",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.18",

@@ -8,200 +8,159 @@ use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
-    //
     public function index()
     {
+        $today = Carbon::today(); // sesuai timezone app
+        $year  = $today->year;
 
         $pengaturan = Pengaturan::first();
 
-        $totalPriceToday = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->sum('total_price_final');
+        // ===== Agregasi dasar harian & total =====
+        $aggregates = Transaction::selectRaw("
+            SUM(CASE WHEN DATE(created_at) = ? AND status = 'selesai' THEN total_price_final ELSE 0 END)         AS total_price_today,
+            SUM(CASE WHEN status = 'selesai' THEN total_price_final ELSE 0 END)                                   AS total_price_all,
+            SUM(CASE WHEN DATE(created_at) = ? AND status = 'selesai' AND payment_type = 'cash' THEN total_price_final ELSE 0 END) AS total_cash_today,
+            SUM(CASE WHEN DATE(created_at) = ? AND status = 'selesai' AND payment_type = 'qris' THEN total_price_final ELSE 0 END) AS total_qris_today
+        ", [$today->toDateString(), $today->toDateString(), $today->toDateString()])
+            ->first();
 
-        $totalCash = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'cash')->sum('total_price_final');
-        $totalQris = Transaction::whereDate('created_at', Carbon::now())->where('status', 'selesai')->where('payment_type', 'qris')->sum('total_price_final');
+        $totalPriceToday = (int) ($aggregates->total_price_today ?? 0);
+        $totalPrice      = (int) ($aggregates->total_price_all ?? 0);
+        $totalCash       = (int) ($aggregates->total_cash_today ?? 0);
+        $totalQris       = (int) ($aggregates->total_qris_today ?? 0);
 
-        $totalPrice = Transaction::where('status', 'selesai')->sum('total_price_final');
-
-
-        $totalSpend = Spending::whereDate('date', Carbon::now())->sum('total');
+        $totalSpend = (int) Spending::whereDate('date', $today)->sum('total');
         $totalProfitToday = $totalPriceToday - $totalSpend;
+
         $allMonths = range(1, 12);
+        $calender  = [];
 
-        try {
-            $response = Http::get('https://jtinova.com/api/calender');
-            $calender = $response->json();
-        } catch (\Exception $e) {
-            $calender = [];
-        }
-
-        // Ambil pendapatan per bulan
-        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price_final), 0) as total_income, MONTH(created_at) as month')
+        // ===== Pendapatan per bulan (sesuai logika awal: TIDAK dibatasi tahun) =====
+        $totalIncomePerMonth = Transaction::selectRaw('COALESCE(SUM(total_price_final), 0) AS total_income, MONTH(created_at) AS month')
             ->where('status', 'selesai')
             ->groupByRaw('MONTH(created_at)')
-            ->get();
+            ->pluck('total_income', 'month');
 
+        $result = array_map(fn($m) => (int) ($totalIncomePerMonth[$m] ?? 0), $allMonths);
 
-        // Ubah hasil query menjadi asosiatif dengan kunci sebagai bulan
-        $incomeByMonth = $totalIncomePerMonth->pluck('total_income', 'month')->all();
-
-        // Inisialisasi array untuk menyimpan pendapatan per bulan
-        $totalIncomePermonthResult = [];
-
-        // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
-        $totalIncomePermonthResult = [];
-
-        $totalPeminjamanThisDay = Transaction::with('peminjaman')
-            ->where('kategori', 'penyewaan')
-            ->whereDate('created_at', Carbon::now())
-            ->where('status', 'selesai')
-            ->get();
-
-        $totalPeminjaman = 0;
-
-        foreach ($totalPeminjamanThisDay as $key => $value) {
-            $totalPeminjaman += $value->peminjaman->biaya_sewa;
-        }
-
-
-        // Iterasi melalui semua bulan dan tambahkan nilai pendapatan
-        foreach ($allMonths as $month) {
-            $tempResult = $incomeByMonth[$month] ?? 0;
-            array_push($totalIncomePermonthResult, (int) $tempResult);
-        }
-
-
-        $result = array_values($totalIncomePermonthResult);
-
-        // Konversi data ke dalam format yang dapat digunakan oleh Chart.js
         $chartData = [
-            'labels' => range(1, 12),
-            'datasets' => [
-                [
-                    'label' => 'Total Income',
-                    'data' => $result,
-                    'backgroundColor' => 'rgba(75, 192, 192, 0.2)',
-                    'borderColor' => 'rgba(75, 192, 192, 1)',
-                    'borderWidth' => 1,
-                ],
-            ],
+            'labels'   => $allMonths,
+            'datasets' => [[
+                'label'           => 'Total Income',
+                'data'            => $result,
+                'backgroundColor' => 'rgba(75, 192, 192, 0.2)',
+                'borderColor'     => 'rgba(75, 192, 192, 1)',
+                'borderWidth'     => 1,
+            ]],
         ];
+        $chartDataJSON = json_encode($chartData);
 
+        // ===== Total peminjaman (biaya_sewa) hari ini (kategori=penyewaan, selesai, hari ini) =====
+        // Asumsi relasi: peminjaman.transaction_id = transactions.id
+        $totalPeminjaman = (int) Transaction::leftJoin('peminjaman_ruangan', 'peminjaman_ruangan.transaction_id', '=', 'transactions.id')
+            ->where('transactions.kategori', 'penyewaan')
+            ->whereDate('transactions.created_at', $today)
+            ->where('transactions.status', 'selesai')
+            ->sum('peminjaman_ruangan.biaya_sewa');
+
+        // ===== Keuntungan per bulan (tahun berjalan) =====
+        // Logika asli: keuntungan_tefa & _teras identik (biaya_sewa + biaya_layanan ketika ada peminjaman_ruangan, kalau tidak hanya biaya_layanan)
         $keuntunganPerBulan = [];
-
         foreach ($allMonths as $month) {
-            $detailKeuntunganPerBulan = Transaction::with(['peminjaman'])
-                ->whereMonth('created_at', $month)
-                ->whereYear('created_at', Carbon::now()->year)
-                ->where('status', 'selesai')
-                ->get();
+            $sum = Transaction::leftJoin('peminjaman_ruangan', 'peminjaman_ruangan.transaction_id', '=', 'transactions.id')
+                ->whereMonth('transactions.created_at', $month)
+                ->whereYear('transactions.created_at', $year)
+                ->where('transactions.status', 'selesai')
+                ->selectRaw("
+                COALESCE(SUM(
+                    CASE
+                        WHEN peminjaman_ruangan.transaction_id IS NOT NULL
+                            THEN COALESCE(peminjaman_ruangan.biaya_sewa,0) + COALESCE(transactions.biaya_layanan,0)
+                        ELSE COALESCE(transactions.biaya_layanan,0)
+                    END
+                ), 0) AS total_keuntungan
+            ")
+                ->value('total_keuntungan');
 
-            $keuntunganTefa = 0;
-            $keuntunganTeras = 0;
-
-            foreach ($detailKeuntunganPerBulan as $item) {
-                if ($item->peminjaman) {
-                    $keuntunganTefa += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-                    $keuntunganTeras += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-                } else {
-                    $keuntunganTeras += ($item->biaya_layanan);
-                    $keuntunganTefa += ($item->biaya_layanan);
-                }
-            }
-
+            $bulanName = Carbon::create()->month($month)->locale('id')->translatedFormat('F');
             $keuntunganPerBulan[] = [
-                'bulan' => Carbon::create()->month($month)->locale('id')->translatedFormat('F'),
-                'keuntungan_tefa' => $keuntunganTefa,
-                'keuntungan_teras' => $keuntunganTeras,
+                'bulan'            => $bulanName,
+                'keuntungan_tefa'  => (int) $sum,
+                'keuntungan_teras' => (int) $sum,
             ];
         }
 
+        // ===== Keuntungan bulan ini (tahun berjalan, bulan = now) =====
+        $sumMonthly = (int) Transaction::leftJoin('peminjaman_ruangan', 'peminjaman_ruangan.transaction_id', '=', 'transactions.id')
+            ->whereMonth('transactions.created_at', $today->month)
+            ->whereYear('transactions.created_at', $year)
+            ->where('transactions.status', 'selesai')
+            ->selectRaw("
+            COALESCE(SUM(
+                CASE
+                    WHEN peminjaman_ruangan.transaction_id IS NOT NULL
+                        THEN COALESCE(peminjaman_ruangan.biaya_sewa,0) + COALESCE(transactions.biaya_layanan,0)
+                    ELSE COALESCE(transactions.biaya_layanan,0)
+                END
+            ), 0) AS total_keuntungan
+        ")
+            ->value('total_keuntungan');
 
-        // Mengkonversi array PHP ke dalam format JSON yang dibutuhkan oleh Chart.js
-        $chartDataJSON = json_encode($chartData);
+        $keuntunganTefaBulanIni  = $sumMonthly;
+        $keuntunganTerasBulanIni = $sumMonthly;
 
-        $keuntunganTefaBulanIni = 0;
-        $keuntunganTerasBulanIni = 0;
-        $detailKeuntunganBulanIni = Transaction::with(['peminjaman'])->whereMonth('created_at', Carbon::now()->month)->where('status', 'selesai')->get();
+        // ===== Keuntungan bulan ini (hanya biaya_layanan) =====
+        $keuntungan = (int) Transaction::whereMonth('created_at', $today->month)
+            ->where('status', 'selesai')
+            ->sum('biaya_layanan');
 
-        foreach ($detailKeuntunganBulanIni as $item) {
-            if ($item->peminjaman) {
-                $keuntunganTefaBulanIni += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-                $keuntunganTerasBulanIni += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-            } else {
-                $keuntunganTerasBulanIni += ($item->biaya_layanan);
-                $keuntunganTefaBulanIni += ($item->biaya_layanan);
-            }
-        }
+        // ===== Keuntungan hari ini by payment_type (qris & cash) =====
+        $sumTodayByPayment = function (string $paymentType) use ($today) {
+            return (int) Transaction::leftJoin('peminjaman_ruangan', 'peminjaman_ruangan.transaction_id', '=', 'transactions.id')
+                ->where('transactions.payment_type', $paymentType)
+                ->whereDate('transactions.created_at', $today)
+                ->where('transactions.status', 'selesai')
+                ->selectRaw("
+                COALESCE(SUM(
+                    CASE
+                        WHEN peminjaman_ruangan.transaction_id IS NOT NULL
+                            THEN COALESCE(peminjaman_ruangan.biaya_sewa,0) + COALESCE(transactions.biaya_layanan,0)
+                        ELSE COALESCE(transactions.biaya_layanan,0)
+                    END
+                ), 0) AS total_keuntungan
+            ")
+                ->value('total_keuntungan');
+        };
 
-        $detail = Transaction::whereMonth('created_at', Carbon::now()->month)->where('status', 'selesai')->get();
+        $keuntunganTefaQris  = $sumTodayByPayment('qris');
+        $keuntunganTerasQris = $keuntunganTefaQris;
 
-        $keuntungan = 0;
+        $keuntunganTefaCash  = $sumTodayByPayment('cash');
+        $keuntunganTerasCash = $keuntunganTefaCash;
 
-        foreach ($detail as $item) {
-            $keuntungan += $item->biaya_layanan;
-        }
-
-        $keuntunganTefaQris = 0;
-        $keuntunganTerasQris = 0;
-        $detailKeuntunganHariIniQris = Transaction::with(['peminjaman'])->where('payment_type', 'qris')->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
-
-        foreach ($detailKeuntunganHariIniQris as $item) {
-            if ($item->peminjaman) {
-                $keuntunganTefaQris += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-                $keuntunganTerasQris += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-            } else {
-                $keuntunganTerasQris += ($item->biaya_layanan);
-                $keuntunganTefaQris += ($item->biaya_layanan);
-            }
-        }
-
-        $keuntunganTefaCash = 0;
-        $keuntunganTerasCash = 0;
-        $detailKeuntunganHariIniCash = Transaction::with(['peminjaman'])->where('payment_type', 'cash')->whereDate('created_at', Carbon::now())->where('status', 'selesai')->get();
-
-        foreach ($detailKeuntunganHariIniCash as $item) {
-            if ($item->peminjaman) {
-                $keuntunganTefaCash += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-                $keuntunganTerasCash += (($item->peminjaman->biaya_sewa) + ($item->biaya_layanan));
-            } else {
-                $keuntunganTerasCash += ($item->biaya_layanan);
-                $keuntunganTefaCash += ($item->biaya_layanan);
-            }
-        }
-
-
-        // $data = [
-        //     'total_price_today' => $totalPriceToday,
-        //     'totalPrice' => $totalPrice,
-        //     'totalProfitToday' => $totalProfitToday,
-        //     'totalCash' => $totalCash,
-        //     'totalQris' => $totalQris,
-        //     'chartDataJson' => $chartDataJSON
-        // ];
-
-        // return view("fast-menu.dashboard", $data);
-        return view("fast-menu.dashboard", [
-            'total_price_today' => $totalPriceToday,
-            'totalPrice' => $totalPrice,
-            'totalProfitToday' => $totalProfitToday,
-            'totalCash' => $totalCash,
-            'totalQris' => $totalQris,
-            'chartDataJson' => $chartDataJSON,
-            'totalSpend' => $totalSpend,
-            'chartKeuntungan' => $keuntungan,
-            'pengaturan' => $pengaturan,
-            'total_peminjaman' => $totalPeminjaman,
-            'calender' => $calender,
+        return view('fast-menu.dashboard', [
+            'total_price_today'          => $totalPriceToday,
+            'totalPrice'                 => $totalPrice,
+            'totalProfitToday'           => $totalProfitToday,
+            'totalCash'                  => $totalCash,
+            'totalQris'                  => $totalQris,
+            'chartDataJson'              => $chartDataJSON,
+            'totalSpend'                 => $totalSpend,
+            'chartKeuntungan'            => $keuntungan,
+            'pengaturan'                 => $pengaturan,
+            'total_peminjaman'           => $totalPeminjaman,
+            'calender'                   => $calender,
             'keuntungan_tefa_today_cash' => $keuntunganTefaCash,
             'keuntungan_teras_today_cash' => $keuntunganTerasCash,
             'keuntungan_tefa_today_qris' => $keuntunganTefaQris,
             'keuntungan_teras_today_qris' => $keuntunganTerasQris,
-            'keuntungan_tefa_monthly' => $keuntunganTefaBulanIni,
-            'keuntungan_teras_monthly' => $keuntunganTerasBulanIni,
-            'keuntungan_per_bulan' => $keuntunganPerBulan
-
+            'keuntungan_tefa_monthly'    => $keuntunganTefaBulanIni,
+            'keuntungan_teras_monthly'   => $keuntunganTerasBulanIni,
+            'keuntungan_per_bulan'       => $keuntunganPerBulan,
         ]);
     }
 }
