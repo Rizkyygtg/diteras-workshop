@@ -3,56 +3,74 @@ name: Test and Deploy to Production
 on:
   push:
     branches: ["release"]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  tests:
+  build:
     runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_DATABASE: laravel_test
-          MYSQL_ROOT_PASSWORD: root
-        ports:
-          - 3306:3306
+
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      - uses: shivammathur/setup-php@15c43e89cdef867065b0213be354c2841860869e
-        with:
-          php-version: "8.2"
       - uses: actions/checkout@v4
-      - name: Copy .env
-        run: php -r "file_exists('.env') || copy('.env.example', '.env');"
-      - name: Install Dependencies
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
-      - name: Generate key
-        run: php artisan key:generate
-      - name: Directory Permissions
-        run: chmod -R 777 storage bootstrap/cache
-      - name: Run Migrations
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_DATABASE: laravel_test
-          DB_USERNAME: root
-          DB_PASSWORD: root
-        run: php artisan migrate
-      - name: Run Tests
-        run: php artisan test
+
+      - name: Create .env.production file from secret
+        run: echo '${{ secrets.ENV_PRODUCTION_FILE }}' > .env.production
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+
+      - name: Build and push Docker image
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          file: Dockerfile.franken.staging
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
 
   deploy:
     runs-on: self-hosted
-    needs: tests
+    needs: build
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Deploy to production
+
+      - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
-            cd /var/www/html/diteras-web
-            git pull origin main
-            php artisan migrate --force
+            set -e
+
+            echo "Pulling latest image..."
+            docker pull ghcr.io/${{ github.repository }}:release
+
+            docker stop diteras || true
+            docker rm diteras || true
+            docker run -d --name diteras -p 8000:8000 --network diteras -v /home/admcdc/diteras/firebase.json:/app/firebase.json -v /home/admcdc/diteras/uploaded:/app/public/uploads --restart unless-stopped --log-driver=loki --log-opt loki-url="${{ secrets.LOKI_URL }}" --log-opt loki-retries=5 --log-opt loki-batch-size=400 ghcr.io/${{ github.repository }}:release
+            docker exec diteras php artisan migrate --force
+
+            echo "Cleaning up old images..."
+            docker image prune -f
+
+            echo "Deployment complete."
