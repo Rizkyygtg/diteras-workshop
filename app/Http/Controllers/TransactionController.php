@@ -22,10 +22,23 @@ class TransactionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
-        $transactions = Transaction::where('status', 'selesai')->orderBy('updated_at', 'desc')->get();
+        $search = $request->input('search');
+        $transactions = Transaction::where('status', 'selesai')
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('id', 'like', '%' . $search . '%')
+                        ->orWhere('customer_name', 'like', '%' . $search . '%')
+                        ->orWhere('total_price_final', 'like', '%' . $search . '%')
+                        ->orWhere('total_pay', 'like', '%' . $search . '%')
+                        ->orWhere('total_return', 'like', '%' . $search . '%')
+                        ->orWhere('kategori', 'like', '%' . $search . '%')
+                        ->orWhere('payment_type', 'like', '%' . $search . '%')
+                        ->orWhere('created_at', 'like', '%' . $search . '%');
+                });
+            })
+            ->orderBy('updated_at', 'desc')->paginate(10);
         $pengaturan = Pengaturan::first();
 
         return view('financials.transaction.index', ['transactions' => $transactions, 'pengaturan' => $pengaturan]);

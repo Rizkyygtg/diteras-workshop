@@ -56,16 +56,26 @@
                         </select>
                     </div>
                     <div class="col-12 col-md-4 mt-2">
-                        <button class="btn btn-outline-success"  type="submit">Proses</button>
+                        <button class="btn btn-outline-success" type="submit">Proses</button>
                     </div>
                 </div>
             </form>
             <!-- Additional content related to "Data Menu" goes here -->
         </div>
         <div class="card">
+            <div class="card-header">
+                {{-- search input --}}
+                <form action="{{ route('transactions.index') }}" method="GET">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="search" placeholder="Search..."
+                            value="{{ request()->input('search') }}">
+                        <button class="btn btn-outline-secondary" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table id="example" class="display">
+                    <table class="display table">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -97,7 +107,9 @@
                                     <td>Rp.{{ number_format($item->total_pay) }}</td>
                                     <td>Rp.{{ number_format($item->total_return) }}</td>
                                     <td><span class="badge bg-label-primary">{{ $item->customer_name }}</span></td>
-                                    <td><span class="badge bg-label-secondary">{{ $item->kategori == 'biasa' ? 'Biasa' : 'Peminjaman' }}</span></td>
+                                    <td><span
+                                            class="badge bg-label-secondary">{{ $item->kategori == 'biasa' ? 'Biasa' : 'Peminjaman' }}</span>
+                                    </td>
                                     <td><span class="badge bg-label-danger">{{ $item->payment_type }}</span></td>
                                     <td>{{ $item->created_at }}</td>
                                     <td>
@@ -108,7 +120,8 @@
                                             </div> --}}
                                             <div class="col-4">
                                                 <button class="btn">
-                                                    <a href="{{ route('transactions.show', ['transaction' => $item->id]) }}">
+                                                    <a
+                                                        href="{{ route('transactions.show', ['transaction' => $item->id]) }}">
                                                         <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
                                                     </a>
                                                 </button>
@@ -141,6 +154,10 @@
                             </tr>
                         </tfoot>
                     </table>
+                </div>
+                {{-- pagination manual --}}
+                <div class="card-footer">
+                    {{ $transactions->links('pagination::bootstrap-5') }}
                 </div>
             </div>
         </div>
