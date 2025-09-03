@@ -79,7 +79,7 @@ class PeminjamanController extends Controller
     public function index()
     {
 
-        $transactions = Transaction::where('status', 'diproses')->where('kategori', 'penyewaan')->latest()->get();
+        $transactions = Transaction::with('peminjaman')->where('status', 'diproses')->where('kategori', 'penyewaan')->latest()->get();
         return view('peminjaman.peminjaman', compact('transactions'));
     }
 
