@@ -254,7 +254,7 @@ class TransactionController extends Controller
                     $detailId = $detailIdByMenu[$menuId];
                     foreach ($catatans as $c) {
                         $catatanRows[] = [
-                            'id'                    => (string) \Illuminate\Support\Str::uuid(),
+                            // 'id'                    => (string) \Illuminate\Support\Str::uuid(),
                             'detail_transaction_id' => $detailId,
                             'catatan'               => (string) Arr::get($c, 'keterangan', ''),
                             'jumlah'                => (int) Arr::get($c, 'jumlah', 0),
