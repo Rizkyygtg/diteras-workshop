@@ -1,0 +1,76 @@
+name: Test and Deploy to Production
+
+on:
+  push:
+    branches: ["release-2"]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env.production file from secret
+        run: echo '${{ secrets.ENV_PRODUCTION_FILE_2 }}' > .env.production
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+
+      - name: Build and push Docker image
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          file: Dockerfile.franken.production
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  deploy:
+    runs-on: self-hosted
+    needs: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST_NCH }}
+          username: ${{ secrets.SSH_USERNAME_NCH }}
+          password: ${{ secrets.SSH_PASSWORD_NCH }}
+          script: |
+            set -e
+
+            echo "Pulling latest image..."
+            docker pull ghcr.io/${{ github.repository }}:release-2
+
+            docker stop diteras || true
+            docker rm diteras || true
+            docker run -d --name diteras --network nch -v /home/jtinova/diteras/firebase.json:/app/firebase.json -v /home/jtinova/diteras/uploaded:/app/public/uploads --restart unless-stopped --log-driver=loki --log-opt loki-url="${{ secrets.LOKI_URL }}" --log-opt loki-retries=5 --log-opt loki-batch-size=400 ghcr.io/${{ github.repository }}:release-2
+            docker exec diteras php artisan migrate --force
+
+            echo "Cleaning up old images..."
+            docker image prune -f
+
+            echo "Deployment complete."
