@@ -32,7 +32,7 @@ class DetailTransaction extends Model
         return $this->belongsTo(Transaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
     }
 
-    public function Menu()
+    public function menu()
     {
         return $this->belongsTo(Menu::class);
     }
@@ -51,5 +51,4 @@ class DetailTransaction extends Model
     {
         return Carbon::parse($value)->format('Y-m-d H:i:s');
     }
-
 }

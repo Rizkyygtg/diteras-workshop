@@ -71,7 +71,14 @@ class TransactionController extends Controller
 
     public function printRecipt($transactionId)
     {
-        $transaction = Transaction::where('id', $transactionId)->with('detailTransaction.menu', 'detailTransaction.detailCatatanMenu', 'peminjaman')->first();
+        $transaction = Transaction::where('id', $transactionId)->with([
+            'detailTransaction' => function ($q) use ($transactionId) {
+                $q->with('menu', 'detailCatatanMenu')->where('transaction_id', $transactionId);
+            },
+            'peminjaman' => function ($q) use ($transactionId) {
+                $q->where('transaction_id', $transactionId);
+            }
+        ])->first();
 
         if (!isset($transaction)) {
             throw new WebException('Transaction with' . $transactionId . " Not found");
@@ -196,7 +203,14 @@ class TransactionController extends Controller
     public function show(string $id)
     {
         //
-        $transaction = Transaction::where('id', $id)->where('status', 'selesai')->with('detailTransaction', 'detailTransaction.menu', 'peminjaman')->first();
+        $transaction = Transaction::where('id', $id)->where('status', 'selesai')->with([
+            'detailTransaction' => function ($q) use ($id) {
+                $q->with('menu')->where('transaction_id', $id);
+            },
+            'peminjaman' => function ($q) use ($id) {
+                $q->where('transaction_id', $id);
+            }
+        ])->first();
 
         return view('financials.transaction.detail', ['transaction' => $transaction]);
     }
