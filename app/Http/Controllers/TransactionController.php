@@ -71,7 +71,7 @@ class TransactionController extends Controller
 
     public function printRecipt($transactionId)
     {
-        $transaction = Transaction::where('id', $transactionId)->with('detailTransaction.menu', 'table', 'waiter', 'detailTransaction.detailCatatanMenu', 'peminjaman')->first();
+        $transaction = Transaction::where('id', $transactionId)->with('detailTransaction.menu', 'detailTransaction.detailCatatanMenu', 'peminjaman')->first();
 
         if (!isset($transaction)) {
             throw new WebException('Transaction with' . $transactionId . " Not found");
