@@ -156,6 +156,7 @@ class TransactionController extends Controller
             $kategoriDiskon,
             $cart,
             $menuQtyMap,
+            $totalPay,
             $menuIds
         ) {
             // 2a) Lock stok untuk validasi (hindari race condition)
@@ -196,7 +197,7 @@ class TransactionController extends Controller
             // Jika bayar langsung, hitung total_pay & total_return di server
             if ($isBayarLangsung) {
                 // Anda bisa ganti logika sesuai bisnis (ambil dari request nominal bayar jika ada)
-                $totalPay           = (int) request('totalPay', $totalPriceFinal);
+                // $totalPay           = (int) request('totalPay', $totalPriceFinal);
                 $trx->total_pay     = $totalPay;
                 $trx->total_return  = max(0, $totalPay - $totalPriceFinal);
             }
