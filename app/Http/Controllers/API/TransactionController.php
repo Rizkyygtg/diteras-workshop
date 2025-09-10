@@ -20,6 +20,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Arr;
+use Illuminate\Validation\ValidationException;
 
 class TransactionController extends Controller
 {
@@ -104,101 +106,179 @@ class TransactionController extends Controller
             throw new BadRequestException('total pembayaran kurang');
         }
 
-        try {
-            DB::beginTransaction();
-            //code...
-            $transaction = new Transaction;
-            $transaction->id = $idTr;
+        $cart = $request->input('cart', []);
+        if (empty($cart)) {
+            throw ValidationException::withMessages(['cart' => 'Keranjang kosong.']);
+        }
 
-            $transaction->total_price_final = $request->total_price;
+        // Normalisasi angka (pastikan integer/float)
+        $totalHargaSebelumDiskon = (int) $request->input('total_harga_sebelum_diskon', 0);
+        $biayaLayanan            = (int) $request->input('biaya_layanan', 0);
+        $biayaBungkus            = (int) $request->input('biaya_bungkus', 0);
+        $totalPriceFinal         = (int) $request->input('total_price', 0);
+        $paymentType             = $request->input('payment_type'); // 'cash' / 'qris' / dll
+        $pembayaran              = $request->input('pembayaran');   // 'bayar_langsung' | lainnya
+        $isBayarLangsung         = $pembayaran === 'bayar_langsung';
+        $namaCustomer            = (string) $request->input('customer', null);
+        $noMeja                  = (string) $request->input('nomeja', null);
+        $nominalDiskon           = trim((string) $request->input('nominalDiskon', ''));
+        $kategoriDiskon          = (string) $request->input('kategoriDiskon', null); // 'persen' / 'nominal'
+        // $idTr                    = (string) $request->input('idTr'); // asumsi dikirim, atau generate di sini
 
-            $transaction->total_price = $request->total_harga_sebelum_diskon - $request->biaya_layanan - $request->biaya_bungkus;
-            $transaction->biaya_takeaway = $request->biaya_bungkus;
+        // Hitung ulang di server untuk mencegah manipulasi:
+        // total_price = total_harga_sebelum_diskon - biaya_layanan - biaya_bungkus (sesuai kode lama)
+        $totalPrice = max(0, $totalHargaSebelumDiskon - $biayaLayanan - $biayaBungkus);
 
-            if ($request->pembayaran == "bayar_langsung") {
-                $transaction->bayar_nanti = "tidak";
-                $transaction->total_pay = $totalPay;
-                $transaction->total_return = $totalPay - $totalPrice;
-            } else {
-                $transaction->bayar_nanti = "ya";
+        // Siapkan array menu_id => qty untuk validasi stok & update stok
+        $menuQtyMap = [];
+        foreach ($cart as $item) {
+            $menuId = Arr::get($item, 'id');
+            $qty    = (int) Arr::get($item, 'qty', 0);
+            if (!$menuId || $qty <= 0) {
+                throw ValidationException::withMessages(['cart' => 'Item keranjang tidak valid.']);
+            }
+            $menuQtyMap[$menuId] = ($menuQtyMap[$menuId] ?? 0) + $qty;
+        }
+        $menuIds = array_keys($menuQtyMap);
+
+        // --- 2) Transaksi database atomic ---
+        $transaction = DB::transaction(function () use (
+            $idTr,
+            $isBayarLangsung,
+            $paymentType,
+            $namaCustomer,
+            $noMeja,
+            $biayaLayanan,
+            $biayaBungkus,
+            $totalPrice,
+            $totalPriceFinal,
+            $nominalDiskon,
+            $kategoriDiskon,
+            $cart,
+            $menuQtyMap,
+            $menuIds
+        ) {
+            // 2a) Lock stok untuk validasi (hindari race condition)
+            $menus = Menu::whereIn('id', $menuIds)
+                ->lockForUpdate()
+                ->get(['id', 'stock']);
+
+            // Pastikan semua menu ditemukan
+            if (count($menus) !== count($menuIds)) {
+                throw ValidationException::withMessages(['cart' => 'Ada item menu yang tidak ditemukan.']);
             }
 
-            $transaction->nomeja = $request->nomeja;
-
-            $transaction->biaya_layanan = $request->biaya_layanan;
-
-            $transaction->customer_name = $request->customer;
-            $transaction->payment_type = $request->input('payment_type');
-            $transaction->tipe_pesanan = 'ditempat';
-
-            $transaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
-            $transaction->save();
-
-            if ($request->pembayaran == 'bayar_langsung') {
-                
-                if ($request->input('nominalDiskon') != '') {
-                    $diskon = new DiscountTransaction;
-                    $diskon->transaction_id = $transaction->id;
-                    $diskon->amount = $request->input('nominalDiskon');
-                    $diskon->type = $request->input('kategoriDiskon') == 'persen' ? 'percent' : 'nominal';
-                    $diskon->save();
+            // Validasi stok cukup
+            foreach ($menus as $m) {
+                $need = $menuQtyMap[$m->id];
+                if ($m->stock < $need) {
+                    throw ValidationException::withMessages([
+                        'cart' => "Stok menu #{$m->id} tidak mencukupi. Tersisa {$m->stock}, butuh {$need}."
+                    ]);
                 }
             }
 
+            // 2b) Buat Transaction
+            /** @var Transaction $trx */
+            $trx = new Transaction;
+            $trx->id                = $idTr;                // atau Str::uuid()
+            $trx->total_price_final = $totalPriceFinal;
+            $trx->total_price       = $totalPrice;
+            $trx->biaya_takeaway    = $biayaBungkus;
+            $trx->biaya_layanan     = $biayaLayanan;
+            $trx->customer_name     = $namaCustomer;
+            $trx->payment_type      = $paymentType;
+            $trx->tipe_pesanan      = 'ditempat';
+            $trx->nomeja            = $noMeja;
+            $trx->status            = $isBayarLangsung ? 'selesai' : 'diproses';
+            $trx->bayar_nanti       = $isBayarLangsung ? 'tidak' : 'ya';
 
-            // ubah status no meja
-            // $nomeja = NoMeja::find($request->input('table_id'));
+            // Jika bayar langsung, hitung total_pay & total_return di server
+            if ($isBayarLangsung) {
+                // Anda bisa ganti logika sesuai bisnis (ambil dari request nominal bayar jika ada)
+                $totalPay           = (int) request('totalPay', $totalPriceFinal);
+                $trx->total_pay     = $totalPay;
+                $trx->total_return  = max(0, $totalPay - $totalPriceFinal);
+            }
 
-            foreach ($request->input('cart') as $key => $value) {
-                $detailTransaction = new DetailTransaction;
-                $detailTransaction->transaction_id = $transaction->id;
-                $detailTransaction->menu_id = $value['id'];
-                $detailTransaction->qty = $value['qty'];
-                $detailTransaction->sub_total = $value['sub_total'];
-                $detailTransaction->status = $request->pembayaran == 'bayar_langsung' ? 'selesai' : 'diproses';
-                // $detailTransaction->is_canceled = false;
-                $detailTransaction->save();
+            $trx->save();
 
-                if ($detailTransaction) {
-                    $menu = Menu::find($value['id']);
-                    $menu->stock = $menu->stock - $value['qty'];
-                    $menu->save();
-                }
+            // 2c) Simpan diskon (jika ada) – single insert
+            if ($isBayarLangsung && $nominalDiskon !== '') {
+                DiscountTransaction::create([
+                    'transaction_id' => $trx->id,
+                    'amount'         => (int) $nominalDiskon,
+                    'type'           => ($kategoriDiskon === 'persen') ? 'percent' : 'nominal',
+                ]);
+            }
 
-                if (isset($value['catatan'])) {
-                    foreach ($value['catatan'] as $ke => $val) {
-                        $detailCatatan = new DetailCatatanMenu;
-                        $detailCatatan->detail_transaction_id = $detailTransaction->id;
-                        $detailCatatan->catatan = $val['keterangan'];
-                        $detailCatatan->jumlah = $val['jumlah'];
+            // 2d) Build bulk insert untuk DetailTransaction
+            $now = now();
+            $statusDetail = $isBayarLangsung ? 'selesai' : 'diproses';
 
-                        $detailCatatan->save();
+            $detailRows = [];
+            $detailIndexByMenu = []; // untuk mapping menu_id => [index2detailRow]
+            foreach ($cart as $item) {
+                $detailRows[] = [
+                    'id'               => (string) \Illuminate\Support\Str::uuid(),
+                    'transaction_id'   => $trx->id,
+                    'menu_id'          => Arr::get($item, 'id'),
+                    'qty'              => (int) Arr::get($item, 'qty', 0),
+                    'sub_total'        => (int) Arr::get($item, 'sub_total', 0),
+                    'status'           => $statusDetail,
+                    'created_at'       => $now,
+                    'updated_at'       => $now,
+                ];
+                $detailIndexByMenu[Arr::get($item, 'id')] = array_key_last($detailRows);
+            }
+
+            // Bulk insert detail
+            DetailTransaction::insert($detailRows);
+
+            // Ambil kembali detail yang baru diinsert untuk dapatkan id (dengan selector unik)
+            $details = DetailTransaction::where('transaction_id', $trx->id)
+                ->get(['id', 'menu_id']);
+
+            // Buat map menu_id => detail_id
+            $detailIdByMenu = [];
+            foreach ($details as $d) {
+                $detailIdByMenu[$d->menu_id] = $d->id;
+            }
+
+            // 2e) Bulk insert catatan (jika ada)
+            $catatanRows = [];
+            foreach ($cart as $item) {
+                $menuId   = Arr::get($item, 'id');
+                $catatans = Arr::get($item, 'catatan', []);
+                if (!empty($catatans) && isset($detailIdByMenu[$menuId])) {
+                    $detailId = $detailIdByMenu[$menuId];
+                    foreach ($catatans as $c) {
+                        $catatanRows[] = [
+                            'id'                    => (string) \Illuminate\Support\Str::uuid(),
+                            'detail_transaction_id' => $detailId,
+                            'catatan'               => (string) Arr::get($c, 'keterangan', ''),
+                            'jumlah'                => (int) Arr::get($c, 'jumlah', 0),
+                            'created_at'            => $now,
+                            'updated_at'            => $now,
+                        ];
                     }
                 }
             }
+            if (!empty($catatanRows)) {
+                DetailCatatanMenu::insert($catatanRows);
+            }
 
+            // 2f) Update stok secara efisien (one loop, pakai decrement aman)
+            // Karena sudah lockForUpdate & validasi stok, cukup lakukan decrement
+            foreach ($menuQtyMap as $menuId => $qty) {
+                Menu::where('id', $menuId)->decrement('stock', $qty);
+            }
 
-            $updateData = Transaction::where('id', $transaction->id)
-                ->with(['detailTransaction.menu', 'gedung'])
-                ->orderBy('created_at', 'desc')
-                ->where('kategori', 'biasa')
-                ->first();
+            return $trx;
+        });
 
-            DB::commit();
-
-
-            // try {
-            //     event(new DapurEvent($updateData));
-            // } catch (\Throwable $th) {
-            //     //throw $th;
-            // }
-
-            return Helper::successResponse($transaction, 'success pay', 200, true);
-        } catch (\Throwable $th) {
-            DB::rollBack();
-            //throw $th;
-            throw new BadRequestException($th->getMessage());
-        }
+        // --- 3) Return response ringkas (tanpa eager load berat yang tidak dipakai) ---
+        return Helper::successResponse($transaction, 'success pay', 200, true);
     }
 
 
