@@ -67,7 +67,7 @@ jobs:
 
             docker stop diteras || true
             docker rm diteras || true
-            docker run -d --name diteras --network nch -v /home/jtinova/diteras/firebase.json:/app/firebase.json -v /home/jtinova/diteras/uploaded:/app/public/uploads --restart unless-stopped --log-driver=loki --log-opt loki-url="${{ secrets.LOKI_URL }}" --log-opt loki-retries=5 --log-opt loki-batch-size=400 ghcr.io/${{ github.repository }}:release-2
+            docker run -d --name diteras --network nch -v /home/jtinova/diteras/firebase.json:/app/firebase.json -v /home/jtinova/diteras/uploaded:/app/public/uploads --restart unless-stopped ghcr.io/${{ github.repository }}:release-2
             docker exec diteras php artisan migrate --force
 
             echo "Cleaning up old images..."
