@@ -172,7 +172,7 @@ class TransactionController extends Controller
         if ($paymentType !== 'all') {
             $transactions->where('payment_type', $paymentType);
         }
-        $transactions = $transactions->latest()->get();
+        $transactions = $transactions->latest()->paginate(10);
         $fromDate = $from->format('Y-m-d');
         $toDate = $to->format('Y-m-d');
 
