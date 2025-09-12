@@ -34,7 +34,7 @@
             <!-- Additional content related to "Data Menu" goes here -->
         </div>
         <div class="card px-2 py-2 mb-4">
-            <form action="{{ route('filter-date') }}" method="post">
+            <form action="{{ route('transactions.index') }}" method="get">
                 @csrf
                 <div class="row align-items-center">
                     <div class="col-12 col-md-4">
@@ -54,7 +54,7 @@
                         </select>
                     </div>
                     <div class="col-12 col-md-4 mt-2">
-                        <button class="btn btn-outline-success"  type="submit">Proses</button>
+                        <button class="btn btn-outline-success" type="submit">Proses</button>
                     </div>
                 </div>
             </form>

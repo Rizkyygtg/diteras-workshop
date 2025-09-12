@@ -55,7 +55,7 @@ Route::prefix("admin")->middleware('auth')->group(function () {
         Route::get("kasir", [TransactionController::class, 'kasir'])->name('kasir');
         Route::get("/struk/{transactionId}", [TransactionController::class, "printRecipt"])->name('receipt');
         Route::post("/transactions/remind", [TransactionController::class, "remind"])->name('remind');
-        Route::post("/transactions/filter-date", [TransactionController::class, "filterByDate"])->name('filter-date');
+        Route::get("/transactions/filter-date", [TransactionController::class, "filterByDate"])->name('filter-date');
         Route::get("/reports", [ReportController::class, "index"])->name('reports.index');
 
         Route::get('/grafik', [GrafikController::class, 'index'])->name('grafik.index');
@@ -72,7 +72,7 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
         Route::post('/dapur/proses/belum-bayar', [DapurController::class, 'selesaikanPesananBelumBayar'])->name('dapur.proses.belum_bayar');
 
-        
+
 
 
         Route::get('/konfirmasi-pesanan', [KonfirmasiPesananController::class, 'index'])->name('konfirmasi-pesanan');
@@ -101,7 +101,6 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
             Route::post('/proses', [PeminjamanController::class, 'proses'])->name('peminjaman.proses');
         });
-
     });
 });
 

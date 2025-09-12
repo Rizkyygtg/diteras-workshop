@@ -25,7 +25,11 @@ class TransactionController extends Controller
     public function index(Request $request)
     {
         $search = $request->input('search');
-        $transactions = Transaction::where('status', 'selesai')
+        $from = $request->input('from') ? Carbon::parse($request->input('from'))->startOfDay() : null;
+        $to = $request->input('to') ? Carbon::parse($request->input('to'))->endOfDay() : null;
+        $paymentType = $request->input('payment_type');
+        // Build the base query
+        $transactionsQuery = Transaction::where('status', 'selesai')
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('id', 'like', '%' . $search . '%')
@@ -38,10 +42,32 @@ class TransactionController extends Controller
                         ->orWhere('created_at', 'like', '%' . $search . '%');
                 });
             })
-            ->orderBy('updated_at', 'desc')->paginate(10);
+            ->when($from && $to, function ($query) use ($from, $to) {
+                $query->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to)
+                    ->where('status', 'selesai');
+            })
+            ->when($paymentType && $paymentType != 'all', function ($query) use ($paymentType) {
+                $query->where('payment_type', $paymentType)
+                    ->where('status', 'selesai');
+            });
+
+        // Get the sum before pagination
+        $totalPriceFinalSum = $transactionsQuery->sum('total_price_final');
+        $totalBiayaLayananSum = $transactionsQuery->sum('biaya_layanan');
+
+        // Paginate the results
+        $transactions = $transactionsQuery->orderBy('updated_at', 'desc')->paginate(10);
+
         $pengaturan = Pengaturan::first();
 
-        return view('financials.transaction.index', ['transactions' => $transactions, 'pengaturan' => $pengaturan]);
+        return view('financials.transaction.index', [
+            'transactions' => $transactions,
+            'pengaturan' => $pengaturan,
+            'paymentType' => $paymentType,
+            'totalPriceFinalSum' => $totalPriceFinalSum,
+            'totalBiayaLayananSum' => $totalBiayaLayananSum
+        ]);
     }
 
     public function kasir()
@@ -210,7 +236,7 @@ class TransactionController extends Controller
             'peminjaman' => function ($q) use ($id) {
                 $q->where('transaction_id', $id);
             }
-        ])->first();
+        ])->firstOrFail();
 
         return view('financials.transaction.detail', ['transaction' => $transaction]);
     }

@@ -36,23 +36,25 @@
         </div>
 
         <div class="card px-2 py-2 mb-4">
-            <form action="{{ route('filter-date') }}" method="post">
-                @csrf
+            <form action="{{ route('transactions.index') }}" method="get">
                 <div class="row align-items-center">
                     <div class="col-12 col-md-4">
                         <label for="">Dari</label>
-                        <input type="date" class="form-control" name="from">
+                        <input type="date" class="form-control" name="from" value="{{ request()->input('from') }}">
                     </div>
                     <div class="col-12 col-md-4">
                         <label for="">Sampai</label>
-                        <input type="date" class="form-control" name="to">
+                        <input type="date" class="form-control" name="to" value="{{ request()->input('to') }}">
                     </div>
                     <div class="col-12 col-md-4">
                         <label for="">Metode</label>
                         <select name="payment_type" id="" class="form-control">
-                            <option value="all">Semua</option>
-                            <option value="cash">CASH</option>
-                            <option value="qris">QRIS</option>
+                            <option value="all" {{ request()->input('payment_type') == 'all' ? 'selected' : '' }}>SEMUA
+                            </option>
+                            <option value="cash" {{ request()->input('payment_type') == 'cash' ? 'selected' : '' }}>CASH
+                            </option>
+                            <option value="qris" {{ request()->input('payment_type') == 'qris' ? 'selected' : '' }}>QRIS
+                            </option>
                         </select>
                     </div>
                     <div class="col-12 col-md-4 mt-2">
@@ -90,16 +92,16 @@
                                 <th>Aksi</th>
                             </tr>
                         </thead>
-                        @php
+                        {{-- @php
                             $totalPriceAll = 0;
                             $keuntungan = 0;
-                        @endphp
+                        @endphp --}}
                         <tbody>
                             @foreach ($transactions as $item)
-                                @php
+                                {{-- @php
                                     $totalPriceAll += $item->total_price_final;
                                     $keuntungan += $item->biaya_layanan;
-                                @endphp
+                                @endphp --}}
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $item->id }}</td>
@@ -134,11 +136,11 @@
                         <tfoot>
                             <tr>
                                 <td colspan="9" style="text-align: right;">Total Keseluruhan Harga : </td>
-                                <td>Rp.{{ number_format($totalPriceAll) }}</td>
+                                <td>Rp.{{ number_format($totalPriceFinalSum) }}</td>
                             </tr>
                             <tr>
                                 <td colspan="9" style="text-align: right;">Biaya Layanan : </td>
-                                <td>Rp.{{ number_format($keuntungan) }}</td>
+                                <td>Rp.{{ number_format($totalBiayaLayananSum) }}</td>
                             </tr>
                             <tr>
                                 <th>No</th>
@@ -157,7 +159,7 @@
                 </div>
                 {{-- pagination manual --}}
                 <div class="card-footer">
-                    {{ $transactions->links('pagination::bootstrap-5') }}
+                    {{ $transactions->withQueryString()->links('pagination::bootstrap-5') }}
                 </div>
             </div>
         </div>
