@@ -129,6 +129,26 @@ class DapurController extends Controller
         return redirect()->route('dapur');
     }
 
+    public function destroy(Request $request)
+{
+    try {
+        $transaction = Transaction::with(['detailTransaction'])->findOrFail($request->id);
+        
+        // Delete detail transactions first
+        DetailTransaction::where('transaction_id', $transaction->id)->delete();
+        
+        // Delete discount transaction if exists
+        DiscountTransaction::where('transaction_id', $transaction->id)->delete();
+        
+        // Delete the transaction
+        $transaction->delete();
+        
+        return redirect()->back()->with('success', 'Transaksi berhasil dihapus');
+    } catch (\Exception $e) {
+        return redirect()->back()->with('error', 'Gagal menghapus transaksi: ' . $e->getMessage());
+    }
+}
+
     public function selesaikanPesananBelumBayar(Request $request)
     {
         $transaction = Transaction::with(['customer', 'kurir', 'discount_transaction'])->findOrFail($request->id);

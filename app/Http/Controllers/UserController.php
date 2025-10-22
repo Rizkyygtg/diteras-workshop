@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exceptions\WebException;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -89,42 +90,67 @@ class UserController extends Controller
         //
         $image = $request->file('profile_picture');
         $folderPath = "dikasir/images/users";
+        
         try {
             //code...
             $user = User::findOrFail($id);
+            
+            // Validasi dasar
+            $rules = [
+                'name' => 'required',
+                'email' => 'required|email',
+                'role' => 'required',
+            ];
+            
+            // Tambah validasi untuk gambar jika ada
             if (isset($image)) {
-                $this->validate($request, [
-                    'name' => 'required',
-                    'email' => 'required|email',
-                    'role' => 'required',
-                    'profile_picture' => 'required|file|max:2048',
-                ]);
+                $rules['profile_picture'] = 'required|file|max:2048';
+            }
+            
+            // Tambah validasi untuk password jika diisi
+            if ($request->filled('new_password')) {
+                $rules['new_password'] = 'required|min:6';
+                $rules['confirm_password'] = 'required|same:new_password';
+            }
+            
+            $this->validate($request, $rules, [
+                'new_password.min' => 'Password minimal 6 karakter',
+                'confirm_password.same' => 'Konfirmasi password tidak cocok'
+            ]);
+            
+            $data = $request->all();
+            
+            // Handle gambar jika ada
+            if (isset($image)) {
                 $pictureOldName = $user->profile_picture;
                 $oldPicturePath = 'dikasir/images/users/' . $pictureOldName;
                 $imageName = uniqid() . '.' . $image->getClientOriginalExtension();
 
                 // Pindahkan file gambar ke folder yang ditentukan
                 $image->move(public_path($folderPath), $imageName);
-                $data = $request->all();
                 unset($data['profile_picture']);
                 $data['profile_picture'] = $imageName;
 
                 if (file_exists(public_path($oldPicturePath)) && $pictureOldName != 'default.png') {
                     unlink(public_path($oldPicturePath));
                 }
-                $user->update($data);
-                return redirect('admin/users')->with('success', 'berhasil memperbarui user');
             } else {
-                $this->validate($request, [
-                    'name' => 'required',
-                    'email' => 'required|email',
-                    'role' => 'required',
-                ]);
-                $data = $request->all();
-                unset($data['picture']);
-                $user->update($data);
-                return redirect('admin/users')->with('success', 'berhasil memperbarui menu');
+                unset($data['profile_picture']);
             }
+            
+            // Handle password jika diisi
+            if ($request->filled('new_password')) {
+                $data['password'] = bcrypt($request->new_password);
+            }
+            
+            // Hapus field yang tidak perlu
+            unset($data['new_password']);
+            unset($data['confirm_password']);
+            unset($data['picture']);
+            
+            $user->update($data);
+            return redirect('admin/users')->with('success', 'berhasil memperbarui user');
+            
         } catch (\Throwable $th) {
             //throw $th;
             throw new WebException($th->getMessage());

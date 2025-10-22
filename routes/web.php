@@ -60,11 +60,13 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
         Route::get('/grafik', [GrafikController::class, 'index'])->name('grafik.index');
         Route::post("/grafik", [GrafikController::class, "filterByDate"])->name('grafik.filter');
+        Route::post('users/{user}/change-password', [UserController::class, 'changePassword'])->name('users.change-password');
 
 
         Route::post("/reports/filter-date", [ReportController::class, "filterByDate"])->name('reports.filter');
 
         Route::get('/dapur', [DapurController::class, 'index'])->name('dapur');
+        Route::post('/dapur/delete', [DapurController::class, 'destroy'])->name('dapur.delete');
         Route::get('/peminjaman/dapur', [DapurController::class, 'index_penyewaan'])->name('dapur.penyewaan');
         Route::get('/dapur/{transaction}', [DapurController::class, 'detail'])->name('dapur.show');
         Route::post('/dapur/detail/proses', [DapurController::class, 'prosesMenu'])->name('dapur.proses.menu');
