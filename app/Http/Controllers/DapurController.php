@@ -15,7 +15,7 @@ class DapurController extends Controller
     {
 
         $transactions = Transaction::where('status', 'diproses')
-            ->with(['detailTransaction.menu', 'gedung'])
+            ->with(['gedung'])
             ->orderBy('created_at', 'desc')
             ->where('kategori', 'biasa')
             ->where('bayar_nanti', 'ya')
@@ -42,7 +42,11 @@ class DapurController extends Controller
     public function detail($transaction)
     {
         $transaction = Transaction::where('id', $transaction)
-            ->with('detailTransaction.menu')
+            ->with([
+                'detailTransaction' => function ($query) use ($transaction) {
+                    $query->with('menu')->where('transaction_id', $transaction);
+                }
+            ])
             ->first();
 
         return view('dapur.detail', [
@@ -72,8 +76,6 @@ class DapurController extends Controller
             $transaction->total_price_final = $transaction->total_price + $transaction->biaya_layanan + $transaction->biaya_takeaway + $transaction->biaya_kurir;
 
             $transaction->save();
-
-            
         } else {
 
             $detail->status = 'selesai';
