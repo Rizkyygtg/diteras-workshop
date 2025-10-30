@@ -32,8 +32,10 @@
                                 </p>
                             </div>
                             <div class="d-flex flex-wrap gap-2 mt-4">
-                                <a href="{{ route('receipt', ['transactionId' => $transaction->id]) }}" target="_blank"
-                                    class="btn btn-sm btn-outline-primary">Cetak Ulang Struk</a>
+                                @if ($transaction->status !== 'diproses')
+                                    <a href="{{ route('receipt', ['transactionId' => $transaction->id]) }}" target="_blank"
+                                        class="btn btn-sm btn-outline-primary">Cetak Ulang Struk</a>
+                                @endif
                                 <form id="selesaikanPesanan" action="{{ route('dapur.proses') }}" method="post">
                                     @csrf
                                     <input type="text" name="id" value="{{ $transaction->id }}" hidden>
