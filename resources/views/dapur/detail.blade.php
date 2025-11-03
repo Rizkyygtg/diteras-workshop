@@ -94,23 +94,30 @@
                                             class="badge bg-label-success text-black">Rp.{{ number_format($item->sub_total) }}</span>
                                     </td>
                                     <td><span class="badge bg-label-info text-black">{{ $item->status }}</span></td>
-                                    <td class="">
-                                        @if ($item->status == 'diproses')
-                                            <form id="selesaikanItem" action="{{ route('dapur.proses.menu') }}"
-                                                method="post">
-                                                @csrf
-                                                <input type="text" name="id" value="{{ $item->id }}" hidden>
-                                                <div class="d-flex gap-2">
-                                                    <button name="selesaikan"
-                                                        class="btn btn-sm btn-outline-success">Selesaikan</button>
-                                                    <button name="cancel"
-                                                        class="btn btn-sm btn-outline-danger">Cancel</button>
-                                                </div>
-                                            </form>
-                                        @else
+                                    @if (Auth::user()->role == 'admin')
+                                        <td class="">
+                                            @if ($item->status == 'diproses')
+                                                <form id="selesaikanItem" action="{{ route('dapur.proses.menu') }}"
+                                                    method="post">
+                                                    @csrf
+                                                    <input type="text" name="id" value="{{ $item->id }}"
+                                                        hidden>
+                                                    <div class="d-flex gap-2">
+                                                        <button name="selesaikan"
+                                                            class="btn btn-sm btn-outline-success">Selesaikan</button>
+                                                        <button name="cancel"
+                                                            class="btn btn-sm btn-outline-danger">Cancel</button>
+                                                    </div>
+                                                </form>
+                                            @else
+                                                -
+                                            @endif
+                                        </td>
+                                    @else
+                                        <td>
                                             -
-                                        @endif
-                                    </td>
+                                        </td>
+                                    @endif
                                 </tr>
                             @endforeach
                         </tbody>

@@ -18,14 +18,14 @@
 @section('content')
     <div class="container">
         {{-- Alert Messages --}}
-        @if(session('success'))
+        @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
 
-        @if(session('error'))
+        @if (session('error'))
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 {{ session('error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -74,12 +74,13 @@
                                     </td>
                                     <td>
                                         <div class="d-flex gap-1 justify-content-center">
-                                            <button class="btn btn-sm" data-bs-toggle="modal" 
-                                                    data-bs-target="#delete-transaction" 
-                                                    data-id="{{ $item->id }}"
+                                            @if (Auth::user()->role === 'admin')
+                                                <button class="btn btn-sm" data-bs-toggle="modal"
+                                                    data-bs-target="#delete-transaction" data-id="{{ $item->id }}"
                                                     data-customer="{{ $item->customer_name }}">
-                                                <i class="bx bxs-trash text-danger" title="Hapus"></i>
-                                            </button>
+                                                    <i class="bx bxs-trash text-danger" title="Hapus"></i>
+                                                </button>
+                                            @endif
                                             <button class="btn btn-sm">
                                                 <a href="{{ route('dapur.show', ['transaction' => $item->id]) }}">
                                                     <i class="bx bxs-info-circle text-info" title="Detail Pesanan"></i>
@@ -192,7 +193,8 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">Export EXCEL</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
                         </div>
                         <form action="{{ route('transactions.export-excel') }}" method="post">
                             @csrf
@@ -229,7 +231,7 @@
                 var button = $(event.relatedTarget);
                 var transactionId = button.data('id');
                 var customerName = button.data('customer');
-                
+
                 $('#transactionIdToDelete').val(transactionId);
                 $('#customerName').text(customerName);
                 $('#transactionCode').text(transactionId);
@@ -262,8 +264,8 @@
                         </td>
                         <td>
                             <div class="d-flex gap-1 justify-content-center">
-                                <button class="btn btn-sm" data-bs-toggle="modal" 
-                                        data-bs-target="#delete-transaction" 
+                                <button class="btn btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#delete-transaction"
                                         data-id="${data.data.id}"
                                         data-customer="${data.data.customer_name}">
                                     <i class="bx bxs-trash text-danger" title="Hapus"></i>

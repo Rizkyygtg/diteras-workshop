@@ -92,7 +92,8 @@
                                 <label for="">Nama Customer</label>
                             </div>
                             <div class="col">
-                                <input for="" id="nama-customer" value="" class="form-control"></input>
+                                <input for="" id="nama-customer" value="" class="form-control"
+                                    autocomplete="off"></input>
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -100,7 +101,8 @@
                                 <label for="">Total Harga</label>
                             </div>
                             <div class="col">
-                                <input for="" id="total-harga" value="0" disabled class="form-control"></input>
+                                <input for="" id="total-harga" value="0" disabled class="form-control"
+                                    autocomplete="off"></input>
                             </div>
                         </div>
                         <div id="divTotalBayar" class="row mt-2">
@@ -109,7 +111,7 @@
                             </div>
                             <div class="col">
                                 <input for="" oninput="formatInputRupiah()" id="total-bayar" placeholder="0"
-                                    class="form-control"></input>
+                                    autocomplete="off" class="form-control"></input>
                             </div>
                         </div>
 
@@ -132,7 +134,7 @@
                             </div>
                             <div class="col">
                                 <input for="" type="number" value="" id="nomeja" name="nomeja"
-                                    class="form-control"></input>
+                                    autocomplete="off" class="form-control"></input>
                             </div>
                         </div>
                         {{-- <div class="row mt-2">
@@ -155,7 +157,7 @@
                         <div id="divPembayaran" class="mt-2">
                             <label for="">Pembayaran</label>
                             <select onchange="onChangePembayaran(this)" name="" id="pembayaran"
-                                class="form-control">
+                                autocomplete="off" class="form-control">
                                 <option value="bayar_langsung">Langsung Bayar</option>
                                 <option value="bayar_nanti">Bayar Nanti</option>
                             </select>
@@ -513,7 +515,7 @@
             formatInputRupiah();
         }
 
-        // tambah tombol untuk tambah 50000  
+        // tambah tombol untuk tambah 50000
         function tambahSeribu() {
             var input = document.getElementById('total-bayar');
             var currentValue = input.value.replace(/,/g, '');
@@ -1148,7 +1150,10 @@
                                         timer: 2000,
                                         allowOutsideClick: false
                                     }).then(function() {
-                                        window.open("/admin/struk/" + data.data.id);
+                                        if (document.getElementById('pembayaran').value !==
+                                            'bayar_nanti') {
+                                            window.open("/admin/struk/" + data.data.id);
+                                        }
                                         location.reload();
                                     });
                                 } else {
