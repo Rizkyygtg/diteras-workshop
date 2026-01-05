@@ -131,7 +131,15 @@
                     <div data-i18n="Basic">Transaksi</div>
                 </a>
             </li>
-            
+
+            {{-- nota --}}
+            <li class="menu-item {{ Request::is('admin/nota') ? 'active' : '' }}">
+                <a href="{{ route('nota.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-file"></i>
+                    <div data-i18n="Basic">Nota</div>
+                </a>
+            </li>
+
             <li class="menu-item {{ Request::is('admin/reports') ? 'active' : '' }}">
                 <a href="{{ route('reports.index') }}" class="menu-link">
                     <i class="menu-icon tf-icons bx bx-dots-vertical"></i>

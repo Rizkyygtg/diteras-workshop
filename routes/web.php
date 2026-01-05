@@ -9,6 +9,7 @@ use App\Http\Controllers\GedungController;
 use App\Http\Controllers\GrafikController;
 use App\Http\Controllers\KonfirmasiPesananController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\NotaController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\RawMaterialController;
@@ -74,7 +75,12 @@ Route::prefix("admin")->middleware('auth')->group(function () {
 
         Route::post('/dapur/proses/belum-bayar', [DapurController::class, 'selesaikanPesananBelumBayar'])->name('dapur.proses.belum_bayar');
 
-
+        Route::prefix('nota')->group(function () {
+            Route::get('/', [NotaController::class, 'index'])->name('nota.index');
+            Route::post('/store', [NotaController::class, 'store'])->name('nota.store');
+            Route::post('/update/{id}', [NotaController::class, 'update'])->name('nota.update');
+            Route::delete('/delete/{id}', [NotaController::class, 'destroy'])->name('nota.destroy');
+        });
 
 
         Route::get('/konfirmasi-pesanan', [KonfirmasiPesananController::class, 'index'])->name('konfirmasi-pesanan');
