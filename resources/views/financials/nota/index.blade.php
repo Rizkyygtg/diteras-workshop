@@ -44,7 +44,7 @@
                             @foreach ($notas as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->created_at->format('d M Y') }}</td>
+                                    <td>{{ $item->date->format('d M Y') }}</td>
                                     <td>{{ $item->title }}</td>
                                     <td>{{ number_format($item->total) }}</td>
                                     <td>
@@ -86,6 +86,10 @@
                         <div class="mb-3">
                             <label for="title" class="form-label">Judul</label>
                             <input type="text" class="form-control" id="title" name="title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="date" class="form-label">Tanggal</label>
+                            <input type="date" class="form-control" id="date" name="date" required>
                         </div>
                         <div class="mb-3">
                             <label for="total" class="form-label">Total</label>

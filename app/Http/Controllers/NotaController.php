@@ -17,7 +17,7 @@ class NotaController extends Controller
                     ->orWhere('content', 'like', "%{$search}%");
             })
             ->when($date, function ($query, $date) {
-                return $query->whereDate('created_at', $date);
+                return $query->whereDate('date', $date);
             })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
@@ -30,6 +30,7 @@ class NotaController extends Controller
         $this->validate($request, [
             'title' => 'required|string|max:255',
             'content' => 'nullable|string',
+            'date' => 'required|date',
             'total' => 'required|integer',
             'file' => 'nullable|file|max:10240', // Max size in kilobytes (10 MB = 10240 KB)
         ]);
@@ -46,6 +47,7 @@ class NotaController extends Controller
         Nota::create([
             'title' => $request->input('title'),
             'content' => $request->input('content'),
+            'date' => $request->input('date'),
             'total' => $request->input('total'),
             'file_path' => $filePath,
         ]);
@@ -58,6 +60,7 @@ class NotaController extends Controller
         $this->validate($request, [
             'title' => 'required|string|max:255',
             'content' => 'nullable|string',
+            'date' => 'required|date',
             'total' => 'required|integer',
             'file' => 'nullable|file|max:10240', // Max size in kilobytes (10 MB = 10240 KB)
         ]);
@@ -82,6 +85,7 @@ class NotaController extends Controller
 
         $nota->title = $request->input('title');
         $nota->content = $request->input('content');
+        $nota->date = $request->input('date');
         $nota->total = $request->input('total');
         $nota->save();
 

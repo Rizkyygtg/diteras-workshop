@@ -13,6 +13,7 @@ class Nota extends Model
     protected $fillable = [
         'title',
         'content',
+        'date',
         'total',
         'file_path',
     ];
