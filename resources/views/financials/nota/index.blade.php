@@ -44,7 +44,7 @@
                             @foreach ($notas as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->date->format('d M Y') }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($item->date)->format('d M Y') }}</td>
                                     <td>{{ $item->title }}</td>
                                     <td>{{ number_format($item->total) }}</td>
                                     <td>
