@@ -3,236 +3,251 @@
     Laporan Grafik
 @endsection
 
-
 @section('style')
     <style>
-        table tbody tr td {
-            text-align: center
+        @font-face {
+            font-family: 'Calibri';
+            src: local('Calibri');
+        }
+
+        .card-custom {
+            border: 1px solid #e3e6f0;
+            border-radius: 12px;
+            background: #fff;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05);
+        }
+
+        .chart-title {
+            font-family: 'Calibri', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400; 
+            color: #000000;    
+            margin-bottom: 20px;
+            text-align: left;  
+            display: block;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .no-border-col {
+            border: none !important;
+        }
+
+        .graph-row {
+            margin-bottom: 50px;
+        }
+
+        /* Pastikan semua kolom memiliki padding yang sama */
+        .graph-row .col-md-6 {
+            padding-left: 15px;
+            padding-right: 15px;
         }
     </style>
 @endsection
-
 
 @section('search')
     <a href="{{ route('dashboard') }}" style="text-decoration: none; margin-right: 5px">Home / </a><span>Grafik</span>
 @endsection
 
 @section('content')
-    <div class="container">
-
-        <div class="card p-4 mb-4">
+    <div class="container-fluid">
+        <div class="card p-4 mb-4" style="border-radius: 10px;">
             <form action="{{ route('grafik.filter') }}" method="post">
                 @csrf
-                <div class="row align-items-center">
-                    <div class="col-12 col-md-6">
-                        <label>Dari</label>
-                        <input type="date" class="form-control" name="from"
-                            value="{{ $from ?? now()->startOfMonth()->toDateString() }}">
+                <div class="row align-items-end">
+                    <div class="col-md-5">
+                        <label class="form-label">Dari</label>
+                        <input type="date" class="form-control shadow-sm" name="from" value="{{ $from ?? '2026-02-01' }}">
                     </div>
-
-                    <div class="col-12 col-md-6">
-                        <label>Sampai</label>
-                        <input type="date" class="form-control" name="to"
-                            value="{{ $to ?? now()->endOfMonth()->toDateString() }}">
+                    <div class="col-md-5">
+                        <label class="form-label">Sampai</label>
+                        <input type="date" class="form-control shadow-sm" name="to" value="{{ $to ?? '2026-02-28' }}">
                     </div>
-
-
-                    <div class="col-12 col-md-4 mt-2">
-                        <button type="submit" class="btn btn-outline-success">Proses</button>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-outline-success w-100">Proses</button>
                     </div>
                 </div>
             </form>
         </div>
 
-        <div class="container mt-4 card p-4">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5>Grafik Jumlah Produk Terjual (Top 10)</h5>
-                    <canvas id="chartJumlahProduk"></canvas>
-                </div>
-                <div class="col-md-6">
-                    <h5>Grafik Nominal Produk Terjual (Top 10)</h5>
-                    <canvas id="chartNominalProduk"></canvas>
-                </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-md-6">
-                    <h5>Grafik Top Penjualan Berdasarkan Kategori</h5>
-                    <canvas id="chartKategori"></canvas>
-                </div>
-                <div class="col-md-6">
-                    <h5>Grafik Top Penjualan Berdasarkan Kategori (Pie Chart)</h5>
-                    <div class="d-flex justify-content-center">
-                        <div style="width: 400px; height: 400px;">
-                            <canvas id="chartKategoriPie"></canvas>
-                        </div>
+        <div class="card-custom">
+            <!-- Baris 1: Grafik Kategori -->
+            <div class="row graph-row">
+                <div class="col-md-6 no-border-col">
+                    <span class="chart-title">Grafik Kategori (Total Transaksi Kotor)</span>
+                    <div class="chart-wrapper">
+                        <canvas id="chartAtasBar"></canvas>
                     </div>
-
+                </div>
+                <div class="col-md-6 no-border-col">
+                    <span class="chart-title">Grafik Kategori</span>
+                    <div class="chart-wrapper">
+                        <canvas id="chartAtasPie"></canvas>
+                    </div>
                 </div>
             </div>
-            <div class="row mt-4">
+
+            <!-- Baris 2: Top Penjualan Berdasarkan Kategori -->
+            <div class="row graph-row">
+                <div class="col-md-6 no-border-col">
+                    <span class="chart-title">Grafik Top Penjualan Berdasarkan Kategori</span>
+                    <div class="chart-wrapper">
+                        <canvas id="chartKatBarDetail"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6 no-border-col">
+                    <span class="chart-title">Grafik Top Penjualan Berdasarkan Kategori (Pie Chart)</span>
+                    <div class="chart-wrapper">
+                        <canvas id="chartKatPieDetail"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 3: Produk Terjual Top 10 -->
+            <div class="row graph-row">
+                <div class="col-md-6 no-border-col">
+                    <span class="chart-title">Grafik Jumlah Produk Terjual (Top 10)</span>
+                    <div class="chart-wrapper">
+                        <canvas id="chartTopQty"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6 no-border-col">
+                    <span class="chart-title">Grafik Nominal Produk Terjual (Top 10)</span>
+                    <div class="chart-wrapper">
+                        <canvas id="chartTopNominal"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 4: Grafik Bulanan (Full Width) -->
+            <div class="row">
                 <div class="col-md-12">
-                    <h5>Grafik Penjualan Per Bulan</h5>
-                    <canvas id="chartPerBulan"></canvas>
+                    <span class="chart-title">Grafik Penjualan Per Bulan</span>
+                    <div class="chart-wrapper" style="height: 400px;">
+                        <canvas id="chartLineBulanan"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
-
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        const ctx1 = document.getElementById('chartJumlahProduk').getContext('2d');
-        const ctx2 = document.getElementById('chartNominalProduk').getContext('2d');
-        const ctx3 = document.getElementById('chartKategori').getContext('2d');
-        const ctx4 = document.getElementById('chartKategoriPie').getContext('2d');
-        const ctx5 = document.getElementById('chartPerBulan').getContext('2d');
-
-        const product_top = @json($product_top);
-        const product_top_nominal = @json($product_top_nominal);
-        const kategori_top = @json($kategori_top);
-        const penjualan = @json($penjualan);
-
-
         document.addEventListener("DOMContentLoaded", function() {
-            // Kode untuk menggambar grafik
-            const labels = Object.keys(product_top).map(label => label.length > 15 ? label.substring(0, 15) +
-                '...' : label);
+            const dataKat = @json($kategori_top);
+            const dataProdQty = @json($product_top);
+            const dataProdNom = @json($product_top_nominal);
+            const dataJual = @json($penjualan);
 
-            const labels_nominal = Object.keys(product_top_nominal).map(label => label.length > 15 ? label
-                .substring(0, 15) +
-                '...' : label);
+            const palettePastel = ['#FFB1C1', '#9AD0F5', '#FFE5A0', '#A5DFDF', '#CCB1FF', '#FFCC99', '#E2E2E2', '#FF9F40', '#99FF99', '#B1E4E4'];
 
-
-            const data_stock = Object.values(product_top).map(item => item);
-            const data_nominal = Object.values(product_top_nominal).map(item => item);
-
-            new Chart(ctx1, {
+            new Chart(document.getElementById('chartAtasBar'), {
                 type: 'bar',
                 data: {
-                    labels: labels,
+                    labels: Object.keys(dataKat),
                     datasets: [{
-                        label: 'Jumlah Terjual',
-                        data: data_stock,
-                        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                        label: 'Total Transaksi Kotor',
+                        data: Object.values(dataKat),
+                        backgroundColor: '#7494e8',
+                        barPercentage: 0.5 
                     }]
                 },
-                options: {
-                    responsive: true,
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
+                options: { maintainAspectRatio: false }
             });
 
-            new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: labels_nominal,
-                    datasets: [{
-                        label: 'Nominal Penjualan',
-                        data: data_nominal,
-                        backgroundColor: 'rgba(75, 192, 192, 0.6)'
-                    }]
-                },
-                options: {
-                    indexAxis: 'y', // Membuat grafik menjadi horizontal
-                    responsive: true,
-                    scales: {
-                        x: {
-                            beginAtZero: true
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
-            });
-
-            const labels_kategori = Object.keys(kategori_top).map(label => label);
-            const data_kategori = Object.values(kategori_top).map(item => item);
-
-            new Chart(ctx3, {
-                type: 'bar',
-                data: {
-                    labels: labels_kategori,
-                    datasets: [{
-                        label: 'Jumlah Terjual',
-                        data: data_kategori,
-                        backgroundColor: 'rgba(255, 99, 132, 0.6)'
-                    }]
-                }
-            });
-
-            new Chart(ctx4, {
+            new Chart(document.getElementById('chartAtasPie'), {
                 type: 'pie',
                 data: {
-                    labels: labels_kategori,
-                    datasets: [{
-                        data: data_kategori,
-                        backgroundColor: labels_kategori.map((_, index) => {
-                            const colors = [
-                                'rgba(255, 99, 132, 0.6)',
-                                'rgba(54, 162, 235, 0.6)',
-                                'rgba(255, 206, 86, 0.6)',
-                                'rgba(75, 192, 192, 0.6)',
-                                'rgba(153, 102, 255, 0.6)',
-                                'rgba(255, 159, 64, 0.6)',
-                                'rgba(201, 203, 207, 0.6)',
-                                'rgba(255, 99, 71, 0.6)',
-                                'rgba(144, 238, 144, 0.6)',
-                                'rgba(173, 216, 230, 0.6)',
-                                'rgba(255, 182, 193, 0.6)',
-                                'rgba(240, 230, 140, 0.6)',
-                                'rgba(32, 178, 170, 0.6)',
-                                'rgba(218, 112, 214, 0.6)',
-                                'rgba(244, 164, 96, 0.6)',
-                                'rgba(46, 139, 87, 0.6)',
-                                'rgba(123, 104, 238, 0.6)',
-                                'rgba(0, 191, 255, 0.6)',
-                                'rgba(255, 215, 0, 0.6)',
-                                'rgba(139, 69, 19, 0.6)'
-                            ];
-                            return colors[index % colors.length];
-                        })
-
-                    }]
+                    labels: Object.keys(dataKat),
+                    datasets: [{ data: Object.values(dataKat), backgroundColor: palettePastel }]
                 },
                 options: {
-                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { usePointStyle: true } } }
                 }
             });
 
-            const labels_penjualan = Object.keys(penjualan).map(label => label);
-            const data_penjualan = Object.values(penjualan).map(item => item);
+            new Chart(document.getElementById('chartKatBarDetail'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(dataKat),
+                    datasets: [{ label: 'Jumlah Terjual', data: Object.values(dataKat), backgroundColor: '#FFB1C1' }]
+                },
+                options: { maintainAspectRatio: false }
+            });
 
-            new Chart(ctx5, {
+            new Chart(document.getElementById('chartKatPieDetail'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(dataKat),
+                    datasets: [{ data: Object.values(dataKat), backgroundColor: palettePastel }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'left' } }
+                }
+            });
+
+            new Chart(document.getElementById('chartTopQty'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(dataProdQty),
+                    datasets: [{ label: 'Qty', data: Object.values(dataProdQty), backgroundColor: '#8ecae6' }]
+                },
+                options: { maintainAspectRatio: false }
+            });
+
+            new Chart(document.getElementById('chartTopNominal'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(dataProdNom),
+                    datasets: [{ label: 'Nominal', data: Object.values(dataProdNom), backgroundColor: '#99d9d9' }]
+                },
+                options: { 
+                    indexAxis: 'y', 
+                    maintainAspectRatio: false,
+                    layout: { padding: { left: 20 } },
+                    scales: {
+                        x: { ticks: { callback: (v) => v.toLocaleString() } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('chartLineBulanan'), {
                 type: 'line',
                 data: {
-                    labels: labels_penjualan,
-                    datasets: [{
-                        label: 'Penjualan per Bulan',
-                        data: data_penjualan,
-                        borderColor: 'rgba(75, 192, 192, 1)',
-                        fill: false
+                    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                    datasets: [{ 
+                        label: 'Penjualan per Bulan', 
+                        data: Object.values(dataJual), 
+                        borderColor: '#4bc0c0', 
+                        backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#4bc0c0'
                     }]
+                },
+                options: { 
+                    maintainAspectRatio: false,
+                    scales: { 
+                        y: { 
+                            min: 0, 
+                            max: 120000000, 
+                            ticks: { 
+                                stepSize: 20000000, 
+                                callback: (v) => v.toLocaleString() 
+                            } 
+                        } 
+                    }
                 }
             });
-        });
-    </script>
-
-    <script>
-        $(document).ready(function() {
-
         });
     </script>
 @endsection
