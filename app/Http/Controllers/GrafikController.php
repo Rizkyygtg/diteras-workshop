@@ -51,6 +51,19 @@ class GrafikController extends Controller
             })
             ->sortDesc();
 
+        // TAMBAHAN: Untuk grafik pertama (Total Transaksi Kotor) dalam RUPIAH
+        $kategori_rupiah = DetailTransaction::with('menu')
+            ->whereHas('transaction', function ($query) {
+                $query->where('status', 'selesai');
+            })
+            ->whereMonth('created_at', now()->month)
+            ->get()
+            ->groupBy('menu.category')
+            ->map(function ($item) {
+                return $item->sum('sub_total');
+            })
+            ->sortDesc();
+
         $penjualan = collect(range(1, 12))->mapWithKeys(function ($month) {
             return [$month => 0];
         });
@@ -73,6 +86,7 @@ class GrafikController extends Controller
             'product_top' => $product_top,
             'product_top_nominal' => $product_top_nominal,
             'kategori_top' => $kategori_top,
+            'kategori_rupiah' => $kategori_rupiah,
             'penjualan' => $penjualan
         ]);
     }
@@ -129,6 +143,19 @@ class GrafikController extends Controller
             })
             ->sortDesc();
 
+        // TAMBAHAN: Untuk grafik pertama (Total Transaksi Kotor) dalam RUPIAH
+        $kategori_rupiah = DetailTransaction::with('menu')
+            ->whereHas('transaction', function ($query) use ($from, $to) {
+                $query->where('status', 'selesai')
+                    ->whereBetween('created_at', [$from, $to]);
+            })
+            ->get()
+            ->groupBy('menu.category')
+            ->map(function ($item) {
+                return $item->sum('sub_total');
+            })
+            ->sortDesc();
+
         $penjualan = collect(range(1, 12))->mapWithKeys(function ($month) {
             return [$month => 0];
         });
@@ -152,6 +179,7 @@ class GrafikController extends Controller
             'product_top' => $product_top,
             'product_top_nominal' => $product_top_nominal,
             'kategori_top' => $kategori_top,
+            'kategori_rupiah' => $kategori_rupiah,
             'penjualan' => $penjualan,
             'from' => $request->from,
             'to' => $request->to
