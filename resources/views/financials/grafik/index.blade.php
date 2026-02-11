@@ -141,38 +141,74 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const dataKat = @json($kategori_top);
+            const dataKatRupiah = @json($kategori_rupiah);
             const dataProdQty = @json($product_top);
             const dataProdNom = @json($product_top_nominal);
             const dataJual = @json($penjualan);
 
             const palettePastel = ['#FFB1C1', '#9AD0F5', '#FFE5A0', '#A5DFDF', '#CCB1FF', '#FFCC99', '#E2E2E2', '#FF9F40', '#99FF99', '#B1E4E4'];
 
+            // GRAFIK PERTAMA KIRI - Total Transaksi Kotor (RUPIAH)
             new Chart(document.getElementById('chartAtasBar'), {
                 type: 'bar',
                 data: {
-                    labels: Object.keys(dataKat),
+                    labels: Object.keys(dataKatRupiah),
                     datasets: [{
-                        label: 'Total Transaksi Kotor',
-                        data: Object.values(dataKat),
+                        label: 'Total Rupiah',
+                        data: Object.values(dataKatRupiah),
                         backgroundColor: '#7494e8',
                         barPercentage: 0.5 
                     }]
                 },
-                options: { maintainAspectRatio: false }
-            });
-
-            new Chart(document.getElementById('chartAtasPie'), {
-                type: 'pie',
-                data: {
-                    labels: Object.keys(dataKat),
-                    datasets: [{ data: Object.values(dataKat), backgroundColor: palettePastel }]
-                },
-                options: {
+                options: { 
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'top', labels: { usePointStyle: true } } }
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rp ' + value.toLocaleString('id-ID');
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + 
+                                        new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(context.raw);
+                                }
+                            }
+                        }
+                    }
                 }
             });
 
+            // GRAFIK PERTAMA KANAN - Pie Chart Kategori (RUPIAH)
+            new Chart(document.getElementById('chartAtasPie'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(dataKatRupiah),
+                    datasets: [{ data: Object.values(dataKatRupiah), backgroundColor: palettePastel }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { position: 'top', labels: { usePointStyle: true } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + 
+                                        new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(context.raw);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // GRAFIK KEDUA DAN SETERUSNYA - TETAP QTY
             new Chart(document.getElementById('chartKatBarDetail'), {
                 type: 'bar',
                 data: {
