@@ -34,7 +34,7 @@ class DetailTransaction extends Model
 
     public function menu()
     {
-        return $this->belongsTo(Menu::class);
+        return $this->belongsTo(Menu::class, 'menu_id', 'id'); // Make sure the foreign key is specified
     }
 
     public function detailCatatanMenu()

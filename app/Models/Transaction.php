@@ -52,7 +52,6 @@ class Transaction extends Model
     public function waiter()
     {
         return $this->belongsTo(User::class, 'waiter_id');
-
     }
     public function detail_transaction()
     {
@@ -62,6 +61,11 @@ class Transaction extends Model
     public function detailTransaction()
     {
         return $this->hasMany(DetailTransaction::class, 'transaction_id', 'id'); // Make sure the foreign key is specified
+    }
+
+    public function details()
+    {
+        return $this->hasMany(DetailTransaction::class, 'transaction_id', 'id');
     }
 
     public function getCreatedAtAttribute($value)
@@ -74,12 +78,13 @@ class Transaction extends Model
         return Carbon::parse($value)->format('Y-m-d H:i:s');
     }
 
-    public function peminjaman(){
+    public function peminjaman()
+    {
         return $this->hasOne(Peminjaman::class, 'transaction_id', 'id');
     }
 
-    public function discount_transaction(){
+    public function discount_transaction()
+    {
         return $this->hasOne(DiscountTransaction::class, 'transaction_id', 'id');
     }
-
 }
