@@ -19,16 +19,13 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class TransactionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $search = $request->input('search');
         $from = $request->input('from') ? Carbon::parse($request->input('from'))->startOfDay() : null;
         $to = $request->input('to') ? Carbon::parse($request->input('to'))->endOfDay() : null;
         $paymentType = $request->input('payment_type');
-        // Build the base query
+
         $transactionsQuery = Transaction::where('status', 'selesai')
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
@@ -52,11 +49,9 @@ class TransactionController extends Controller
                     ->where('status', 'selesai');
             });
 
-        // Get the sum before pagination
         $totalPriceFinalSum = $transactionsQuery->sum('total_price_final');
         $totalBiayaLayananSum = $transactionsQuery->sum('biaya_layanan');
 
-        // Paginate the results
         $transactions = $transactionsQuery->orderBy('updated_at', 'desc')->paginate(10);
 
         $pengaturan = Pengaturan::first();
@@ -72,28 +67,16 @@ class TransactionController extends Controller
 
     public function kasir()
     {
-        // $detailTransactions = DetailTransaction::with('transaction', 'menu', 'transaction.table')->get();
-        // $transactions = Transaction::with('table', 'detailTransaction', 'detailTransaction.menu')
-        //     ->get();
-
         $menus = Menu::where('status', 'available')->get();
-
-        // tampilkan no meja yang ready
         $nomeja = NoMeja::where('status', 'ready')->get();
-
         $pengaturan = Pengaturan::first();
 
-
         return view('fast-menu.kasir', [
-            // 'detailTransactions' => $detailTransactions,
-            // 'transactions' => $transactions,
             'menus' => $menus,
             'noMeja' => $nomeja,
             'pengaturan' => $pengaturan
         ]);
     }
-
-
 
     public function printRecipt($transactionId)
     {
@@ -110,26 +93,20 @@ class TransactionController extends Controller
             throw new WebException('Transaction with' . $transactionId . " Not found");
         }
 
-
         return view('receipt', ['transaction' => $transaction]);
     }
 
     public function remind(Request $request)
     {
-        $request->validate([
-            'id' => 'required'
-        ]);
+        $request->validate(['id' => 'required']);
         $users = User::where('role', 'chef')->get();
         foreach ($users as $key => $value) {
-            # code...
-            // haii tolong selesaikan pesanan ini / silahkan cepat disajikan
-            Helper::sendNotif($value->fcm_token, Notification::create('Ada Pesanan', 'Hai tolong segera selesaikan pesanan'), [
+            Helper::sendNotif($value->fcm_token, \Kreait\Firebase\Messaging\Notification::create('Ada Pesanan', 'Hai tolong segera selesaikan pesanan'), [
                 'data' => $request->input('id')
             ]);
         }
         return back()->with('success', 'berhasil mengirim notifikasi');
     }
-
 
     public function exportPDF(Request $request)
     {
@@ -153,7 +130,6 @@ class TransactionController extends Controller
 
         $total = 0;
         foreach ($transactions as $key => $value) {
-            # code...
             $total += $value->total_price;
         }
         $pdf = Pdf::loadView('exports.transactions', [
@@ -164,7 +140,6 @@ class TransactionController extends Controller
         ]);
         return $pdf->download('transactions.pdf');
     }
-
 
     public function exportEXCEL(Request $request)
     {
@@ -182,11 +157,7 @@ class TransactionController extends Controller
 
     public function filterByDate(Request $request)
     {
-        $request->validate([
-            'from' => 'required',
-            'to' => 'required',
-            'payment_type'
-        ], []);
+        $request->validate(['from' => 'required', 'to' => 'required', 'payment_type'], []);
 
         $from = Carbon::parse($request->input('from'));
         $to = Carbon::parse($request->input('to'))->addSeconds(10);
@@ -206,29 +177,12 @@ class TransactionController extends Controller
         return view('financials.transaction.index', ['transactions' => $transactions, 'from' => $fromDate, 'to' => $toDate, 'pengaturan' => $pengaturan]);
     }
 
+    public function create() {}
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+    public function store(Request $request) {}
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        //
         $transaction = Transaction::where('id', $id)->where('status', 'selesai')->with([
             'detailTransaction' => function ($q) use ($id) {
                 $q->with('menu')->where('transaction_id', $id);
@@ -241,27 +195,9 @@ class TransactionController extends Controller
         return view('financials.transaction.detail', ['transaction' => $transaction]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+    public function edit(string $id) {}
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    public function update(Request $request, string $id) {}
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+    public function destroy(string $id) {}
 }

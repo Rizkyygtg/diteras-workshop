@@ -27,6 +27,40 @@ class TransactionController extends Controller
 {
     //
 
+    /**
+     * Ambil detail transaksi untuk kasir (dipanggil saat scan QR customer)
+     * Route: GET /admin/kasir/transaksi/{id}
+     */
+    public function getTransaksiKasir($id)
+    {
+        // Cari transaksi yang belum selesai/dibayar
+        $transaction = Transaction::where('id', $id)
+            ->whereNotIn('status', ['selesai'])
+            ->with(['detailTransaction' => function ($q) use ($id) {
+                $q->with('menu')->where('transaction_id', $id);
+            }])
+            ->first();
+
+        if (!$transaction) {
+            // Coba cari tanpa filter status untuk kasih pesan yang tepat
+            $exists = Transaction::where('id', $id)->first();
+            if ($exists) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Transaksi ini sudah selesai/dibayar (status: ' . $exists->status . ').'
+                ], 404);
+            }
+            return response()->json([
+                'success' => false,
+                'message' => 'Transaksi tidak ditemukan.'
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data'    => $transaction
+        ]);
+    }
 
     public function searchByCustomerName(Request $request)
     {

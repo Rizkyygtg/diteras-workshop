@@ -42,31 +42,18 @@
 
                     </div>
                     <div id="containerMenu" class="row overflow-auto p-2" style="max-height: 70dvh;">
-                        {{-- <div class="col col-6 col-md-4 col-lg-3 mt-3">
-                            <div class="card">
-                                <img src="https://picsum.photos/200/300" class="img-fluid" style="height: 150px;"
-                                    alt="Picture">
-
-                                <div class="card-body">
-                                    <h5 class="card-title">Snack</h5>
-                                    <p class="card-text">Rp 20.000</p>
-                                </div>
-                            </div>
-                        </div> --}}
                     </div>
                 </div>
             </div>
             <div class="col-12 col-md-5">
                 <div id="from-detail" class="card">
                     <div class="card-header">
-                        {{-- <div class="row">
-                            <div class="col">
-                                <p class="badge bg-label-primary">Kode Transaksi</->
-                            </div>
-                            <div class="col">
-                                <p class="badge bg-label-success text-dark" id="kode_tr">-</p>
-                            </div>
-                        </div> --}}
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <button onclick="openScanModal()" class="btn btn-primary btn-sm d-flex align-items-center gap-1 w-100">
+                                <i class="bx bx-qr-scan fs-5"></i>
+                                <span>Scan QR Pesanan Customer</span>
+                            </button>
+                        </div>
                         <div class="row">
                             <div class="col">
                                 <p class="badge bg-label-primary">Order</->
@@ -126,7 +113,6 @@
                             <div class="col">
                                 <button onclick="tambahSeribu()" class="btn btn-outline-primary w-100">+1.000</button>
                             </div>
-
                         </div>
                         <div class="row mt-2">
                             <div class="col">
@@ -137,23 +123,6 @@
                                     autocomplete="off" class="form-control"></input>
                             </div>
                         </div>
-                        {{-- <div class="row mt-2">
-                            <div class="col">
-                                <label for="">Status Pembungkusan</label>
-                            </div>
-                            <div class="col">
-                                <div class="form-check form-check-inline">
-                                    <input onchange="onChangeBungkus(this)" class="form-check-input" type="radio"
-                                        name="is_bungkus" id="tidak_bungkus" value="tidak" checked>
-                                    <label class="form-check-label" for="tidak_bungkus">Makan Ditempat</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input onchange="onChangeBungkus(this)" class="form-check-input" type="radio"
-                                        name="is_bungkus" id="ya_bungkus" value="ya">
-                                    <label class="form-check-label" for="ya_bungkus">Dibungkus</label>
-                                </div>
-                            </div>
-                        </div> --}}
                         <div id="divPembayaran" class="mt-2">
                             <label for="">Pembayaran</label>
                             <select onchange="onChangePembayaran(this)" name="" id="pembayaran"
@@ -182,16 +151,6 @@
                             </div>
                         </div>
 
-
-                        {{-- <div id="containerNoMeja" class="mt-2" style="display: none;">
-                            <label for="">No Meja</label>
-                            <select name="" id="nouse" class="form-control">
-                                <option disabled selected value="">-</option>
-                                @foreach ($noMeja as $item)
-                                    <option value="{{ $item->id }}">{{ $item->number_table }}</option>
-                                @endforeach
-                            </select>
-                        </div> --}}
                         <div id="divKembalian" class="row mt-2">
                             <div class="col">
                                 <label for="">Kembalian</label>
@@ -224,94 +183,6 @@
                 </div>
             </div>
         </div>
-        {{-- <div class="col-12 mb-2">
-            <div id="transaction" class="card table-responsive">
-                <table class="table table-flush">
-                    <thead>
-                        <tr>
-                            <th>ID TRANSAKSI</th>
-                            <th>TOTAL</th>
-                            <th>STATUS</th>
-                            <th>TANGGAL PESAN</th>
-                            <th>AKSI</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($transactions as $item)
-                            <tr>
-                                <td>{{ $item->id }}</td>
-                                <td>Rp.{{ number_format($item->total_price) }}</td>
-                                <td>
-                                    @if ($item->status == 'wait')
-                                        <span class="badge bg-label-danger">Belum bayar</span>
-                                    @else
-                                        <span class="badge bg-label-success">Sudah bayar</span>
-                                    @endif
-                                </td>
-                                <td>{{ \Carbon\Carbon::parse($item->created_at)->format('y-m-d h:m') }}</td>
-                                <td>
-                                    @if ($item->status != 'wait')
-                                        <button class="btn btn-warning" disabled>Pilih</button>
-                                    @else
-                                        <button onclick="displayOrderBeforeConvertToJson('{{ $item }}')"
-                                            type="button" class="btn btn-warning">Pilih</button>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div> --}}
-        {{-- <div class="card container mt-4">
-            <div class="card-title">
-                Daftar menu belum disajikan
-            </div>
-            <div class="table-responsive">
-                <table id="example">
-                    <thead>
-                        <tr>
-                            <th>Kode TR</th>
-                            <th>Nama Menu</th>
-                            <th>Foto</th>
-                            <th>No Meja</th>
-                            <th>Status</th>
-                            <th>Harga</th>
-                            <th>Qty</th>
-                            <th>Sub total</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($detailTransactions as $item)
-                            <tr>
-                                <td class="text-center">{{ $item->transaction->id }}</td>
-                                <td class="text-center">{{ $item->menu->name }}</td>
-                                <td class="text-center">
-                                    <img style="height: 50px" class="rounded"
-                                        src="{{ asset('/dikasir/images/menus/') . '/' . $item->menu->picture }}"
-                                        alt="" srcset="">
-                                </td>
-                                <td class="text-center">{{ $item->transaction->table->number_table ?? "" }}</td>
-                                <td class="text-center">
-                                    <span class="badge bg-label-primary">{{ $item->status }}</span>
-                                </td>
-                                <td class="text-center">Rp.{{ number_format($item->menu->price) }}</td>
-                                <td class="text-center">{{ $item->qty }}</td>
-                                <td class="text-center">Rp.{{ number_format($item->sub_total) }}</td>
-                                <td class="text-center">
-                                    <form action="{{ route('remind') }}" method="post">
-                                        @csrf
-                                        <input type="text" name="id" hidden value="{{ $item->id }}">
-                                        <button class="btn btn-outline-primary">Ingatkan Pemasak</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div> --}}
     </div>
 
     <!-- Modal for adding notes -->
@@ -409,19 +280,14 @@
                                 <th>Jumlah Menu</th>
                             </tr>
                             <tbody id="content-tabel-catatan">
-
                             </tbody>
-
                         </table>
                     </div>
                     <div class="text-end mb-3">
-
                         <button type="button" class="btn btn-danger btn-sm" onclick="clearNote()">
                             <i class="bx bx-trash"></i> Clear
                         </button>
                     </div>
-
-
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
@@ -431,62 +297,48 @@
         </div>
     </div>
 
-
-    {{-- <div class="modal fade" id="bayarModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
+    {{-- =====================================================
+         MODAL SCAN QR PESANAN CUSTOMER
+         ===================================================== --}}
+    <div class="modal fade" id="scanModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel3">Bayar Transaksi <span class="badge bg-label-success"
-                            id="transaction_code"></span></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h5 class="modal-title">
+                        <i class="bx bx-qr-scan"></i> Scan QR Pesanan Customer
+                    </h5>
+                    <button type="button" class="close" onclick="tutupModalScan()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
-                <form action="{{ route('transactions.pay') }}" method="post" id="paymentForm">
-                    @csrf
-                    <div class="modal-body">
-                        <div class="row">
-                            <input type="text" hidden id="trcode" name="id">
-                            <div class="col mb-3">
-                                <label for="nameLarge" class="form-label">Customer Name</label>
-                                <input type="text" readonly id="customerName" class="form-control"
-                                    placeholder="Enter Name" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col mb-3">
-                                <label for="nameLarge" class="form-label">Total Harga</label>
-                                <input type="text" name="total_price" readonly id="totalPrice"
-                                    class="form-control" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col mb-3">
-                                <label for="nameLarge" class="form-label">Bayar</label>
-                                <input type="text" name="total_pay" id="totalBayar" class="form-control"
-                                    placeholder="Enter Pay" oninput="formatNumber()" />
-                            </div>
-                            <div class="col mb-3">
-                                <label for="nameLarge" class="form-label">Kembalian</label>
-                                <input type="text" name="total_return" readonly id="totalKembalian"
-                                    class="form-control" value="0" />
-                            </div>
-                        </div>
-                        <label for="nameLarge" id="" class="form-label">Metode Pembayaran</label>
-                        <select name="" id="payment_type" class="form-control">
-                            <option value="cash" selected>CASH</option>
-                            <option value="qris">QRIS</option>
-                        </select>
+                <div class="modal-body p-3">
+                    <div id="qr-reader" style="width:100%; border-radius:8px; overflow:hidden;"></div>
+                    <div id="scan-status" class="text-center mt-3 text-muted">
+                        <i class="bx bx-camera"></i> Arahkan kamera ke QR Code pesanan customer...
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-                            Close
-                        </button>
-                        <button type="submit" class="btn btn-primary">Bayar</button>
+                    <div class="mt-3">
+                        <label class="font-weight-bold">Atau masukkan ID Transaksi manual:</label>
+                        <div class="input-group mt-1">
+                            <input type="text" id="manualTrxId" class="form-control"
+                                placeholder="Contoh: TRK2026031320181747"
+                                style="text-transform:uppercase;"
+                                oninput="this.value = this.value.toUpperCase()"
+                                onkeypress="if(event.key==='Enter'){ cariManual(); }">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-primary" onclick="cariManual()">Cari</button>
+                            </div>
+                        </div>
                     </div>
-                </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="tutupModalScan()">Tutup</button>
+                </div>
             </div>
         </div>
-    </div> --}}
+    </div>
 
+    {{-- html5-qrcode library --}}
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 @section('script-js')
     <script>
@@ -506,7 +358,6 @@
             formatInputRupiah()
         }
 
-        // tambah tombol untuk tambah 100000
         function tambahSepuluhRibu() {
             var input = document.getElementById('total-bayar');
             var currentValue = input.value.replace(/,/g, '');
@@ -515,7 +366,6 @@
             formatInputRupiah();
         }
 
-        // tambah tombol untuk tambah 50000
         function tambahSeribu() {
             var input = document.getElementById('total-bayar');
             var currentValue = input.value.replace(/,/g, '');
@@ -523,8 +373,6 @@
             input.value = numberWithCommas(newValue);
             formatInputRupiah();
         }
-
-
 
         const tabSemua = document.getElementById('tabSemua')
         const tabCoffee = document.getElementById('tabCoffee')
@@ -545,12 +393,8 @@
         const totalBayar = document.getElementById('total-bayar')
         const divBiayaBungkus = document.getElementById('divBiayaBungkus')
         const divMetodePembayaran = document.getElementById('divMetodePembayaran')
-
         const isBungkus = document.getElementById('ya_bungkus')
-
-
         const containerMenu = document.getElementById('containerMenu')
-
         const divPembayaran = document.getElementById('divPembayaran')
         const divTotalBayar = document.getElementById('divTotalBayar')
         const divKembalian = document.getElementById('divKembalian')
@@ -558,7 +402,6 @@
         const divDiskon = document.getElementById('divDiskon')
 
         var selectedMenuCart = null
-
         let biayaBungkus = 0;
 
         const onChangePembayaran = (ev) => {
@@ -575,7 +418,6 @@
                 divPasHarga.style.display = 'none'
                 divDiskon.style.display = 'none'
             }
-
             renderDetail(listCart);
         }
 
@@ -585,15 +427,12 @@
             } else {
                 divBiayaBungkus.style.display = 'none'
             }
-
             renderDetail(listCart);
         }
 
         const renderMenu = (menu, tab) => {
-
             if (tab != "semua") {
                 menu = menu.filter(item => item.category == tab)
-
             }
 
             containerMenu.innerHTML = ''
@@ -629,92 +468,41 @@
             allTab.forEach((item) => {
                 item.classList.remove('btn-primary')
             })
-
             tabSelected.classList.add('btn-primary')
         }
-
-
 
         const changeTab = (tab) => {
             selectedTab = tab
             document.getElementById('searchInput').value = ''
 
-
-
-            if (tab == 'semua') {
-                handleTab(tabSemua)
-
-            } else if (tab == 'coffee') {
-                handleTab(tabCoffee)
-            } else if (tab == 'milk') {
-                handleTab(tabMilk)
-            } else if (tab == 'non coffee') {
-                handleTab(tabNonCoffee)
-            } else if (tab == 'pastry') {
-                handleTab(tabPastry)
-            } else if (tab == 'rice') {
-                handleTab(tabRice)
-            } else if (tab == 'indomie') {
-                handleTab(tabIndomie)
-            } else if (tab == 'noodle kolagen') {
-                handleTab(tabNoodleKolagen)
-            } else if (tab == 'noodle mala') {
-                handleTab(tabNoodleMala)
-            } else if (tab == 'noodle chili oil') {
-                handleTab(tabNoodleChiliOil)
-            } else {
-                handleTab(tabSnack)
-            }
-
+            if (tab == 'semua') { handleTab(tabSemua) }
+            else if (tab == 'coffee') { handleTab(tabCoffee) }
+            else if (tab == 'milk') { handleTab(tabMilk) }
+            else if (tab == 'non coffee') { handleTab(tabNonCoffee) }
+            else if (tab == 'pastry') { handleTab(tabPastry) }
+            else if (tab == 'rice') { handleTab(tabRice) }
+            else if (tab == 'indomie') { handleTab(tabIndomie) }
+            else if (tab == 'noodle kolagen') { handleTab(tabNoodleKolagen) }
+            else if (tab == 'noodle mala') { handleTab(tabNoodleMala) }
+            else if (tab == 'noodle chili oil') { handleTab(tabNoodleChiliOil) }
+            else { handleTab(tabSnack) }
 
             renderMenu(menus, selectedTab)
         }
 
-
-        document.addEventListener('DOMContentLoaded', function() {
-            // document.getElementById('searchInput').focus();
-            // var totalBayarInput = document.getElementById('totalBayar');
-            // var totalPriceInput = document.getElementById('totalPrice');
-            // var totalKembalianInput = document.getElementById('totalKembalian');
-            // let replacedTtalBayar = totalBayarInput.replaceAll(',', '');
-            // let replacedTotalPrice = totalBayarInput.replaceAll(',', '');
-
-            // totalBayarInput.addEventListener('input', function() {
-            //     var totalBayar = parseFloat(replacedTtalBayar.value) || 0;
-            //     var totalPrice = parseFloat(replacedTotalPrice.value) || 0;
-
-
-            //     var kembalian = totalBayar - totalPrice;
-
-            //     totalKembalianInput.value = kembalian.toLocaleString('id-ID', {
-            //         style: 'currency',
-            //         currency: 'IDR'
-            //     });
-            // });
-        });
+        document.addEventListener('DOMContentLoaded', function() {});
 
         function formatNumber() {
-            // Get the input element
             var inputElement = document.getElementById('totalBayar');
-
-            // Get the input value
             var inputValue = inputElement.value;
-
-            // Remove non-numeric characters
             var numericValue = inputValue.replace(/[^0-9]/g, '');
-
-            // Format the number using number_format or any other formatting logic you prefer
             var formattedValue = numberWithCommas(numericValue);
-
-            // Update the input value with the formatted number
             inputElement.value = formattedValue;
-
         }
 
         function numberWithCommas(x) {
             return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         }
-
 
         function checkBayar() {
             var totalPrice = document.getElementById('total-harga').value;
@@ -729,10 +517,9 @@
             }
         }
 
-
         $(document).ready(function() {
             $('#bayar').on('show.bs.modal', function(event) {
-                var button = $(event.relatedTarget); // Button that triggered the modal
+                var button = $(event.relatedTarget);
                 console.log("test");
             });
             bayar();
@@ -746,7 +533,6 @@
                 let totalPay = document.getElementById('totalBayar').value;
                 let totalReturn = document.getElementById('totalKembalian').value;
                 let payment_type = document.getElementById('payment_type').value;
-                // nomeja
                 let nomeja = document.getElementById('nomeja').value;
 
                 let replacedTotalPrice = totalPrice.replaceAll(',', '');
@@ -759,19 +545,15 @@
                     payment_type: payment_type,
                     nomeja: nomeja,
                 };
-                console.log(dataRequest);
 
                 $.ajax({
                     type: 'POST',
                     url: $(this).attr('action'),
                     data: dataRequest,
                     beforeSend: function() {
-                        // setting a timeout
                         Swal.fire({
                             title: 'Processing...',
-                            onBeforeOpen: () => {
-                                Swal.showLoading();
-                            },
+                            onBeforeOpen: () => { Swal.showLoading(); },
                             allowOutsideClick: false,
                             showConfirmButton: false,
                         });
@@ -814,51 +596,30 @@
             });
         }
 
-
         function handleKeyPress(event) {
             if (event.key === 'Enter') {
-                // Ambil nilai dari input teks
                 var searchValue = document.getElementById('searchInput').value;
                 handleTab(tabSemua)
-
                 renderMenu(menus.filter(item => item.name.toLowerCase().includes(searchValue.toLowerCase())), "semua")
-
             }
         }
 
         function searchCustomerAPI(baseUrl, searchValue) {
-            // Kirim permintaan fetch atau Ajax ke endpoint API
-
             fetch(baseUrl, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        // Tambahkan header lain jika diperlukan
-                    },
-                    body: JSON.stringify({
-                        customer_name: searchValue
-                    }),
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ customer_name: searchValue }),
                 })
                 .then(response => response.json())
                 .then(data => {
                     if (data.status) {
-                        // Transaksi ditemukan, tampilkan dalam elemen <div id="transaction">
                         displayTransactions(data.data);
                     } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Transaction Failed!',
-                            text: data.message,
-                            confirmButtonColor: '#d33',
-                            confirmButtonText: 'OK'
-                        });
+                        Swal.fire({ icon: 'error', title: 'Transaction Failed!', text: data.message, confirmButtonColor: '#d33', confirmButtonText: 'OK' });
                         clearTable();
                     }
                 })
-                .catch(error => {
-                    console.log(error);
-                    clearTable();
-                });
+                .catch(error => { console.log(error); clearTable(); });
         }
 
         function clearTable() {
@@ -867,18 +628,13 @@
         }
 
         function displayTransactions(transactions) {
-            console.log(transactions);
             var transactionDiv = document.getElementById('transaction');
-
             transactionDiv.innerHTML = '';
             var table = document.createElement('table');
-            table.classList.add('table');
-            table.classList.add('table-flush');
+            table.classList.add('table', 'table-flush');
             table.id = 'transactionTable';
-            // Buat elemen header tabel
             var headerRow = table.createTHead().insertRow(0);
-            var headers = ['Transaction ID', 'Amount', 'Status', 'Tanggal Pesan', 'No Meja', 'Aksi'];
-            headers.forEach(headerText => {
+            ['Transaction ID', 'Amount', 'Status', 'Tanggal Pesan', 'No Meja', 'Aksi'].forEach(headerText => {
                 var th = document.createElement('th');
                 th.textContent = headerText;
                 headerRow.appendChild(th);
@@ -886,53 +642,22 @@
 
             transactions.forEach(transaction => {
                 var row = table.insertRow();
-                var cell1 = row.insertCell(0);
-                var cell2 = row.insertCell(1);
-                var cell3 = row.insertCell(2);
-                var cell4 = row.insertCell(3);
-                var cell6 = row.insertCell(4);
-                var cell5 = row.insertCell(5);
-
+                var cell1 = row.insertCell(0), cell2 = row.insertCell(1), cell3 = row.insertCell(2),
+                    cell4 = row.insertCell(3), cell6 = row.insertCell(4), cell5 = row.insertCell(5);
                 var date = new Date(transaction.created_at);
-
                 cell1.textContent = transaction.id;
                 cell2.textContent = numberWithCommas(transaction.total_price);
                 cell6.textContent = transaction.table.number_table;
                 var statusBadge = document.createElement('span');
-                var statusText = transaction.status == 'wait' ? 'belum dibayar' : 'sudah dibayar';
-                statusBadge.textContent = statusText;
-                statusBadge.classList.add('badge', transaction.status == 'wait' ? 'bg-label-success' :
-                    'bg-label-primary');
+                statusBadge.textContent = transaction.status == 'wait' ? 'belum dibayar' : 'sudah dibayar';
+                statusBadge.classList.add('badge', transaction.status == 'wait' ? 'bg-label-success' : 'bg-label-primary');
                 cell3.appendChild(statusBadge);
                 cell4.textContent = date.toISOString().slice(0, 19).replace('T', ' ');
                 var actionButton = document.createElement('button');
-                actionButton.classList.add('btn', transaction.status == 'wait' ? 'btn-warning' : 'btn-success');
-                actionButton.classList.add('btn-bayar');
-                // untuk tidak membuat modal terbuka
-                // actionButton.setAttribute('data-bs-toggle', 'modal');
-                // actionButton.setAttribute('data-bs-target', '#bayarModal');
-                // actionButton.setAttribute('data-transaction', transaction);
+                actionButton.classList.add('btn', transaction.status == 'wait' ? 'btn-warning' : 'btn-success', 'btn-bayar');
                 actionButton.id = 'bayar';
-                if (transaction.status != 'wait') {
-                    actionButton.disabled = true;
-                }
-
-                actionButton.addEventListener('click', function() {
-                    // let transactionCode = document.getElementById('transaction_code');
-                    // let transactionCodeInput = document.getElementById('trcode');
-
-                    // let customerName = document.getElementById('customerName');
-                    // let totalPrice = document.getElementById('totalPrice');
-                    // let totalBayar = document.getElementById('totalBayar');
-                    // let totalKembalian = document.getElementById('totalKembalian');
-
-                    // transactionCode.textContent = transaction.id;
-                    // transactionCodeInput.value = transaction.id;
-                    // customerName.value = transaction.customer_name;
-                    // totalPrice.value = numberWithCommas(transaction.total_price);
-                    displayOrder(transaction);
-                });
-
+                if (transaction.status != 'wait') actionButton.disabled = true;
+                actionButton.addEventListener('click', function() { displayOrder(transaction); });
                 actionButton.textContent = transaction.status == 'wait' ? 'Pilih' : 'Sudah Bayar';
                 cell5.appendChild(actionButton);
             });
@@ -940,138 +665,70 @@
         }
 
         function displayOrder(transaction) {
-            // console.log(transaction);
-
-            // tampilkan no meja
-            // let containerNoMeja = document.getElementById('containerNoMeja');
-            // containerNoMeja.style.display = 'block';
-
-            // tampilkan id tr
             let containerIdTransaksi = document.getElementById('containerIdTransaksi');
             containerIdTransaksi.style.display = 'block';
-
-            // ubah value id transaksi
             let idTransaksi = document.getElementById('id-transaksi');
             idTransaksi.value = transaction.id;
-
             var baseUrl = '{{ asset('/dikasir/images/menus/') }}';
-
-
             let detailTransactionContainer = document.getElementById('detail-transaction');
             detailTransactionContainer.innerHTML = '';
-
-            // Buat elemen div untuk menampilkan detail transaksi
             var transactionDetailDiv = document.createElement('div');
             transactionDetailDiv.classList.add('transaction-detail');
-
-            // Buat judul untuk detail transaksi
             var transactionTitle = document.createElement('h5');
             transactionTitle.textContent = 'Daftar Pesanan';
             transactionDetailDiv.appendChild(transactionTitle);
-
-            // Loop melalui setiap item transaksi
             transaction.detail_transaction.forEach(item => {
-                // Buat elemen div untuk setiap item transaksi
                 var itemDiv = document.createElement('div');
-                itemDiv.classList.add('transaction-item');
-                itemDiv.classList.add('d-flex');
-                itemDiv.classList.add('align-items-center');
-                itemDiv.classList.add('justify-content-between');
-                itemDiv.classList.add('mt-2');
-
-
-                // Buat elemen img untuk menampilkan gambar menu
+                itemDiv.classList.add('transaction-item', 'd-flex', 'align-items-center', 'justify-content-between', 'mt-2');
                 var menuImage = document.createElement('img');
-                menuImage.src = `${baseUrl}/${item.menu.picture}`; // Mengatur src gambar
-                menuImage.alt = item.menu.name; // Mengatur teks alternatif
-                menuImage.classList.add('menu-image'); // Menambahkan kelas untuk styling
-                menuImage.classList.add('rounded');
+                menuImage.src = `${baseUrl}/${item.menu.picture}`;
+                menuImage.alt = item.menu.name;
+                menuImage.classList.add('menu-image', 'rounded');
                 menuImage.style.height = '60px';
                 itemDiv.appendChild(menuImage);
-
-                // Buat elemen span untuk menyimpan informasi nama menu
                 var itemName = document.createElement('span');
                 itemName.textContent = `${item.menu.name} `;
-                itemName.classList.add('ml-1',
-                    'text-truncate'
-                ); // Menambahkan kelas Bootstrap 'ml-1' untuk margin kiri dan 'text-truncate' untuk teks yang terpotong
-                itemName.style.maxWidth =
-                    '100px'; // Menetapkan lebar maksimum menjadi 100pxitemDiv.appendChild(itemName);
+                itemName.classList.add('ml-1', 'text-truncate');
+                itemName.style.maxWidth = '100px';
                 itemDiv.appendChild(itemName);
-
-
-                // Buat elemen span untuk menyimpan informasi jumlah (qty)
                 var itemQty = document.createElement('span');
                 itemQty.textContent = `${item.qty} `;
                 itemDiv.appendChild(itemQty);
-
-                // Buat elemen span untuk menyimpan informasi subtotal
                 var itemSubtotal = document.createElement('span');
                 itemSubtotal.textContent = `Rp` + numberWithCommas(transaction.total_price);
                 itemDiv.appendChild(itemSubtotal);
-
-                // Tambahkan item transaksi ke dalam container detail transaksi
                 transactionDetailDiv.appendChild(itemDiv);
             });
-            // Tambahkan container detail transaksi ke dalam elemen detailTransactionContainer
             detailTransactionContainer.appendChild(transactionDetailDiv);
-            let namaCustomer = document.getElementById('nama-customer');
-            let totalHarga = document.getElementById('total-harga');
-            namaCustomer.value = transaction.customer_name;
-            totalHarga.value = numberWithCommas(transaction.total_price);
-            let kode_tr_span = document.getElementById('kode_tr');
-            kode_tr_span.innerHTML = transaction.id;
+            document.getElementById('nama-customer').value = transaction.customer_name;
+            document.getElementById('total-harga').value = numberWithCommas(transaction.total_price);
         }
 
         function resetOrder() {
-            let detailTransactionContainer = document.getElementById('detail-transaction');
-            detailTransactionContainer.innerHTML = '';
-            let namaCustomer = document.getElementById('nama-customer');
-            let totalHarga = document.getElementById('total-harga');
-            namaCustomer.value = '';
-            totalHarga.value = 0;
-            totalHarga = 0;
+            document.getElementById('detail-transaction').innerHTML = '';
+            document.getElementById('nama-customer').value = '';
+            document.getElementById('total-harga').value = 0;
             biayaBungkus = 0;
-
-
-            // sembunyikan no meja
-            // let containerNoMeja = document.getElementById('containerNoMeja');
-            // containerNoMeja.style.display = 'none';
-
-            // sembunyikan id transaksi
-            let containerIdTransaksi = document.getElementById('containerIdTransaksi');
-            containerIdTransaksi.style.display = 'none';
-
-            // hapus semua item dikeranjang
+            document.getElementById('containerIdTransaksi').style.display = 'none';
             listCart = [];
 
-            // reset kembalian
-            let totalKembalian = document.getElementById('total-kembalian');
-            totalKembalian.innerHTML = 'Rp.0';
+            // ══ FIX 2: reset flag saat Reset diklik ══
+            isUpdateTransaksi = false;
 
+            document.getElementById('total-kembalian').innerHTML = 'Rp.0';
             renderBiayaBungkus()
-
         }
 
-
         function bayarOrder() {
-
-            // let kode_tr = document.getElementById('kode_tr').innerHTML;
             let payment_type = document.getElementById('metode_pembayaran').value;
-
             let totalPrice = document.getElementById('total-harga').value;
             let totalPay = document.getElementById('total-bayar').value;
             let totalPriceInt = totalPrice.replaceAll(",", "");
             let totalPayInt = totalPay.replaceAll(",", "");
-
-            // customer
             let customerName = document.getElementById('nama-customer').value;
-            // nomeja
             let nomeja = document.getElementById('nomeja').value;
 
-
-            if ((totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) && pembayaran.value ==
-                'bayar_langsung') {
+            if ((totalPay == '' || parseInt(totalPayInt) < parseInt(totalPriceInt)) && pembayaran.value == 'bayar_langsung') {
                 Swal.fire({
                     icon: 'error',
                     title: 'Kesalahan',
@@ -1080,27 +737,22 @@
                     confirmButtonText: 'CLOSE'
                 });
             } else {
-
-                // cek no meja
-                // let noMeja = document.getElementById('no_meja').value;
-                let idTr = document.getElementById('id-transaksi').value
-
                 let dataRequest = {};
 
                 if (isUpdateTransaksi) {
+                    // ══ MODE QR: proses transaksi existing dari customer ══
                     dataRequest = {
                         total_pay: parseInt(totalPayInt),
                         total_price: parseInt(totalPriceInt),
-                        // table_id: noMeja,
                         payment_type: payment_type,
                         id_transaksi: document.getElementById('id-transaksi').value
                     }
                 } else {
+                    // ══ MODE NORMAL: buat transaksi baru dari kasir ══
                     dataRequest = {
                         total_pay: parseInt(totalPayInt),
                         total_price: parseInt(totalPriceInt),
                         customer: customerName,
-                        // table_id: noMeja,
                         payment_type: payment_type,
                         cart: listCart,
                         nomeja: nomeja,
@@ -1129,12 +781,9 @@
                             url: "{{ secure_url(route('transactions.pay')) }}",
                             data: dataRequest,
                             beforeSend: function() {
-                                // setting a timeout
                                 Swal.fire({
                                     title: 'Processing...',
-                                    onBeforeOpen: () => {
-                                        Swal.showLoading();
-                                    },
+                                    onBeforeOpen: () => { Swal.showLoading(); },
                                     allowOutsideClick: false,
                                     showConfirmButton: false,
                                 });
@@ -1150,38 +799,21 @@
                                         timer: 2000,
                                         allowOutsideClick: false
                                     }).then(function() {
-                                        if (document.getElementById('pembayaran').value !==
-                                            'bayar_nanti') {
+                                        if (document.getElementById('pembayaran').value !== 'bayar_nanti') {
                                             window.open("/admin/struk/" + data.data.id);
                                         }
                                         location.reload();
                                     });
                                 } else {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Transaction Failed!',
-                                        text: data.message,
-                                        confirmButtonColor: '#d33',
-                                        confirmButtonText: 'OK'
-                                    });
+                                    Swal.fire({ icon: 'error', title: 'Transaction Failed!', text: data.message, confirmButtonColor: '#d33', confirmButtonText: 'OK' });
                                 }
                             },
                             error: function(error) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Transaction Failed!',
-                                    text: error.responseJSON.message,
-                                    confirmButtonColor: '#d33',
-                                    confirmButtonText: 'OK'
-                                });
+                                Swal.fire({ icon: 'error', title: 'Transaction Failed!', text: error.responseJSON.message, confirmButtonColor: '#d33', confirmButtonText: 'OK' });
                             }
                         });
                     }
                 });
-
-
-
-
             }
         }
 
@@ -1189,22 +821,16 @@
             let tipeDiskon = document.getElementById('tipe_diskon').value;
             let nominalDiskon = document.getElementById('nominal_diskon').value;
 
-            // Handle numeric input for nominal_diskon
             if (tipeDiskon === 'nominal') {
-                // Remove non-numeric characters
                 nominalDiskon = nominalDiskon.replace(/[^0-9]/g, '');
                 document.getElementById('nominal_diskon').value = numberWithCommas(nominalDiskon);
             } else if (tipeDiskon === 'persen') {
-                // Remove non-numeric characters and limit to 0-100 for percentage
                 nominalDiskon = nominalDiskon.replace(/[^0-9]/g, '');
-                if (parseInt(nominalDiskon) > 100) {
-                    nominalDiskon = '100';
-                }
+                if (parseInt(nominalDiskon) > 100) nominalDiskon = '100';
                 document.getElementById('nominal_diskon').value = nominalDiskon;
             }
 
             if (tipeDiskon === 'nominal') {
-                // Format as currency for nominal type
                 nominalDiskon = nominalDiskon.replace(/[^0-9]/g, '');
                 document.getElementById('nominal_diskon').value = numberWithCommas(nominalDiskon);
             }
@@ -1214,7 +840,6 @@
 
         function formatInputRupiah() {
             var input = document.getElementById("total-bayar");
-            let totalHarga = document.getElementById('total-harga').value;
             var nilai = parseInt(input.value.replace(/[^0-9]/g, ''), 10);
 
             let tipeDiskon = document.getElementById('tipe_diskon').value;
@@ -1229,7 +854,6 @@
             }
 
             let hargaSetelahDiskon = totalHargaSebelumDiskon - diskon;
-
             let totalHargaHtml = document.getElementById('total-harga')
             totalHargaHtml.value = numberWithCommas(hargaSetelahDiskon);
 
@@ -1247,10 +871,8 @@
 
         let transaction = {};
         let listCart = [];
-
         let isWithNoTable = false;
         let totalHarga = 0;
-        // let noMeja = 0;
 
         const pengaturan = @json($pengaturan);
 
@@ -1271,19 +893,12 @@
 
         const renderIsiCatatan = () => {
             contentTabelCatatan.innerHTML = '';
-
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
-
             itemCart.catatan.forEach(catatan => {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${catatan.keterangan}</td>
-                    <td>${catatan.jumlah}</td>
-                `
-
+                tr.innerHTML = `<td>${catatan.keterangan}</td><td>${catatan.jumlah}</td>`
                 contentTabelCatatan.appendChild(tr);
             })
-
             renderDetail(listCart);
         }
 
@@ -1298,21 +913,15 @@
             shortcutCatatan.bungkus.checked = false;
             shortcutCatatan.catatanTambahan.value = '';
 
-
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
             itemCart.catatan.map(catatan => {
                 if (catatan.isBungkus) {
-                    if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
-                        'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori ==
-                        'noodle chili oil' ||
-                        itemCart.kategori == 'snack') {
+                    if (['rice','indomie','noodle kolagen','noodle mala','noodle chili oil','snack'].includes(itemCart.kategori)) {
                         biayaBungkus -= catatan.jumlah * 1000
                     }
                 }
             })
-
             itemCart.catatan = []
-
             renderIsiCatatan();
             renderBiayaBungkus();
         }
@@ -1322,72 +931,36 @@
         const renderBiayaBungkus = () => {
             divBiayaBungkus.style.display = 'flex'
             biayaBungkusElement.innerHTML = `Rp ${numberWithCommas(biayaBungkus)}`
-
             renderDetail(listCart);
-
-
         }
 
         const addNote = () => {
             let resultString = ''
-
-            if (shortcutCatatan.level1.checked) {
-                resultString += 'Level 1, ';
-            } else if (shortcutCatatan.level2.checked) {
-                resultString += 'Level 2, ';
-            } else if (shortcutCatatan.level3.checked) {
-                resultString += 'Level 3, ';
-            }
-
-            if (shortcutCatatan.tidakPedas.checked) {
-                resultString += 'Tidak Pedas, ';
-            } else if (shortcutCatatan.pedas.checked) {
-                resultString += 'Pedas, ';
-            }
-
-            if (shortcutCatatan.denganGula.checked) {
-                resultString += 'Dengan Gula, ';
-            } else if (shortcutCatatan.tanpaGula.checked) {
-                resultString += 'Tanpa Gula, ';
-            }
-
-            if (shortcutCatatan.bungkus.checked) {
-                resultString += 'Bungkus, ';
-            }
-
+            if (shortcutCatatan.level1.checked) { resultString += 'Level 1, '; }
+            else if (shortcutCatatan.level2.checked) { resultString += 'Level 2, '; }
+            else if (shortcutCatatan.level3.checked) { resultString += 'Level 3, '; }
+            if (shortcutCatatan.tidakPedas.checked) { resultString += 'Tidak Pedas, '; }
+            else if (shortcutCatatan.pedas.checked) { resultString += 'Pedas, '; }
+            if (shortcutCatatan.denganGula.checked) { resultString += 'Dengan Gula, '; }
+            else if (shortcutCatatan.tanpaGula.checked) { resultString += 'Tanpa Gula, '; }
+            if (shortcutCatatan.bungkus.checked) { resultString += 'Bungkus, '; }
             resultString += shortcutCatatan.catatanTambahan.value
 
-            if (resultString == '') {
-                return;
-            }
+            if (resultString == '') return;
 
             const resStringWithoutComma = resultString.endsWith(', ') ? resultString.slice(0, -2) : resultString;
-
             const itemCart = listCart.find(item => item.id == selectedMenuCart.id)
-            // console.log(itemCart);
-
-
             let isBungkus = false;
             if (shortcutCatatan.bungkus.checked) {
                 isBungkus = true;
-
-                if (itemCart.kategori == 'rice' || itemCart.kategori == 'indomie' || itemCart.kategori ==
-                    'noodle kolagen' || itemCart.kategori == 'noodle mala' || itemCart.kategori == 'noodle chili oil' ||
-                    itemCart.kategori == 'snack') {
+                if (['rice','indomie','noodle kolagen','noodle mala','noodle chili oil','snack'].includes(itemCart.kategori)) {
                     biayaBungkus += menuCatatanQty.value * 1000
                 }
-
                 renderBiayaBungkus()
             }
 
-            itemCart.catatan.push({
-                keterangan: resStringWithoutComma,
-                jumlah: menuCatatanQty.value,
-                isBungkus: isBungkus
-            })
+            itemCart.catatan.push({ keterangan: resStringWithoutComma, jumlah: menuCatatanQty.value, isBungkus: isBungkus })
 
-
-            // Clear all radio buttons and text area
             shortcutCatatan.level1.checked = false;
             shortcutCatatan.level2.checked = false;
             shortcutCatatan.level3.checked = false;
@@ -1398,130 +971,83 @@
             shortcutCatatan.bungkus.checked = false;
             shortcutCatatan.catatanTambahan.value = '';
             menuCatatanQty.value = 1;
-
             renderIsiCatatan();
-
         }
 
-
         const renderDetail = (list) => {
-
-
-
             let detailTransactionContainer = document.getElementById('detail-transaction');
             detailTransactionContainer.innerHTML = '';
 
-            // Buat elemen div untuk menampilkan detail transaksi
             var transactionDetailDiv = document.createElement('div');
             transactionDetailDiv.classList.add('transaction-detail');
 
-            // Buat judul untuk detail transaksi
             var transactionTitle = document.createElement('h5');
             transactionTitle.textContent = 'Daftar Pesanan';
             transactionTitle.classList.add('mt-4');
             transactionDetailDiv.appendChild(transactionTitle);
 
-            // Loop melalui setiap item transaksi
             list.forEach(item => {
-                // Buat elemen div untuk setiap item transaksi
                 var itemDiv = document.createElement('div');
-                itemDiv.classList.add('transaction-item', 'd-flex', 'align-items-center',
-                    'justify-content-start', 'mt-2', 'w-full', 'gap-4');
+                itemDiv.classList.add('transaction-item', 'd-flex', 'align-items-center', 'justify-content-start', 'mt-2', 'w-full', 'gap-4');
                 transactionDetailDiv.appendChild(itemDiv);
 
-
-                // / Buat elemen img untuk menampilkan gambar menu
                 var menuImage = document.createElement('img');
-                menuImage.src = `/uploads/images/menus/${item.picture}`; // Mengatur src gambar
-                menuImage.alt = item.name; // Mengatur teks alternatif
+                menuImage.src = `/uploads/images/menus/${item.picture}`;
+                menuImage.alt = item.name;
                 menuImage.classList.add('menu-image', 'rounded');
                 menuImage.style.height = '60px';
                 menuImage.style.width = '60px';
                 menuImage.style.objectFit = 'cover';
                 itemDiv.appendChild(menuImage);
 
-                // Buat elemen div untuk menampung nama, qty, dan harga
                 var infoDiv = document.createElement('div');
                 infoDiv.classList.add('d-flex', 'flex-column', 'flex-grow-1');
                 itemDiv.appendChild(infoDiv);
 
-                // Buat elemen span untuk menyimpan informasi nama menu
                 var itemName = document.createElement('span');
                 itemName.textContent = item.name;
                 itemName.classList.add('text-truncate');
                 itemName.style.maxWidth = '200px';
                 infoDiv.appendChild(itemName);
 
-                // Buat elemen span untuk menyimpan informasi jumlah (qty)
                 var itemQty = document.createElement('span');
                 itemQty.textContent = `Qty: ${item.qty}`;
                 infoDiv.appendChild(itemQty);
 
-                // Buat elemen span untuk menyimpan informasi subtotal
                 var itemSubtotal = document.createElement('span');
                 itemSubtotal.textContent = `Rp` + numberWithCommas(item.sub_total);
                 infoDiv.appendChild(itemSubtotal);
 
-                // Tampilkan catatan jika ada
                 if (item.catatan && item.catatan.length > 0) {
                     var notesContainer = document.createElement('div');
                     notesContainer.classList.add('mt-1');
-
                     item.catatan.forEach(note => {
                         var noteSpan = document.createElement('span');
                         noteSpan.classList.add('badge', 'bg-label-primary', 'me-1', 'mb-1');
                         noteSpan.textContent = `${note.keterangan} (${note.jumlah}x)`;
                         notesContainer.appendChild(noteSpan);
                     });
-
                     infoDiv.appendChild(notesContainer);
                 }
 
-                // Buat elemen div untuk menampung tombol plus dan minus
                 var buttonDiv = document.createElement('div');
                 buttonDiv.classList.add('d-flex', 'align-items-center', 'gap-1');
                 itemDiv.appendChild(buttonDiv);
 
-                // buat tombol edit
                 var editButton = document.createElement('button');
                 editButton.innerHTML = '<i class="bx bx-edit"></i>';
                 editButton.classList.add('btn', 'btn-sm', 'btn-outline-primary');
                 editButton.addEventListener('click', () => {
                     selectedMenuCart = item
-
                     renderIsiCatatan();
-
-                    // Show notes modal
                     $('#notesModal').modal('show');
-
-                    // When save button is clicked in the modal
-                    $('#notesModal').on('shown.bs.modal', function() {
-                        // Load existing notes if any
-                        // $('#itemNotes').val(item.notes || '');
-
-                        // Save notes when save button clicked
-                        // $('#notesModal').off('click', '.btn-primary').on('click',
-                        //     '.btn-primary',
-                        //     function() {
-                        //         console.log("close");
-
-
-                        //         // Hide modal after saving
-                        //         $('#notesModal').modal('hide');
-
-                        //     });
-                    });
-
                 });
                 buttonDiv.appendChild(editButton);
 
-                // Buat tombol minus
                 var minusButton = document.createElement('button');
                 minusButton.textContent = '-';
                 minusButton.classList.add('btn', 'btn-sm', 'btn-outline-primary');
                 minusButton.addEventListener('click', () => {
-
-                    // Logika untuk mengurangi qty
                     listCart = listCart.map(menu => {
                         if (menu.id == item.id) {
                             menu.qty -= 1;
@@ -1529,51 +1055,28 @@
                         }
                         return menu;
                     }).filter(menu => menu.qty > 0);
-
-
-
-
-
                     renderDetail(listCart);
                 });
                 buttonDiv.appendChild(minusButton);
 
-                // Buat tombol plus
                 var plusButton = document.createElement('button');
                 plusButton.textContent = '+';
                 plusButton.classList.add('btn', 'btn-sm', 'btn-outline-primary', 'ml-1');
                 plusButton.addEventListener('click', () => {
-                    // Logika untuk menambah qty
                     const findCart = listCart.find(menu => menu.id == item.id);
-
                     if (findCart) {
-
                         if (findCart.qty + 1 > findCart.stock) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Stock Tidak Cukup',
-                                text: 'Jumlah melebihi stock yang tersedia',
-                                confirmButtonColor: '#d33',
-                                confirmButtonText: 'OK'
-                            });
+                            Swal.fire({ icon: 'error', title: 'Stock Tidak Cukup', text: 'Jumlah melebihi stock yang tersedia', confirmButtonColor: '#d33', confirmButtonText: 'OK' });
                         } else {
                             findCart.qty += 1;
                             findCart.sub_total = findCart.price * findCart.qty;
                         }
-
                     }
-
-
-
                     renderDetail(listCart);
-
                 });
                 buttonDiv.appendChild(plusButton);
             });
 
-
-
-            // Tambahkan container detail transaksi ke dalam elemen detailTransactionContainer
             detailTransactionContainer.appendChild(transactionDetailDiv);
 
             let totalHargaInput = document.getElementById('total-harga');
@@ -1584,14 +1087,10 @@
                 return
             }
 
-
             totalHarga = list.reduce((acc, item) => acc + item.sub_total, 0);
-
-
             totalHarga += pengaturan.biaya_layanan + biayaBungkus;
             totalHargaSebelumDiskon = totalHarga;
 
-            // Hitung diskon
             let tipeDiskon = document.getElementById('tipe_diskon').value;
             let nominalDiskon = document.getElementById('nominal_diskon').value;
             let nominalDiskonInt = parseInt(nominalDiskon.replaceAll(',', '')) || 0;
@@ -1604,74 +1103,36 @@
                 }
             }
 
-            // if (isBungkus.checked) {
-            //     totalHarga += 1000
-            // }
-
             totalHargaInput.value = numberWithCommas(totalHarga);
 
-            // Hitung kembalian berdasarkan total bayar
             let totalBayar = document.getElementById('total-bayar').value;
             let totalBayarInt = parseInt(totalBayar.replaceAll(',', '')) || 0;
-
             let kembalian = totalBayarInt - totalHarga;
             document.getElementById('total-kembalian').innerHTML = 'Rp.' + numberWithCommas(kembalian);
-
-
         }
 
         const clickItem = (item) => {
             if (isUpdateTransaksi) {
-                // field customer kosong
-                let namaCustomer = document.getElementById('nama-customer');
-                namaCustomer.value = '';
-
-                // sembunyikan field no meja
-                // let containerNoMeja = document.getElementById('containerNoMeja');
-                // containerNoMeja.style.display = 'none';
-
-                // sembunyikan id transaksi
-                let containerIdTransaksi = document.getElementById('containerIdTransaksi');
-                containerIdTransaksi.style.display = 'none';
+                document.getElementById('nama-customer').value = '';
+                document.getElementById('containerIdTransaksi').style.display = 'none';
             }
 
             isUpdateTransaksi = false;
-            // let containerNoMeja = document.getElementById('containerNoMeja');
 
             const selectItem = menus.find(menu => menu.id == item);
-
             const findCart = listCart.find(menu => menu.id == selectItem.id);
 
             if (findCart) {
-
                 if (findCart.qty + 1 > findCart.stock) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Stock Tidak Cukup',
-                        text: 'Jumlah melebihi stock yang tersedia',
-                        confirmButtonColor: '#d33',
-                        confirmButtonText: 'OK'
-                    });
+                    Swal.fire({ icon: 'error', title: 'Stock Tidak Cukup', text: 'Jumlah melebihi stock yang tersedia', confirmButtonColor: '#d33', confirmButtonText: 'OK' });
                 } else {
                     findCart.qty += 1;
                     findCart.sub_total = findCart.price * findCart.qty;
                 }
-
             } else {
-
-
-
-                // Check if adding 1 more would exceed stock
                 if (selectItem.stock <= 0) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Stock Tidak Cukup',
-                        text: 'Jumlah melebihi stock yang tersedia',
-                        confirmButtonColor: '#d33',
-                        confirmButtonText: 'OK'
-                    });
+                    Swal.fire({ icon: 'error', title: 'Stock Tidak Cukup', text: 'Jumlah melebihi stock yang tersedia', confirmButtonColor: '#d33', confirmButtonText: 'OK' });
                 } else {
-
                     listCart.push({
                         id: selectItem.id,
                         name: selectItem.name,
@@ -1685,17 +1146,9 @@
                         catatan: []
                     });
                 }
-
             }
 
-
-            // if (selectItem.type !== "siap saji") {
-            //     isWithNoTable = true;
-            //     containerNoMeja.style.display = 'block';
-            // }
-
             renderDetail(listCart);
-
         }
 
         function displayOrderBeforeConvertToJson(transaction) {
@@ -1703,6 +1156,177 @@
             let transactionJson = JSON.parse(transaction);
             transaction = transactionJson;
             displayOrder(transaction);
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        //  FITUR SCAN QR PESANAN CUSTOMER
+        // ═══════════════════════════════════════════════════════════════
+
+        let html5QrCode = null;
+
+        function tutupModalScan() {
+            stopScan();
+            $('#scanModal').modal('hide');
+        }
+
+        function openScanModal() {
+            document.getElementById('scan-status').innerHTML =
+                '<i class="bx bx-camera"></i> Arahkan kamera ke QR Code pesanan customer...';
+            document.getElementById('manualTrxId').value = '';
+
+            $('#scanModal').modal('show');
+
+            $('#scanModal').off('shown.bs.modal').one('shown.bs.modal', function () {
+                html5QrCode = new Html5Qrcode("qr-reader");
+                html5QrCode.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 250, height: 250 } },
+                    (decodedText) => {
+                        stopScan();
+                        $('#scanModal').modal('hide');
+                        prosesHasilScan(decodedText);
+                    },
+                    (errorMessage) => {}
+                ).catch(err => {
+                    document.getElementById('scan-status').innerHTML =
+                        '<span class="text-danger"><i class="bx bx-error"></i> Kamera tidak dapat diakses. Gunakan input manual di bawah.</span>';
+                });
+            });
+        }
+
+        function stopScan() {
+            if (html5QrCode) {
+                try {
+                    html5QrCode.stop().catch(() => {});
+                    html5QrCode.clear();
+                } catch(e) {}
+                html5QrCode = null;
+            }
+        }
+
+        $('#scanModal').on('hide.bs.modal', function () { stopScan(); });
+
+        function cariManual() {
+            const id = document.getElementById('manualTrxId').value.trim();
+            if (!id) { alert('Masukkan ID Transaksi terlebih dahulu.'); return; }
+            stopScan();
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
+            $('#scanModal').modal('hide');
+            $('#scanModal').css('display', 'none');
+            setTimeout(function() { fetchTransaksiKasir(id); }, 100);
+        }
+
+        /**
+         * Proses hasil scan QR — ekstrak transaction ID dari URL
+         * Contoh URL: http://192.168.54.162:8000/order/detail/TRK2026031320181747
+         */
+        function prosesHasilScan(decodedText) {
+            let transactionId = decodedText.trim();
+            console.log('[SCAN] Raw decoded:', transactionId);
+
+            if (transactionId.includes('/order/detail/')) {
+                const parts = transactionId.split('/order/detail/');
+                transactionId = parts[parts.length - 1].split('?')[0].trim();
+            }
+
+            console.log('[SCAN] Transaction ID:', transactionId);
+
+            if (!transactionId) {
+                Swal.fire({ icon: 'error', title: 'QR Tidak Valid', text: 'QR Code tidak dikenali.' });
+                return;
+            }
+
+            // ══ FIX: gunakan setTimeout agar tidak race condition dengan event modal ══
+            setTimeout(function() { fetchTransaksiKasir(transactionId); }, 350);
+        }
+
+        /**
+         * Fetch detail transaksi dari backend, lalu load ke kasir
+         */
+        function fetchTransaksiKasir(transactionId) {
+            console.log('[SCAN] Fetching:', transactionId);
+            document.getElementById('scan-status').innerHTML =
+                '<i class="bx bx-loader-alt bx-spin"></i> Memuat pesanan ' + transactionId + '...';
+
+            $.ajax({
+                type: 'GET',
+                url: '/admin/kasir/transaksi/' + transactionId,
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                success: function(data) {
+                    console.log('[SCAN] Response:', data);
+                    if (data.success) {
+                        loadPesananKeKasir(data.data);
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'Tidak Ditemukan', text: data.message || 'Transaksi tidak ada atau sudah selesai.', confirmButtonText: 'OK' });
+                    }
+                },
+                error: function(xhr) {
+                    console.error('[SCAN] Error:', xhr.status, xhr.responseText);
+                    let msg = 'Gagal memuat data.';
+                    try { let resp = JSON.parse(xhr.responseText); msg = resp.message || msg; } catch(e) {}
+                    Swal.fire({ icon: 'error', title: 'Error ' + xhr.status, text: msg });
+                }
+            });
+        }
+
+        /**
+         * Load data transaksi ke form kasir (cart + info customer)
+         */
+        function loadPesananKeKasir(transaksi) {
+            // ══ Paksa tutup modal scan kalau masih terbuka ══
+            stopScan();
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
+            $('#scanModal').modal('hide');
+            $('#scanModal').css('display', 'none');
+
+            listCart = [];
+            biayaBungkus = 0;
+
+            // ══ FIX 1: tandai mode QR agar tombol Bayar kirim id_transaksi, bukan buat baru ══
+            isUpdateTransaksi = true;
+
+            document.getElementById('nama-customer').value = transaksi.customer_name || '';
+            document.getElementById('nomeja').value = transaksi.nomeja || '';
+            document.getElementById('containerIdTransaksi').style.display = 'block';
+            document.getElementById('id-transaksi').value = transaksi.id;
+
+            transaksi.detail_transaction.forEach(detail => {
+                if (!detail.menu) return;
+                const menu = detail.menu;
+                const existing = listCart.find(c => c.id == menu.id);
+                if (existing) {
+                    existing.qty += parseInt(detail.qty);
+                    existing.sub_total = existing.price * existing.qty;
+                } else {
+                    listCart.push({
+                        id: menu.id,
+                        name: menu.name,
+                        picture: menu.picture,
+                        price: parseFloat(menu.harga_jual),
+                        stock: parseInt(menu.stock) + parseInt(detail.qty),
+                        qty: parseInt(detail.qty),
+                        sub_total: parseFloat(menu.harga_jual) * parseInt(detail.qty),
+                        type: menu.type ?? '',
+                        kategori: menu.category ?? '',
+                        catatan: detail.catatan ? [{ keterangan: detail.catatan, jumlah: detail.qty }] : []
+                    });
+                }
+            });
+
+            renderDetail(listCart);
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Pesanan Dimuat!',
+                html: `<b>${transaksi.customer_name}</b><br>${listCart.length} item pesanan berhasil dimuat ke kasir.`,
+                timer: 2000,
+                showConfirmButton: false
+            });
         }
     </script>
 @endsection
