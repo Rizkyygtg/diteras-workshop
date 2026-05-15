@@ -33,6 +33,8 @@
                         <thead>
                             <tr>
                                 <th>No</th>
+                                <th>No. Urut</th>
+                                <th>Kategori</th>
                                 <th>Tanggal</th>
                                 <th>Judul</th>
                                 <th>Total</th>
@@ -44,17 +46,34 @@
                             @foreach ($notas as $item)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        <span style="font-size: 22px; font-weight: 800; color: #000; letter-spacing: 1px;">
+                                            #{{ str_pad($item->daily_number, 3, '0', STR_PAD_LEFT) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @php
+                                            $categoryColors = [
+                                                'pastry'    => 'bg-warning text-dark',
+                                                'bar'       => 'bg-info text-dark',
+                                                'dapur'     => 'bg-danger',
+                                                'waiters'   => 'bg-success',
+                                                'lain-lain' => 'bg-secondary',
+                                            ];
+                                            $colorClass = $categoryColors[$item->category] ?? 'bg-secondary';
+                                        @endphp
+                                        <span class="badge {{ $colorClass }}" style="font-size: 13px; padding: 6px 10px;">
+                                            {{ strtoupper($item->category) }}
+                                        </span>
+                                    </td>
                                     <td>{{ \Carbon\Carbon::parse($item->date)->format('d M Y') }}</td>
                                     <td>{{ $item->title }}</td>
                                     <td>{{ number_format($item->total) }}</td>
                                     <td>
                                         <a href="{{ asset('/uploads/nota/') . '/' . $item->file_path }}"
-                                            target="_blank">Lihat
-                                            File</a>
+                                            target="_blank">Lihat File</a>
                                     </td>
                                     <td>
-                                        {{-- <a href="{{ route('nota.edit', ['nota' => $item->id]) }}"
-                                            class="btn btn-sm btn-primary"><i class="bx bx-pencil"></i></a> --}}
                                         <button type="button" class="btn btn-sm btn-danger delete-nota"
                                             data-id="{{ $item->id }}">
                                             <i class="bx bx-trash"></i>
@@ -73,16 +92,28 @@
         </div>
     </div>
 
+    {{-- Modal Tambah Nota --}}
     <div class="modal fade" id="tambah-nota" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel1">Tambah Nota</h5>
+                    <h5 class="modal-title">Tambah Nota</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="{{ route('nota.store') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Kategori</label>
+                            <select class="form-control" id="category" name="category" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="pastry">Pastry</option>
+                                <option value="bar">Bar</option>
+                                <option value="dapur">Dapur</option>
+                                <option value="waiters">Waiters</option>
+                                <option value="lain-lain">Lain-lain</option>
+                            </select>
+                        </div>
                         <div class="mb-3">
                             <label for="title" class="form-label">Judul</label>
                             <input type="text" class="form-control" id="title" name="title" required>

@@ -11,6 +11,8 @@ class Nota extends Model
 
     protected $table = 'nota';
     protected $fillable = [
+        'daily_number',
+        'category',
         'title',
         'content',
         'date',

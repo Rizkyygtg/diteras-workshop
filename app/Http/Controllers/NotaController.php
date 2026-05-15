@@ -19,7 +19,8 @@ class NotaController extends Controller
             ->when($date, function ($query, $date) {
                 return $query->whereDate('date', $date);
             })
-            ->orderBy('created_at', 'desc')
+            ->orderBy('date', 'asc')
+            ->orderBy('daily_number', 'asc')
             ->paginate(10);
 
         return view('financials.nota.index', compact('notas', 'search', 'date'));
@@ -28,12 +29,18 @@ class NotaController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'title' => 'required|string|max:255',
-            'content' => 'nullable|string',
-            'date' => 'required|date',
-            'total' => 'required|integer',
-            'file' => 'nullable|file|max:10240', // Max size in kilobytes (10 MB = 10240 KB)
+            'title'    => 'required|string|max:255',
+            'category' => 'required|string',
+            'content'  => 'nullable|string',
+            'date'     => 'required|date',
+            'total'    => 'required|integer',
+            'file'     => 'nullable|file|max:10240',
         ]);
+
+        // Hitung nomor urut hari ini
+        $today = $request->input('date');
+        $lastNumber = Nota::whereDate('date', $today)->max('daily_number');
+        $dailyNumber = $lastNumber ? $lastNumber + 1 : 1;
 
         $filePath = null;
         if ($request->hasFile('file')) {
@@ -45,11 +52,13 @@ class NotaController extends Controller
         }
 
         Nota::create([
-            'title' => $request->input('title'),
-            'content' => $request->input('content'),
-            'date' => $request->input('date'),
-            'total' => $request->input('total'),
-            'file_path' => $filePath,
+            'daily_number' => $dailyNumber,
+            'category'     => $request->input('category'),
+            'title'        => $request->input('title'),
+            'content'      => $request->input('content'),
+            'date'         => $request->input('date'),
+            'total'        => $request->input('total'),
+            'file_path'    => $filePath,
         ]);
 
         return redirect()->back()->with('success', 'Nota berhasil ditambahkan.');
@@ -58,17 +67,17 @@ class NotaController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'title' => 'required|string|max:255',
-            'content' => 'nullable|string',
-            'date' => 'required|date',
-            'total' => 'required|integer',
-            'file' => 'nullable|file|max:10240', // Max size in kilobytes (10 MB = 10240 KB)
+            'title'    => 'required|string|max:255',
+            'category' => 'required|string',
+            'content'  => 'nullable|string',
+            'date'     => 'required|date',
+            'total'    => 'required|integer',
+            'file'     => 'nullable|file|max:10240',
         ]);
 
         $nota = Nota::findOrFail($id);
 
         if ($request->hasFile('file')) {
-            // Hapus file lama jika ada
             if ($nota->file_path) {
                 $oldFilePath = public_path('uploads/nota/' . $nota->file_path);
                 if (file_exists($oldFilePath)) {
@@ -83,10 +92,11 @@ class NotaController extends Controller
             $nota->file_path = $fileName;
         }
 
-        $nota->title = $request->input('title');
-        $nota->content = $request->input('content');
-        $nota->date = $request->input('date');
-        $nota->total = $request->input('total');
+        $nota->title    = $request->input('title');
+        $nota->category = $request->input('category');
+        $nota->content  = $request->input('content');
+        $nota->date     = $request->input('date');
+        $nota->total    = $request->input('total');
         $nota->save();
 
         return redirect()->back()->with('success', 'Nota berhasil diperbarui.');
@@ -96,7 +106,6 @@ class NotaController extends Controller
     {
         $nota = Nota::findOrFail($id);
 
-        // Hapus file jika ada
         if ($nota->file_path) {
             $filePath = public_path('uploads/nota/' . $nota->file_path);
             if (file_exists($filePath)) {
